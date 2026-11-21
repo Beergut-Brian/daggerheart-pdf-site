@@ -34,7 +34,7 @@ for (const [name, flags] of [["painted", "html=off"], ["live HTML", ""]] as cons
       expect(r.every((p) => !p.ph)).toBe(true);
       // on the battle map where the party stood, clear of the monsters' ruin: not along the far edge
       for (const p of r) { expect(p.z).toBeGreaterThan(-3.3); expect(p.z).toBeLessThan(0.6); }
-      expect(await page.evaluate(`${T}.world.minis.map((m) => m.def.id)`)).toEqual(["skeleton-1", "skeleton-2", "skeleton-3", "harvester"]);
+      expect(await page.evaluate(`${T}.world.minis.map((m) => m.def.id)`)).toEqual(["harvester"]);
       expect(await page.evaluate(`${T}.attackHeroes()`)).toHaveLength(8);
       // the Harvester is at the bottom right of the map and the party faces it
       const g = (await page.evaluate(`(() => { const t = ${T}.world.minis.find((m) => m.def.id === "harvester"); return { x: t.home.x, z: t.home.z }; })()`)) as { x: number; z: number };

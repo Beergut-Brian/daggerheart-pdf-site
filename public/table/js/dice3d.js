@@ -1,5 +1,5 @@
 // The dice on the table, and their rolls. The result is decided first (dice-logic.js); this only
-// animates it: the dice already lying out are picked up (a short rise and a shake in the air),
+// animates it: the dice already lying out are picked up (a short rise),
 // thrown (arc, bounces, damped spin) and land with the rolled value up, then stay where they land.
 // The Duality d12s never leave the table; other dice come out of the tray (its own dice first,
 // then extra teal dice) and go back into it once the result has shown. Which die a roll uses and
@@ -8,10 +8,11 @@ import * as THREE from '../vendor/three.bundle.js';
 import { makeDie, swapResin } from './models.js';
 import { rng as seededRng, contactShadowTexture } from './textures.js';
 import { assignDice, clampSpot, clash, bounceInto } from './dice-table.js';
+import { hop, riseCurve, along, tumble } from './dice-flight.js';
 
 // ---- tunables (times are on the game clock, ms)
 const LIFT_MS = 420;          // pick-up: rise from where the die lies to the throwing hand
-const LIFT = { back: 0.45, backRand: 0.25, toward: 0.2, shake: 0.045, shakeTurn: 0.22, shakeHz: 11, riseUntil: 0.45 };   // back: hand this far toward the viewer from the landing spot (kept inside the rolling area)
+const LIFT = { back: 0.45, backRand: 0.25, toward: 0.2, riseUntil: 0.45 };   // back: hand this far toward the viewer from the landing spot (kept inside the rolling area)
 const THROW_MS = 1150;        // the throw: tumble, bounces, settle
 const STAGGER_MS = 35, JITTER_MS = 60;    // per-die start offsets so they do not move as one
 const HOLD_MS = 2600;         // result showing (tags lit) before the tray's dice go back and the tags fade
@@ -39,7 +40,6 @@ const FOCUS_HOLD_MS = 1600;
 
 const _s = new THREE.Vector3();
 const UP = new THREE.Vector3(0, 1, 0), _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion();
-const easeOut3 = (t) => 1 - Math.pow(1 - t, 3);
 
 function lowest(hull, q, s = 1) {
   let m = Infinity;
@@ -48,17 +48,6 @@ function lowest(hull, q, s = 1) {
 }
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const smooth = (a, b, t) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
-
-// vertical offset above resting: a fall, then bounces of falling height
-const BOUNCES = [[0, 0.36, -1], [0.36, 0.58, 0.32], [0.58, 0.72, 0.11], [0.72, 0.8, 0.035]];
-function hop(t, h0) {
-  for (const [a, b, h] of BOUNCES) {
-    if (t < a || t >= b) continue;
-    const u = (t - a) / (b - a);
-    return h < 0 ? h0 * (1 - u * u) : 4 * h * u * (1 - u);
-  }
-  return 0;
-}
 
 // the rolled number lights up once the die is still, so it reads at a glance even when a
 // side face is turned more toward the viewer than the top one
@@ -275,24 +264,21 @@ export function createDice({ scene, atlas, table = null, area: AREA = { x0: -3.2
     D.phase = 'return';
   }
 
-  // pick-up: rise toward the throwing hand, then a shake before the throw
+  // pick-up: rise toward the throwing hand on one smooth arc (no hold at the top: the fall starts where the rise ends)
   function lift(D, t) {
     const { die } = D, e = easeInOut(t), s = D.s0 + (D.sc - D.s0) * Math.min(1, t / LIFT.riseUntil);
     die.scale.setScalar(Math.max(0.001, s));
     die.quaternion.slerpQuaternions(D.q0, D.qs, e);
-    const shake = Math.sin(Math.PI * smooth(LIFT.riseUntil, 1, t)) * (t > LIFT.riseUntil ? 1 : 0), w = Math.sin(t * LIFT_MS / 1000 * LIFT.shakeHz * 6.283);
-    if (shake) die.quaternion.premultiply(_q2.setFromAxisAngle(D.wob, w * LIFT.shakeTurn * shake));
     const topY = FLOOR + D.h0 - lowest(die.userData.hull, D.qs, D.sc);
-    die.position.set(D.p0.x + (D.start.x - D.p0.x) * e + w * LIFT.shake * shake, D.p0.y + (topY - D.p0.y) * easeOut3(Math.min(1, t / LIFT.riseUntil)), D.p0.z + (D.start.z - D.p0.z) * e);
+    die.position.set(D.p0.x + (D.start.x - D.p0.x) * e, D.p0.y + (topY - D.p0.y) * riseCurve(t), D.p0.z + (D.start.z - D.p0.z) * e);
   }
   function pose(D, t) {
     const { die } = D;
     die.scale.setScalar(D.sc);
     if (t >= 1) { die.quaternion.copy(D.qf); die.position.copy(D.end); die.position.y = restY(D, D.end.x, D.end.z, D.qf, D.sc); return; }
-    const s = easeOut3(t);
-    die.position.lerpVectors(D.start, D.via, s);
+    die.position.lerpVectors(D.start, D.via, along(t));
     const f = bounceInto(die.position, D.rad, AREA); die.position.x = f.x; die.position.z = f.z;
-    const ts = Math.min(1, t / 0.8), theta = D.spin * Math.pow(1 - ts, 2.2);
+    const theta = D.spin * (1 - tumble(t));
     _q.setFromAxisAngle(D.axis, theta).multiply(D.qf);
     if (t > 0.72) {                                   // settle: rock on an edge and come to rest
       const u = (t - 0.72) / 0.28, a = 0.09 * Math.exp(-5 * u) * Math.sin(u * 19);

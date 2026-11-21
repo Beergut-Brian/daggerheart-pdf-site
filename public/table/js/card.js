@@ -8,7 +8,8 @@
 import { NOTE, cardRowAt, attackRowParts } from './surfaces.js';
 
 // `holder.character` is the character on the card (defineSurfaces reads it too); setCharacter() swaps it.
-export function createCard({ surfaces, holder, state, onRoll, touchy = false }) {
+// onLift(on): keyboard focus entered or left a row (the card picks up); onPick(): a tap picks the card up.
+export function createCard({ surfaces, holder, state, onRoll, onLift = null, onPick = null, touchy = false }) {
   const s = surfaces.get('note'), el = s.el;
   let character = holder.character, n = character.attacks.length;
   const rows = () => [...el.querySelectorAll('button[data-attack]')];
@@ -29,8 +30,8 @@ export function createCard({ surfaces, holder, state, onRoll, touchy = false }) 
   function wire(root) {
     root.querySelectorAll('button[data-attack]').forEach((b) => {
       const i = +b.dataset.row;
-      b.addEventListener('focus', () => setHot(i, 'key'));
-      b.addEventListener('blur', () => { if (by === 'key') setHot(-1); });
+      b.addEventListener('focus', () => { setHot(i, 'key'); if (onLift) onLift(true); });
+      b.addEventListener('blur', () => { if (by === 'key') setHot(-1); if (onLift) onLift(false); });
       b.addEventListener('click', (e) => { e.preventDefault(); onRoll(b.dataset.attack); });
     });
   }
@@ -102,10 +103,13 @@ export function createCard({ surfaces, holder, state, onRoll, touchy = false }) 
     // pointer over the canvas: uv on the note (or null). Returns true when a row is under it.
     hover(uv) { const i = rowAt(uv); if (i >= 0 || by === 'mouse') setHot(i, 'mouse'); return i >= 0; },
     leave() { if (by === 'mouse') setHot(-1); },
-    // a click or tap on the note. Touch (or the lite tier) opens the sheet; a mouse rolls the row under it.
-    click(uv, pointerType) {
+    // A click or tap on the note. A mouse rolls the row under it. Touch: the first tap picks the card up (onPick), a tap on a
+    // row of the picked-up card rolls it; `lifted` says whether the card is up. The phone sheet opens from its chip.
+    click(uv, pointerType, lifted = false) {
       if (!uv) return false;
-      if (touchy || pointerType !== 'mouse') { openSheet(); return true; }
+      if (pointerType !== 'mouse') {
+        if (!lifted) { if (onPick) onPick(); else openSheet(); return true; }
+      }
       const i = rowAt(uv);
       if (i < 0) return false;
       onRoll(character.attacks[i].id);

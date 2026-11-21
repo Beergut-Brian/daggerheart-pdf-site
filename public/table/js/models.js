@@ -1,4 +1,4 @@
-// Hand-built models: miniatures, ruins, trees, crystals, dice.
+// Hand-built models: ruins, trees, crystals, dice.
 // Everything is assembled from primitives and merged, so a whole warband
 // costs a handful of draw calls.
 import * as THREE from '../vendor/three.bundle.js';
@@ -93,64 +93,6 @@ const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 4, 10);
 const ico = (r, d = 0) => new THREE.IcosahedronGeometry(r, d);
 const oct = (r) => new THREE.OctahedronGeometry(r, 0);
 const tor = (r, t, a = Math.PI * 2) => new THREE.TorusGeometry(r, t, 6, 20, a);
-
-// ---------------------------------------------------------------- miniatures
-
-function miniBase(b, r, top) {
-  b.part(cyl(r * 0.96, r * 1.05, 0.05, 22), { p: [0, 0.025, 0], c: 0x0b0b0f });
-  b.part(cyl(r * 0.9, r * 0.9, 0.014, 22), { p: [0, 0.055, 0], c: top, m: 'stone' });
-  for (let i = 0; i < 4; i++) {
-    const a = b.r() * 6.28, d = r * (0.45 + b.r() * 0.35);
-    b.part(ico(0.016 + b.r() * 0.018), { p: [Math.cos(a) * d, 0.066, Math.sin(a) * d], c: 0x8a8a84, m: 'stone', jit: 0.004, v: 0.2 });
-  }
-}
-
-const sword = (len = 0.24, blade = 0xdfe6f2) => (b) => {
-  b.part(cyl(0.011, 0.011, 0.07, 6), { p: [0, 0, 0], r: [Math.PI / 2, 0, 0], c: 0x3a2412 });
-  b.part(box(0.085, 0.016, 0.016), { p: [0, 0, 0.04], c: 0xc9a45a, m: 'metal' });
-  b.part(box(0.03, 0.008, len), { p: [0, 0, 0.045 + len / 2], c: blade, m: 'metal' });
-  b.part(cone(0.016, 0.04, 4), { p: [0, 0, 0.045 + len + 0.018], r: [Math.PI / 2, Math.PI / 4, 0], s: [1, 1, 0.3], c: blade, m: 'metal' });
-  b.part(sph(0.016, 6, 5), { p: [0, 0, -0.04], c: 0xc9a45a, m: 'metal' });
-};
-const shield = (c, rim = 0xc9a45a) => (b) => {
-  b.part(cyl(0.085, 0.085, 0.016, 14), { p: [0.02, 0, 0.03], r: [0, 0, Math.PI / 2], c });
-  b.part(cyl(0.09, 0.09, 0.01, 14), { p: [0.016, 0, 0.03], r: [0, 0, Math.PI / 2], c: rim, m: 'metal' });
-  b.part(sph(0.024, 8, 6), { p: [0.032, 0, 0.03], c: rim, m: 'metal' });
-};
-function skeleton(b, pose = 0) {
-  const bone = 0xe6dfc6, dark = 0x28221e;
-  for (const sx of [-1, 1]) {
-    b.part(cyl(0.014, 0.014, 0.17, 5), { p: [sx * 0.04, 0.15, 0], c: bone });
-    b.part(box(0.03, 0.02, 0.06), { p: [sx * 0.04, 0.07, 0.015], c: bone });
-  }
-  b.part(box(0.1, 0.03, 0.05), { p: [0, 0.24, 0], c: bone });
-  b.part(cyl(0.012, 0.012, 0.12, 5), { p: [0, 0.3, 0], c: bone });
-  for (let i = 0; i < 3; i++) b.part(tor(0.045 - i * 0.004, 0.007), { p: [0, 0.285 + i * 0.03, 0], r: [Math.PI / 2, 0, 0], s: [1, 0.75, 1], c: bone });
-  b.part(box(0.14, 0.02, 0.03), { p: [0, 0.365, 0], c: bone });
-  const arms = pose ? [[-1.9, 0, -0.3], [-0.4, 0, 0.5]] : [[-1.1, 0, -0.5], [-0.9, 0, 0.6]];
-  [-1, 1].forEach((sx, i) => b.at({ p: [sx * 0.075, 0.365, 0], r: arms[i] }, () => {
-    b.part(cyl(0.011, 0.011, 0.15, 5), { p: [0, -0.075, 0], c: bone });
-    b.at({ p: [0, -0.155, 0] }, () => (sx < 0 ? sword(0.2, 0x9a8f80)(b) : shield(0x3a3028, 0x7a6a50)(b)));
-  }));
-  b.part(sph(0.055, 12, 10), { p: [0, 0.435, 0.004], s: [1, 1.05, 1.08], c: bone });
-  b.part(box(0.05, 0.035, 0.04), { p: [0, 0.39, 0.024], c: bone });
-  for (const sx of [-1, 1]) b.part(sph(0.015, 6, 5), { p: [sx * 0.022, 0.44, 0.052], c: dark });
-}
-
-// The figures, for js/minis.js. Each builds at the origin, facing +z, on its base.
-export const FIGURES = {
-  skeleton: (b) => skeleton(b, 0),
-  skeletonRaised: (b) => skeleton(b, 1),
-};
-
-// One mini as its own object: base + figure merged per material, so each mini
-// is still only a few draw calls. Pass the same Builder for every mini to keep
-// the random details (pebbles, rock jitter) identical from build to build.
-export function buildMini(b, mats, figure, baseR, top) {
-  b.b = {};
-  b.at({ p: [0, 0, 0] }, () => { miniBase(b, baseR, top); b.at({ p: [0, 0.012, 0] }, () => figure(b)); });
-  return b.build(mats);
-}
 
 // ---------------------------------------------------------------- terrain
 

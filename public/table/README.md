@@ -261,3 +261,13 @@ From the console: `__table.open('core')`, `__table.close()`, `__table.roll('/att
   `node scripts/bake-textures.mjs`. The painters stay the source: change one, re-run the script. A missing file is painted instead.
 - Test flags: `#perf` (timing readout and a `[perf]` JSON line, `window.__perf`), `#t=N` (freeze the animation clock for
   before/after stills), `#bake=off` (paint instead of loading `tex/`). Scripts: `scripts/table-perf.mjs`, `table-still.mjs`, `table-diff.mjs`.
+
+## Attack card pick-up, drags, and the throw (2026-11-21)
+
+- The skeleton minis are gone; the Skeletal Harvester is the only monster (`js/minis.js`).
+- Pressing on the attack card (the note) does not start the camera grab; the click is handled on release. Drags elsewhere orbit as before.
+- Hovering the card picks it up (`js/card-lift.js`: rises toward the viewer, tilts up, grows, 220 ms ease up, 280 ms down; `LIFT_POSE` sets the pose).
+  Choosing an attack sets it down and it stays down until the pointer has left the card. Touch: first tap picks up, a tap on a row chooses,
+  a tap outside sets it down. Keyboard focus on a row picks it up. Reduced motion: raised or lowered with no ease. On a 390 phone the card is out of
+  frame; the Attacks chip's sheet is the way in there.
+- The throw's curves are in `js/dice-flight.js` (tests: `tests/unit/dice-flight.test.ts`).

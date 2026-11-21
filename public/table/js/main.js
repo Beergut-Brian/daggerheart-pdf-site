@@ -2,6 +2,7 @@
 import * as THREE from '../vendor/three.bundle.js';
 import { BOOKS, PIECES, ADVERSARY, ROLL_AREA, hrefFor, HOME_HREF, ON_SITE, SITE, pickTier } from './config.js';
 import { createCard } from './card.js';
+import { createLiftState, applyLift } from './card-lift.js';
 import { Surfaces, defineSurfaces, defineLogSurface, loadCoverImages, loadScreenArt, NOTE, cardRows, cardIcon } from './surfaces.js';
 import { buildWorld } from './world.js';
 import { createCommandBar } from './command.js';
@@ -237,7 +238,7 @@ async function boot() {
     if (state.phase !== 'table') return;
     const book = bookById(id);
     setHot(null); showPiece(null);
-    if (card) { card.leave(); card.closeSheet(false); canvas.classList.remove('is-card'); }
+    if (card) { card.leave(); card.closeSheet(false); canvas.classList.remove('is-card'); lift.release(); }
     state.open = book; state.phase = 'opening'; state.t0 = performance.now();
     document.body.classList.add('is-open', 'has-touched');
     surfaces.get('right-' + id).el.classList.add('is-open');
@@ -356,11 +357,18 @@ async function boot() {
   }
   const onOpenBook = (ev) => state.phase === 'open' && !!pick(ev, [state.open.hitOpen]);
   const pointers = new Map();
-  let drag = null, pinch = 0;
+  let drag = null, pinch = 0, cardPress = null;
   canvas.addEventListener('pointerdown', (e) => {
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ }
-    if (pointers.size === 1) drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false, id: e.pointerId };
+    // a press on the attack card is the card's, not the camera's: no grab, no orbit (the click is handled on release)
+    cardPress = null;
+    if (pointers.size === 1 && card && state.phase === 'table') {
+      const t = pickTarget(e);
+      if (!t.book && !t.piece && noteUv(e)) cardPress = { id: e.pointerId };
+      else if (e.pointerType !== 'mouse') lift.release();     // touch: a press anywhere else sets the card down
+    }
+    if (pointers.size === 1 && !cardPress) drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false, id: e.pointerId };
     if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); if (drag) drag.moved = true; }
   });
   canvas.addEventListener('pointermove', (e) => {
@@ -384,20 +392,24 @@ async function boot() {
       setHot(t.book, 'mouse');
       showPiece(t.piece);
       canvas.classList.toggle('is-piece', !!t.piece);
-      if (card) canvas.classList.toggle('is-card', card.hover(t.book || t.piece ? null : noteUv(e)));
+      if (card) { const over = card.hover(t.book || t.piece ? null : noteUv(e)), onCard = !t.book && !t.piece && !!noteUv(e); canvas.classList.toggle('is-card', over); lift.hover(onCard); }
     } else if (e.pointerType === 'mouse' && state.phase === 'open') {
       canvas.classList.toggle('is-hot', onOpenBook(e));
     }
   });
   const release = (e) => {
     pointers.delete(e.pointerId); if (pointers.size < 2) pinch = 0;
+    if (cardPress && cardPress.id === e.pointerId) {
+      cardPress = null;
+      if (e.type === 'pointerup' && state.phase === 'table') card.click(noteUv(e), e.pointerType, lift.up);
+    }
     if (drag && drag.id === e.pointerId) {
       const wasClick = !drag.moved; drag = null; canvas.classList.remove('is-drag');
       if (wasClick && e.type === 'pointerup' && state.phase === 'table') {
         const t = pickTarget(e);
         if (t.book) openBook(t.book);
         else if (t.piece) clickPiece(t.piece, e.pointerType);
-        else { showPiece(null); if (card) card.click(noteUv(e), e.pointerType); }
+        else { showPiece(null); if (card) lift.release(); }
       }
       // with a book open: the pages are the way in, anywhere else puts it back down
       else if (wasClick && e.type === 'pointerup' && state.phase === 'open') { if (onOpenBook(e)) enter.querySelector('a').click(); else closeBook(); }
@@ -405,7 +417,7 @@ async function boot() {
   };
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);
-  canvas.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { if (state.hotBy === 'mouse') setHot(null); showPiece(null); canvas.classList.remove('is-piece'); } if (card) { card.leave(); canvas.classList.remove('is-card'); } });
+  canvas.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { if (state.hotBy === 'mouse') setHot(null); showPiece(null); canvas.classList.remove('is-piece'); } if (card) { card.leave(); canvas.classList.remove('is-card'); if (e.pointerType === 'mouse') lift.hover(false); } });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     if (state.phase === 'table') rig.user.zoom = clamp(rig.user.zoom * Math.exp(e.deltaY * 0.0011), 0.5, 1.2);
@@ -431,7 +443,11 @@ async function boot() {
     parent: scene, party: PARTY, cfg: PIECES, scale: PIECES.scale, lite, face: { x: attack.target.home.x, z: attack.target.home.z },
     compile,
   }) : null;
-  card = character ? createCard({ surfaces, holder: cardHolder, state: cardState, touchy, onRoll: (id) => play.rollById(id) }) : null;
+  // the card picks up on hover (or a first tap, or keyboard focus on a row) and sets back down when an attack is chosen
+  const lift = createLiftState({ calm }), noteRest = world.note ? { x: world.note.position.x, y: world.note.position.y, z: world.note.position.z, rx: world.note.rotation.x, ry: world.note.rotation.y } : null;
+  let liftShown = 0;
+  card = character ? createCard({ surfaces, holder: cardHolder, state: cardState, touchy,
+    onRoll: (id) => { lift.drop(); play.rollById(id); }, onLift: (on) => (on ? lift.pick() : lift.release()), onPick: () => lift.pick() }) : null;
 
   // ---------------------------------------------------------------- frame
   const instant = !!hashFlag(/[#&]shot/) || calm;
@@ -556,13 +572,15 @@ async function boot() {
     const gdt = Math.min(0.25, (game.t - game.prev) / 1000); game.prev = game.t;
     dice.update(game.t);
     if (attack) attack.update(game.t, gdt);
+    if (noteRest) { const e = lift.step(game.scale === 1 ? dt : gdt);   // proofs that freeze or slow the game clock step the lift with it
+      if (e !== liftShown) { liftShown = e; applyLift(world.note, noteRest, e); } }
     world.moving = moving; world.stirring = dice.busy || !!(attack && attack.busy);
 
     // camera
     const H = rig.home, U = rig.user;
     const opening = state.open ? ease(clamp(state.open.open / 0.42, 0, 1)) : 0;
     const intro = instant ? 1 : easeOut(since / 3.8);
-    const par = state.phase === 'table' && !drag ? 1 : 0;
+    const par = state.phase === 'table' && !drag && !lift.up ? 1 : 0;   // the card holds still under the pointer while it is picked up
     goal.target.copy(H.target).add(rig.off); goal.az = H.az + U.az + rig.mouse.x * 0.045 * par + Math.sin(time * 0.13) * 0.03;
     goal.el = H.el + U.el - rig.mouse.y * 0.025 * par; goal.dist = H.dist * U.zoom * lerp(1.22, 1, intro);
     goal.el += (1 - intro) * 0.16;
@@ -681,7 +699,7 @@ async function boot() {
   window.__table = { ramp, setRatio: (r) => setRatio(r, performance.now()), area: areaBounds(ROLL_AREA[tall ? 'tall' : 'wide']), world, rig, state, surfaces, renderer, camera, open: openBook, close: closeBook, hot: setHot, mode, tier, quality, perf,
     pieces: () => pieces, attackHeroes: () => attack.heroes.map((h) => h.def.id), pieceAt: (id) => { const p = pieces && pieces.byId(id); return p ? pieces.anchor(p, camera, canvas.getBoundingClientRect()) : null; }, showPiece, clickPiece, pushW: () => push.w, pcHot: () => pcHot && pcHot.def.id,
     roll: (text) => play.run(text), dice: () => dice.readUp(), diceAt: () => dice.where(), diceState: () => dice.state, attackBusy: () => !!(attack && attack.busy), attackPhase: () => attack && attack.phase(), nextAttacker: (id) => attack && attack.pick(id),
-    timeScale: (k) => { game.scale = k; }, card: () => card, rollAttack: (id) => play.rollById(id),
+    timeScale: (k) => { game.scale = k; }, lift: () => ({ up: lift.up, k: +lift.s.k.toFixed(3), eased: +lift.eased.toFixed(3), y: world.note.position.y }), card: () => card, rollAttack: (id) => play.rollById(id),
     // proofs: where row i (or its dice icon) of the card is on screen, in client pixels
     cardPoint: (i, part = 'icon') => {
       const r = cardRows(cardHolder.character.attacks.length)[i], q = part === 'icon' ? cardIcon(r) : r;
