@@ -3,22 +3,23 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { derive } from "../../lib/builder/derive";
-import { STEPS, errorsFor, validate, warningsFor, type StepId } from "../../lib/builder/validate";
+import { STEPS, errorsFor, isComplete, validate, warningsFor, type StepId } from "../../lib/builder/validate";
 import { loadCharacter, saveCharacter } from "../../lib/builder/storage";
 import type { Character } from "../../lib/builder/types";
 import { Chevron, Errors } from "./ui";
 import SummaryBar from "./SummaryBar";
 import { STEP_TITLES, StepClass, StepEquipment, StepHeritage, StepNumbers, StepTraits, type StepProps } from "./steps";
+import { Review, StepBackground, StepCards, StepConnections, StepExperiences } from "./steps2";
 
-const BUILT: StepId[] = ["class", "heritage", "traits", "numbers", "equipment"];
 
 export default function Editor() {
   const router = useRouter();
   const sp = useSearchParams();
   const id = sp.get("c") ?? "";
   const stepParam = sp.get("step") as StepId | null;
-  const step: StepId = STEPS.includes(stepParam as StepId) ? (stepParam as StepId) : "class";
-  const idx = STEPS.indexOf(step);
+  const review = (stepParam as string | null) === "review";
+  const step: StepId = STEPS.includes(stepParam as StepId) ? (stepParam as StepId) : review ? "connections" : "class";
+  const idx = review ? STEPS.length : STEPS.indexOf(step);
 
   const [c, setC] = useState<Character | null>(null);
   const [missing, setMissing] = useState(false);
@@ -47,28 +48,30 @@ export default function Editor() {
   const d = useMemo(() => (c ? derive(c) : null), [c]);
   const issues = useMemo(() => (c ? validate(c) : []), [c]);
   const h1 = useRef<HTMLElement | null>(null);
-  useEffect(() => { if (c) { const el = document.getElementById("step-h"); el?.focus({ preventScroll: true }); h1.current = el; } }, [step, !!c]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (c) { const el = document.getElementById("step-h"); el?.focus({ preventScroll: true }); h1.current = el; } }, [step, review, !!c]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (missing) return (<><h1 className="b-h1" id="step-h" tabIndex={-1}>Character not found</h1><p className="b-intro">This character is not saved in this browser. <Link className="linkish" href="/builder">Back to the builder</Link></p></>);
   if (!c || !d) return <p className="b-intro" role="status">Loading…</p>;
 
-  const go = (s: StepId) => { setMenu(false); router.push(`/builder/edit?c=${c.id}&step=${s}`); window.scrollTo({ top: 0 }); };
+  const go = (s: StepId | "review") => { setMenu(false); router.push(`/builder/edit?c=${c.id}&step=${s}`); window.scrollTo({ top: 0 }); };
   const errs = errorsFor(issues, step), warns = warningsFor(issues, step);
-  const blocked = BUILT.includes(step) && errs.length > 0;
+  const blocked = !review && errs.length > 0;
   const next = STEPS[idx + 1];
+  const label = (s: StepId | "review") => (s === "review" ? "Review" : STEP_TITLES[s].short);
   const props: StepProps = { c, set, d, issues };
-  const showArmor = idx >= 4 || !!c.armorId;
+  const showArmor = review || idx >= 4 || !!c.armorId;
 
   return (
     <>
       <div className="b-steps">
         <div className="b-steps-top">
-          <button className="b-stepbtn" type="button" aria-expanded={menu} aria-controls="step-menu" onClick={() => setMenu(!menu)}>{idx + 1} of 9 · <strong>{STEP_TITLES[step].long}</strong><Chevron up={menu} /></button>
+          <button className="b-stepbtn" type="button" aria-expanded={menu} aria-controls="step-menu" onClick={() => setMenu(!menu)}>{review ? "Review" : <>{idx + 1} of 9 · <strong>{STEP_TITLES[step].long}</strong></>}<Chevron up={menu} /></button>
           <span className="b-save" role="status">{saved === "failed" ? "Not saved" : <><span className="long">Saved in this browser</span><span className="short">Saved</span></>}</span>
         </div>
         {menu ? (
           <ol id="step-menu" className="stepmenu">
-            {STEPS.map((s, i) => (<li key={s}><button type="button" className="bbtn bbtn--quiet" aria-current={s === step ? "step" : undefined} onClick={() => go(s)}>{i + 1}. {STEP_TITLES[s].long}</button></li>))}
+            {STEPS.map((s, i) => (<li key={s}><button type="button" className="bbtn bbtn--quiet" aria-current={!review && s === step ? "step" : undefined} onClick={() => go(s)}>{i + 1}. {STEP_TITLES[s].long}</button></li>))}
+            <li><button type="button" className="bbtn bbtn--quiet" aria-current={review ? "step" : undefined} onClick={() => go("review")}>Review</button></li>
           </ol>
         ) : null}
         <ol className="b-progress" aria-hidden="true">{STEPS.map((s, i) => <li key={s} className={i === idx ? "now" : i < idx ? "done" : ""} />)}</ol>
@@ -78,23 +81,22 @@ export default function Editor() {
 
       <div className="b-layout">
         <section aria-labelledby="step-h">
-          {step === "class" && <StepClass {...props} />}
-          {step === "heritage" && <StepHeritage {...props} />}
-          {step === "traits" && <StepTraits {...props} />}
-          {step === "numbers" && <StepNumbers {...props} />}
-          {step === "equipment" && <StepEquipment {...props} />}
-          {!BUILT.includes(step) && (
-            <>
-              <h1 className="b-h1" id="step-h" tabIndex={-1}>{STEP_TITLES[step].long}</h1>
-              <p className="b-intro">This step arrives in the next build. Your character is saved as you go.</p>
-            </>
-          )}
+          {!review && step === "class" && <StepClass {...props} />}
+          {!review && step === "heritage" && <StepHeritage {...props} />}
+          {!review && step === "traits" && <StepTraits {...props} />}
+          {!review && step === "numbers" && <StepNumbers {...props} />}
+          {!review && step === "equipment" && <StepEquipment {...props} />}
+          {!review && step === "background" && <StepBackground {...props} />}
+          {!review && step === "experiences" && <StepExperiences {...props} />}
+          {!review && step === "cards" && <StepCards {...props} />}
+          {!review && step === "connections" && <StepConnections {...props} />}
+          {review && <Review {...props} />}
         </section>
         <SummaryBar d={d} showArmor={showArmor}
           error={<Errors issues={[...errs, ...(blocked ? [] : warns)].slice(0, 1)} id="step-errors" />}>
           {idx === 0 ? <Link className="bbtn bbtn--quiet" href="/builder">Back</Link> : <button type="button" className="bbtn bbtn--quiet" onClick={() => go(STEPS[idx - 1])}>Back</button>}
-          {next ? <button type="button" className="bbtn bbtn--light" disabled={blocked} aria-describedby={blocked ? "step-errors" : undefined} onClick={() => go(next)}>Next: {STEP_TITLES[next].short}</button>
-            : <button type="button" className="bbtn bbtn--light" disabled>Review (next build)</button>}
+          {review ? <Link className="bbtn bbtn--light" href={`/builder/sheet?c=${c.id}`} aria-disabled={!isComplete(issues)} onClick={(e) => { if (!isComplete(issues)) e.preventDefault(); }}>View sheet</Link>
+            : <button type="button" className="bbtn bbtn--light" disabled={blocked} aria-describedby={blocked ? "step-errors" : undefined} onClick={() => go(next ?? "review")}>Next: {label(next ?? "review")}</button>}
         </SummaryBar>
       </div>
     </>

@@ -83,3 +83,32 @@ export const tabFor = (ids: string[], checked: string | null | undefined) => (id
 export function Group({ label, children, grid }: { label: string; children: ReactNode; grid?: boolean }) {
   return <ul className={`opts${grid ? " opts--grid" : ""}`} role="radiogroup" aria-label={label}>{children}</ul>;
 }
+
+/** One option card in a checkbox group (domain cards). Space or click toggles. */
+export function Check(p: { id: string; name: string; facts: ReactNode; src: Src; book?: string; checked: boolean; blocked?: string; onToggle: () => void; children?: ReactNode }) {
+  const toggle = () => { if (!p.blocked || p.checked) p.onToggle(); };
+  const err = p.blocked && !p.checked ? `e-${p.id}` : undefined;
+  return (
+    <li className={`opt${p.blocked && !p.checked ? " opt--blocked" : ""}`} role="checkbox" data-opt={p.id} aria-checked={p.checked} aria-disabled={p.blocked && !p.checked ? true : undefined}
+      tabIndex={0} aria-labelledby={`o-${p.id}`} aria-describedby={err}
+      onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) toggle(); }}
+      onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === " " || e.key === "Enter")) { e.preventDefault(); toggle(); } }}>
+      <div className="opt-head">
+        <span className="radio check" aria-hidden="true" />
+        <div><h3 className="opt-name" id={`o-${p.id}`}>{p.name}{p.book === "hope-and-fear" ? <> <BookTag book={p.book} /></> : null}</h3><p className="opt-facts">{p.facts}</p></div>
+        <div className="opt-side"><Cite src={p.src} /></div>
+      </div>
+      {err ? <div className="opt-body"><div className="err" id={err}><p><b>{p.blocked}</b></p></div></div> : null}
+      {p.children ? <div className="opt-body">{p.children}</div> : null}
+    </li>
+  );
+}
+
+/** Arrow keys move focus between the radios of the nearest radio group (roving tabindex). */
+export function arrowFocus(e: KeyboardEvent<HTMLElement>) {
+  if (e.target !== e.currentTarget || !["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"].includes(e.key)) return;
+  e.preventDefault();
+  const all = Array.from(e.currentTarget.closest("[role=radiogroup]")?.querySelectorAll<HTMLElement>("[role=radio]") ?? []);
+  const i = all.indexOf(e.currentTarget), step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
+  all[(i + step + all.length) % all.length]?.focus();
+}

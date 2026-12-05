@@ -102,11 +102,11 @@ test.describe("builder", () => {
     await expect(bar.getByText("Stalwart", { exact: false }).first()).toBeVisible();
     await shot(page, p, "step5-why");
     await next(page).click();
-    await expect(page.getByText("This step arrives in the next build")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Background" })).toBeVisible();
 
     // reload: the character is still there
     await page.reload();
-    await expect(page.getByText("This step arrives in the next build")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Background" })).toBeVisible();
     await expect(page.getByLabel("Sheet so far").locator(".sum-stats").first()).toContainText("8/15");
   });
 

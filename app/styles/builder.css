@@ -230,7 +230,7 @@
 
 /* ---------- Print: Letter/A4, light, high contrast, chips as plain text ---------- */
 @media print {
-  @page { size: letter; margin: 0.4in; }
+  @page { size: auto; margin: 0.4in; } /* the printer picks Letter or A4; the layout is in fractions, not inches */
   body { background: var(--color-page); color: var(--color-page-ink); font-size: 10.5pt; }
   .site-nav, .sh-actions, .b-intro-sheet, .b-mock-label, .noprint { display: none !important; }
   .b-main { padding: 0; max-width: none; }
@@ -314,3 +314,15 @@ h2.b-mock-label { font-weight: var(--weight-regular); margin-top: 0; }
 .saved-row { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); }
 .saved-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 @media (min-width: 700px) { .saved-row { flex-direction: row; align-items: center; justify-content: space-between; } }
+
+/* ---------- U3 additions: textarea, checkbox card, report, sheet actions ---------- */
+.inp.ta { min-height: 5rem; padding: var(--space-2) var(--space-3); resize: vertical; line-height: 1.5; }
+.radio.check { border-radius: var(--radius-sm); }
+.opt[aria-checked="true"] .radio.check::after { content: ""; display: block; width: 0.5rem; height: 0.3rem; margin: 0.28rem 0 0 0.25rem; border-left: 2px solid var(--color-cta-ink); border-bottom: 2px solid var(--color-cta-ink); transform: rotate(-45deg); }
+.opt[role="checkbox"] { cursor: pointer; }
+.opt[role="checkbox"]:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 2px; }
+.report { margin: var(--space-3) 0; }
+.report summary { cursor: pointer; }
+.report summary:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 2px; }
+.b-intro-sheet { margin-bottom: var(--space-6); }
+@media print { .sumbar, .b-steps, .report, .err { display: none !important; } }

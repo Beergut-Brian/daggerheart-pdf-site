@@ -6,7 +6,7 @@ import { core } from "../../lib/builder/cite";
 import { COMBAT_TRAINING, ELEMENTS, ELEMENT_SRC, GOLD_SRC, GOLD_UNITS, MAX_HOMEBREW_TEXT, TRAITS, TRAIT_VERBS } from "../../lib/builder/rules";
 import { homebrewIssues, type StepId } from "../../lib/builder/validate";
 import type { AncestryRec, Character, Derived, Issue, Trait, WeaponRec } from "../../lib/builder/types";
-import { Cite, Errors, Feat, FeatRow, Group, Opt, Reading, tabFor, BookTag } from "./ui";
+import { Cite, Errors, Feat, FeatRow, Group, Opt, Reading, tabFor, BookTag, arrowFocus } from "./ui";
 
 export interface StepProps { c: Character; set: (f: (c: Character) => Character) => void; d: Derived; issues: Issue[] }
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -37,7 +37,7 @@ export function StepClass({ c, set }: StepProps) {
       <h1 className="b-h1" id="step-h" tabIndex={-1}>Choose a class</h1>
       <p className="b-intro">Your class sets your two domains, your starting Evasion and Hit Points, and your class features. Then pick one of its two subclasses. <Cite src={core(13)} /></p>
       {groups.map((g) => {
-        const ids = g.list.map((k) => k.id), tab = tabFor(CLASSES.map((k) => k.id), c.classId);
+        const ids = g.list.map((k) => k.id), tab = tabFor(ids, ids.includes(c.classId ?? "") ? c.classId : null);
         return (
           <div key={g.label}>
             <p className="group-label">{g.label}</p>
@@ -45,7 +45,7 @@ export function StepClass({ c, set }: StepProps) {
               {g.list.map((k) => {
                 const checked = c.classId === k.id, subs = subclassesOf(k.id);
                 return (
-                  <Opt key={k.id} id={k.id} name={k.name} book={k.book} wide src={k.src} checked={checked} tab={tab(k.id) && (ids.includes(k.id))} onPick={() => pickClass(k.id)}
+                  <Opt key={k.id} id={k.id} name={k.name} book={k.book} wide src={k.src} checked={checked} tab={tab(k.id)} onPick={() => pickClass(k.id)}
                     facts={<><b>Evasion {k.evasion}</b> · <b>HP {k.hp}</b> · {k.domains.map(domainName).join(" + ")}</>}>
                     <Feat k="Hope feature"><FeatRow name={k.hopeFeature.name} text={k.hopeFeature.summary} /></Feat>
                     <Feat k="Class features">{k.classFeatures.map((f) => <FeatRow key={f.id} name={f.name} text={f.summary} />)}</Feat>
@@ -57,7 +57,7 @@ export function StepClass({ c, set }: StepProps) {
                           <li key={s.id} className="bsub" role="radio" aria-checked={c.subclassId === s.id} tabIndex={c.subclassId === s.id || (!c.subclassId && i === 0) ? 0 : -1}
                             aria-labelledby={`s-${s.id}`} data-sub={s.id}
                             onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) set((x) => ({ ...x, subclassId: s.id })); }}
-                            onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); set((x) => ({ ...x, subclassId: s.id })); } }}>
+                            onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); set((x) => ({ ...x, subclassId: s.id })); } else arrowFocus(e); }}>
                             <span className="radio" aria-hidden="true" />
                             <div><b id={`s-${s.id}`}>{s.name}{s.book === "hope-and-fear" ? <> <BookTag book={s.book} /></> : null}</b><span className="s">Spellcast: {s.spellcastTrait ? cap(s.spellcastTrait) : "none"} · {s.foundation.map((f) => f.name).join(", ")}</span></div>
                             <Cite src={s.src} />
@@ -130,7 +130,6 @@ export function StepHeritage({ c, set }: StepProps) {
   const feats = ancestryFeatures(c);
   const hasBreath = feats.some((f) => f.id === "elemental-breath");
   const mx = c.ancestry?.kind === "mixed" ? c.ancestry : null;
-  const aIds = ANCESTRIES.map((a) => a.id);
   const sayings = Array.isArray(c.featureChoices["orderborne-sayings"]) ? (c.featureChoices["orderborne-sayings"] as string[]) : ["", "", ""];
   const setMode2 = (m: "single" | "mixed") => { setMode(m); set((x) => ({ ...x, ancestry: m === "single" ? null : { kind: "mixed", label: "", first: "", second: "" } })); };
   const groups = (list: AncestryRec[]) => [{ label: "Core Rulebook", list: list.filter((a) => a.book === "core") }, { label: "Hope & Fear", list: list.filter((a) => a.book !== "core") }];
@@ -154,7 +153,7 @@ export function StepHeritage({ c, set }: StepProps) {
         <div key={g.label}><p className="group-label">{g.label}</p>
           <Group label={`${g.label} ancestries`} grid>
             {g.list.map((a) => (
-              <Opt key={a.id} id={`a-${a.id}`} name={a.name} book={a.book} wide src={a.src} checked={single === a.id} tab={tabFor(aIds.map((i) => `a-${i}`), single ? `a-${single}` : null)(`a-${a.id}`)}
+              <Opt key={a.id} id={`a-${a.id}`} name={a.name} book={a.book} wide src={a.src} checked={single === a.id} tab={tabFor(g.list.map((i) => `a-${i.id}`), single && g.list.some((i) => i.id === single) ? `a-${single}` : null)(`a-${a.id}`)}
                 onPick={() => set((x) => ({ ...x, ancestry: { kind: "single", id: a.id } }))} facts={a.features.map((f) => f.name).join(" · ")}>
                 {a.features.map((f) => <FeatRow key={f.id} name={f.name} text={f.summary} />)}
               </Opt>
@@ -301,10 +300,10 @@ export function StepEquipment({ c, set, d }: StepProps) {
     </>
   );
   const none = (id: string, label: string, checked: boolean, pick: () => void, tab: boolean, note: string) => (
-    <li className="opt" role="radio" data-opt={id} aria-checked={checked} tabIndex={tab ? 0 : -1} aria-labelledby={`o-${id}`} onClick={pick} onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); pick(); } }}>
+    <li className="opt" role="radio" data-opt={id} aria-checked={checked} tabIndex={tab ? 0 : -1} aria-labelledby={`o-${id}`} onClick={pick} onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); pick(); } else arrowFocus(e); }}>
       <div className="opt-head"><span className="radio" aria-hidden="true" /><div><h3 className="opt-name" id={`o-${id}`}>{label}</h3><p className="opt-facts">{note}</p></div><div className="opt-side" /></div></li>
   );
-  const pIds = primaries.map((w) => w.id), tabP = tabFor(["none-p", ...pIds], c.primaryId ?? "none-p");
+  const pIds = primaries.map((w) => w.id), tabP = tabFor(cls?.grantedWeapon ? ["none-p", ...pIds] : pIds, c.primaryId ?? (cls?.grantedWeapon ? "none-p" : null));
   const sIds = secondaries.map((w) => w.id), tabS = tabFor(["none-s", ...sIds], c.secondaryId ?? "none-s");
   const aIds = ARMORS.filter((a) => a.tier === 1).map((a) => a.id), tabA = tabFor(["none-a", ...aIds], c.armorId ?? "none-a");
   const hasTraitChoice = !!cls?.grantedWeapon && !c.primaryId && !c.secondaryId;
