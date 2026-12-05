@@ -193,7 +193,7 @@ describe("value ranges", () => {
     }
   });
   it("effects use known stats", () => {
-    const stats = ["evasion", "hp", "stress", "hope", "armorScore", "thrMajor", "thrSevere", "domainCards", "agility", "strength", "finesse", "instinct", "presence", "knowledge"];
+    const stats = ["evasion", "hp", "stress", "hope", "experience", "armorScore", "thrMajor", "thrSevere", "domainCards", "agility", "strength", "finesse", "instinct", "presence", "knowledge"];
     const all: Effect[] = [];
     for (const r of [...classes, ...subclasses, ...ancestries, ...communities, ...weapons, ...armor] as Row[]) {
       for (const k of ["classFeatures", "features", "foundation", "specialization", "mastery"]) for (const f of r[k] ?? []) all.push(...(f.effects ?? []));

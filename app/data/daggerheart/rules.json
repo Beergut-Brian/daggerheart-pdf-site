@@ -103,5 +103,229 @@
       "page": 114,
       "pdf": 115
     }
+  },
+  "levelUp": {
+    "src": {
+      "book": "core",
+      "page": 110,
+      "pdf": 111
+    },
+    "alsoSrc": [
+      {
+        "book": "core",
+        "page": 109,
+        "pdf": 110
+      },
+      {
+        "book": "core",
+        "page": 111,
+        "pdf": 112
+      }
+    ],
+    "advancementsPerLevel": 2,
+    "tiers": [
+      {
+        "tier": 2,
+        "levels": [
+          2,
+          4
+        ],
+        "achievement": {
+          "levelAt": 2,
+          "experience": {
+            "count": 1,
+            "modifier": 2
+          },
+          "proficiency": 1,
+          "clearsTraitMarks": false
+        }
+      },
+      {
+        "tier": 3,
+        "levels": [
+          5,
+          7
+        ],
+        "achievement": {
+          "levelAt": 5,
+          "experience": {
+            "count": 1,
+            "modifier": 2
+          },
+          "proficiency": 1,
+          "clearsTraitMarks": true
+        }
+      },
+      {
+        "tier": 4,
+        "levels": [
+          8,
+          10
+        ],
+        "achievement": {
+          "levelAt": 8,
+          "experience": {
+            "count": 1,
+            "modifier": 2
+          },
+          "proficiency": 1,
+          "clearsTraitMarks": true
+        }
+      }
+    ],
+    "options": [
+      {
+        "id": "traits",
+        "slots": {
+          "2": 3,
+          "3": 3,
+          "4": 3
+        },
+        "picks": 1,
+        "note": "+1 to two unmarked traits, then mark them; marks clear at levels 5 and 8"
+      },
+      {
+        "id": "hp",
+        "slots": {
+          "2": 2,
+          "3": 2,
+          "4": 2
+        },
+        "picks": 1,
+        "grants": {
+          "stat": "hp",
+          "by": 1
+        }
+      },
+      {
+        "id": "stress",
+        "slots": {
+          "2": 2,
+          "3": 2,
+          "4": 2
+        },
+        "picks": 1,
+        "grants": {
+          "stat": "stress",
+          "by": 1
+        }
+      },
+      {
+        "id": "experiences",
+        "slots": {
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "picks": 1,
+        "note": "+1 to two Experiences"
+      },
+      {
+        "id": "domainCard",
+        "slots": {
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "picks": 1,
+        "maxLevel": {
+          "2": 4,
+          "3": 7,
+          "4": null
+        },
+        "note": "an extra domain card from a domain you have; a multiclassed character takes cards of no more than half their level"
+      },
+      {
+        "id": "evasion",
+        "slots": {
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "picks": 1,
+        "grants": {
+          "stat": "evasion",
+          "by": 1
+        }
+      },
+      {
+        "id": "subclassCard",
+        "slots": {
+          "2": 0,
+          "3": 1,
+          "4": 1
+        },
+        "picks": 1,
+        "note": "next subclass card; crosses out the multiclass option in that tier"
+      },
+      {
+        "id": "proficiency",
+        "slots": {
+          "2": 0,
+          "3": 1,
+          "4": 1
+        },
+        "picks": 2,
+        "note": "+1 Proficiency; the weapon gains one damage die"
+      },
+      {
+        "id": "multiclass",
+        "slots": {
+          "2": 0,
+          "3": 1,
+          "4": 1
+        },
+        "picks": 2,
+        "note": "crosses out the subclass-card option in that tier"
+      }
+    ],
+    "eachLevelUp": {
+      "thresholdsPlus": 1,
+      "domainCard": true
+    }
+  },
+  "startingEquipment": {
+    "src": {
+      "book": "core",
+      "page": 19,
+      "pdf": 20
+    },
+    "alsoSrc": [
+      {
+        "book": "core",
+        "page": 18,
+        "pdf": 19
+      }
+    ],
+    "items": [
+      "torch",
+      "50 feet of rope",
+      "basic supplies",
+      "a handful of gold"
+    ],
+    "potionChoice": {
+      "options": [
+        {
+          "name": "Minor Health Potion",
+          "clears": "hp",
+          "die": "d4"
+        },
+        {
+          "name": "Minor Stamina Potion",
+          "clears": "stress",
+          "die": "d4"
+        }
+      ]
+    },
+    "gold": {
+      "amount": null,
+      "note": "the book prints no number: one handful"
+    },
+    "weaponChoice": [
+      "one two-handed primary",
+      "one one-handed primary and one one-handed secondary"
+    ],
+    "armorChoice": "one Tier 1 armor",
+    "classItemChoice": "one of the two class items listed on the class page"
   }
 }

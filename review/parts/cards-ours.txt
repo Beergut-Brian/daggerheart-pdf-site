@@ -1,0 +1,36 @@
+== pdf 329
+card rune-ward domain=arcana level=1 type=spell recall=0 (Rune Ward (DH Core 082/270))
+card unleash-chaos domain=arcana level=1 type=spell recall=1 (Unleash Chaos (DH Core 083/270))
+card wall-walk domain=arcana level=1 type=spell recall=1 (Wall Walk (DH Core 084/270))
+== pdf 330
+card get-back-up domain=blade level=1 type=ability recall=1 (Get Back Up (DH Core 103/270))
+card not-good-enough domain=blade level=1 type=ability recall=1 (Not Good Enough (DH Core 104/270))
+card whirlwind domain=blade level=1 type=ability recall=0 (Whirlwind (DH Core 105/270))
+== pdf 332
+card deft-maneuvers domain=bone level=1 type=ability recall=0 (Deft Maneuvers (DH Core 124/270))
+card i-see-it-coming domain=bone level=1 type=ability recall=1 (I See It Coming (DH Core 125/270))
+card untouchable domain=bone level=1 type=ability recall=1 (Untouchable (DH Core 126/270))
+== pdf 333
+card book-of-ava domain=codex level=1 type=grimoire recall=2 (Book of Ava (DH Core 145/270))
+card book-of-illiat domain=codex level=1 type=grimoire recall=2 (Book of Illiat (DH Core 146/270))
+card book-of-tyfar domain=codex level=1 type=grimoire recall=2 (Book of Tyfar (DH Core 147/270))
+== pdf 335
+card deft-deceiver domain=grace level=1 type=ability recall=0 (Deft Deceiver (DH Core 166/270))
+card enrapture domain=grace level=1 type=spell recall=0 (Enrapture (DH Core 167/270))
+card inspirational-words domain=grace level=1 type=ability recall=1 (Inspirational Words (DH Core 168/270))
+== pdf 337
+card pick-and-pull domain=midnight level=1 type=ability recall=0 (Pick and Pull (DH Core 187/270))
+card rain-of-blades domain=midnight level=1 type=spell recall=1 (Rain of Blades (DH Core 188/270))
+card uncanny-disguise domain=midnight level=1 type=spell recall=0 (Uncanny Disguise (DH Core 189/270))
+== pdf 339
+card gifted-tracker domain=sage level=1 type=ability recall=0 (Gifted Tracker (DH Core 208/270))
+card natures-tongue domain=sage level=1 type=ability recall=0 (Nature’S Tongue (DH Core 209/270))
+card vicious-entangle domain=sage level=1 type=spell recall=1 (Vicious Entangle (DH Core 210/270))
+== pdf 341
+card bolt-beacon domain=splendor level=1 type=spell recall=1 (Bolt Beacon (DH Core 229/270))
+card mending-touch domain=splendor level=1 type=spell recall=1 (Mending Touch (DH Core 230/270))
+card reassurance domain=splendor level=1 type=ability recall=0 (Reassurance (DH Core 231/270))
+== pdf 342
+card bare-bones domain=valor level=1 type=ability recall=0 (Bare Bones (DH Core 250/270))
+card forceful-push domain=valor level=1 type=ability recall=0 (Forceful Push (DH Core 251/270))
+card i-am-your-shield domain=valor level=1 type=ability recall=1 (I Am Your Shield (DH Core 252/270))

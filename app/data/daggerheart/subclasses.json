@@ -671,7 +671,7 @@
       {
         "id": "reliable-backup",
         "name": "Reliable Backup",
-        "summary": "Use Contacts Everywhere three times per session, with two new options: the contact shields you by lowering marked Hit Points by 1, or backs you on a Presence Roll so you roll a d20 as the Hope Die.",
+        "summary": "Use Contacts Everywhere three times per session, with two new options: the contact shields you by lowering marked Hit Points by 1, or backs you on a Presence Roll made in conversation so you roll a d20 as the Hope Die.",
         "src": {
           "book": "core",
           "page": 43,

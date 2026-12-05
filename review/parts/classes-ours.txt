@@ -1,0 +1,53 @@
+== pdf 29
+class bard: evasion=10 hp=5 domains=grace+codex items=a romance novel | a letter never opened hopeCost={"hope":3} subclasses=troubadour,wordsmith
+subclass troubadour (bard): spellcastTrait=presence
+== pdf 30
+subclass wordsmith (bard): spellcastTrait=presence
+== pdf 31
+class druid: evasion=10 hp=6 domains=sage+arcana items=a small bag of rocks and bones | a strange pendant found in the dirt hopeCost={"hope":3} subclasses=warden-of-the-elements,warden-of-renewal
+subclass warden-of-the-elements (druid): spellcastTrait=instinct
+== pdf 32
+subclass warden-of-renewal (druid): spellcastTrait=instinct
+== pdf 37
+class guardian: evasion=9 hp=7 domains=valor+blade items=a totem from your mentor | a secret key hopeCost={"hope":3} subclasses=stalwart,vengeance
+subclass stalwart (guardian): spellcastTrait=null
+subclass stalwart foundation "Unwavering" effects=thrMajor+1,thrSevere+1
+subclass stalwart specialization "Unrelenting" effects=thrMajor+2,thrSevere+2
+subclass stalwart mastery "Undaunted" effects=thrMajor+3,thrSevere+3
+subclass vengeance (guardian): spellcastTrait=null
+subclass vengeance foundation "At Ease" effects=stress+1
+== pdf 39
+class ranger: evasion=12 hp=6 domains=bone+sage items=a trophy from your first kill | a seemingly broken compass hopeCost={"hope":3} subclasses=beastbound,wayfinder
+subclass beastbound (ranger): spellcastTrait=agility
+== pdf 40
+subclass wayfinder (ranger): spellcastTrait=agility
+== pdf 43
+class rogue: evasion=12 hp=6 domains=midnight+grace items=a set of forgery tools | a grappling hook hopeCost={"hope":3} subclasses=nightwalker,syndicate
+subclass nightwalker (rogue): spellcastTrait=finesse
+subclass nightwalker mastery "Fleeting Shadow" effects=evasion+1
+== pdf 44
+subclass syndicate (rogue): spellcastTrait=finesse
+== pdf 45
+class seraph: evasion=9 hp=7 domains=splendor+valor items=a bundle of offerings | a sigil of your god hopeCost={"hope":3} subclasses=divine-wielder,winged-sentinel
+subclass divine-wielder (seraph): spellcastTrait=strength
+== pdf 46
+subclass winged-sentinel (seraph): spellcastTrait=strength
+subclass winged-sentinel mastery "Ascendant" effects=thrSevere+4
+== pdf 47
+class sorcerer: evasion=10 hp=6 domains=arcana+midnight items=a whispering orb | a family heirloom hopeCost={"hope":3} subclasses=elemental-origin,primal-origin
+subclass elemental-origin (sorcerer): spellcastTrait=instinct
+== pdf 48
+subclass primal-origin (sorcerer): spellcastTrait=instinct
+== pdf 49
+class warrior: evasion=11 hp=6 domains=blade+bone items=the drawing of a lover | a sharpening stone hopeCost={"hope":3} subclasses=call-of-the-brave,call-of-the-slayer
+subclass call-of-the-brave (warrior): spellcastTrait=null
+subclass call-of-the-slayer (warrior): spellcastTrait=null
+== pdf 51
+class wizard: evasion=11 hp=5 domains=codex+splendor items=a book you’re trying to translate | a tiny, harmless elemental pet hopeCost={"hope":3} subclasses=school-of-knowledge,school-of-war
+subclass school-of-knowledge (wizard): spellcastTrait=knowledge
+subclass school-of-knowledge foundation "Prepared" effects=domainCards+1
+subclass school-of-knowledge specialization "Accomplished" effects=domainCards+1
+subclass school-of-knowledge mastery "Brilliant" effects=domainCards+1
+== pdf 52
+subclass school-of-war (wizard): spellcastTrait=knowledge
+subclass school-of-war foundation "Battlemage" effects=hp+1

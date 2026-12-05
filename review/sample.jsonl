@@ -1,0 +1,44 @@
+{"id":"class/bard/hope/make-a-scene","pdf":29,"text":"Spend 3 Hope to temporarily Distract a target within Close range, lowering their Difficulty by 2."}
+{"id":"subclass/wordsmith/specialization/eloquent","pdf":30,"text":"Once per session when encouraging an ally, choose one: let them find a mundane object or tool, let them Help an Ally for free, or grant an extra downtime move at their next rest."}
+{"id":"class/guardian/hope/frontline-tank","pdf":37,"text":"Spend 3 Hope to clear 2 Armor Slots."}
+{"id":"class/guardian/unstoppable","pdf":37,"text":"Once per long rest become Unstoppable with an Unstoppable Die (d4; d6 from level 5) starting at 1. It rises by one each time your damage roll makes a target mark HP, and ends when it would pass its maximum or the scene ends. While Unstoppable: physical damage you take drops one severity step, add the die's value to your damage rolls, and you can't be Restrained or Vulnerable."}
+{"id":"subclass/stalwart/foundation/unwavering","pdf":37,"text":"Permanent +1 to your damage thresholds."}
+{"id":"subclass/beastbound/foundation/companion","pdf":39,"text":"You have an animal companion (GM approves) who stays by you unless told otherwise. Use the Ranger Companion sheet and pick a companion level-up option whenever you level."}
+{"id":"subclass/wayfinder/mastery/apex-predator","pdf":40,"text":"Before attacking your Focus you may spend a Hope; on a hit, remove a Fear from the GM's pool."}
+{"id":"class/rogue/hope/rogues-dodge","pdf":43,"text":"Spend 3 Hope for a +2 bonus to Evasion until an attack next succeeds against you; otherwise it lasts until your next rest."}
+{"id":"subclass/nightwalker/foundation/shadow-stepper","pdf":43,"text":"Moving into darkness or a creature- or object-cast shadow, you may mark a Stress to vanish and reappear in another shadow within Far range, becoming Cloaked."}
+{"id":"subclass/syndicate/mastery/reliable-backup","pdf":44,"text":"Use Contacts Everywhere three times per session, with two new options: the contact shields you by lowering marked Hit Points by 1, or backs you on a Presence Roll so you roll a d20 as the Hope Die."}
+{"id":"class/seraph/hope/life-support","pdf":45,"text":"Pay 3 Hope: an ally within Close range clears 1 Hit Point."}
+{"id":"subclass/winged-sentinel/mastery/power-of-the-gods","pdf":46,"text":"While flying, Wings of Light adds 1d12 instead of 1d8."}
+{"id":"class/sorcerer/arcane-sense","pdf":47,"text":"You can sense magical people and objects within Close range."}
+{"id":"class/sorcerer/minor-illusion","pdf":47,"text":"Make a Spellcast Roll (10); on a success you create a small visual illusion within Close range, no bigger than you, that convinces anyone at Close range or farther."}
+{"id":"subclass/elemental-origin/foundation/elementalist","pdf":47,"text":"At character creation pick air, earth, fire, lightning or water. You can shape it into harmless effects, and spend a Hope while describing its help on an action roll to gain +2 to that roll or +3 to its damage."}
+{"id":"subclass/elemental-origin/mastery/transcendence","pdf":47,"text":"Once per long rest, transform into a physical form of your element and choose two benefits until your next rest: +4 Severe threshold, +1 to a trait, +1 Proficiency, or +2 Evasion."}
+{"id":"subclass/call-of-the-brave/specialization/rise-to-the-challenge","pdf":49,"text":"While you have 2 or fewer Hit Points unmarked, you may roll a d20 as your Hope Die."}
+{"id":"subclass/school-of-knowledge/specialization/perfect-recall","pdf":51,"text":"Once per rest, when recalling a domain card from your vault, reduce its Recall Cost by 1."}
+{"id":"subclass/school-of-war/mastery/thrive-in-chaos","pdf":52,"text":"After a successful attack, mark a Stress once damage is rolled to make the target mark an additional Hit Point."}
+{"id":"ancestry/elf/quick-reactions","pdf":57,"text":"Mark a Stress to have advantage on a reaction roll."}
+{"id":"ancestry/fungril/blurb","pdf":61,"text":"Mushroom-like people of every shape and color who share information through a mycelial array."}
+{"id":"ancestry/giant/blurb","pdf":63,"text":"Very tall, long-armed humanoids with one to three eyes."}
+{"id":"ancestry/halfling/luckbringer","pdf":65,"text":"Every session starts with each party member gaining a Hope."}
+{"id":"ancestry/halfling/internal-compass","pdf":65,"text":"A 1 on your Hope Die may be rerolled."}
+{"id":"ancestry/katari/feline-instincts","pdf":68,"text":"When you make an Agility Roll, spend 2 Hope to reroll your Hope Die."}
+{"id":"ancestry/ribbet/amphibious","pdf":70,"text":"You breathe and move naturally underwater."}
+{"id":"ancestry/simiah/blurb","pdf":71,"text":"Monkey- and ape-like people with long limbs, prehensile feet, and climbing skill."}
+{"id":"community/highborne/blurb","pdf":74,"text":"A society of wealth, titles, and influence at the top of the social order."}
+{"id":"community/loreborne/blurb","pdf":75,"text":"Scholarly communities devoted to knowledge, study, and political skill."}
+{"id":"community/seaborne/know-the-tide","pdf":78,"text":"Rolling with Fear lets you add a token to your community card (hold up to your level). Before an action roll, spend any tokens for +1 each to that roll. Unspent tokens clear at session end."}
+{"id":"community/underborne/blurb","pdf":80,"text":"Subterranean societies of bold, skilled builders and monster-hunters."}
+{"id":"community/wanderborne/nomadic-pack","pdf":81,"text":"Add a Nomadic Pack to your inventory; once per session, spend a Hope to pull a mundane item useful to the situation from it, working out the item with the GM."}
+{"id":"weapon/arcane-frame-wheelchair/Reliable","pdf":124,"text":"+1 to attack rolls"}
+{"id":"weapon/shortsword/Paired","pdf":125,"text":"+2 to primary weapon damage against targets within Melee range"}
+{"id":"weapon/tower-shield/Barrier","pdf":125,"text":"+2 to Armor Score; -1 to Evasion"}
+{"id":"weapon/small-dagger/Paired","pdf":125,"text":"+2 to primary weapon damage against targets within Melee range"}
+{"id":"card/unleash-chaos","pdf":329,"text":"Each session start, place tokens equal to your Spellcast trait here. Spellcast Roll at Far range, spending tokens to deal that many d10s magic damage; mark a Stress to regain tokens (up to your Spellcast trait). Clear leftover tokens at session end."}
+{"id":"card/whirlwind","pdf":330,"text":"On a successful attack against a target within Very Close range, spend a Hope to apply the attack to every other target in Very Close range; extra targets take half damage."}
+{"id":"card/i-see-it-coming","pdf":332,"text":"When targeted by an attack from beyond Melee range, mark a Stress to roll a d4 and add it to your Evasion against that attack."}
+{"id":"card/book-of-illiat","pdf":333,"text":"Grimoire with Slumber (put a Very Close target Asleep), Arcane Barrage (spend any Hope for that many d6s of magic damage at Close range, once per rest) and Telepathy (spend a Hope to link minds with a visible target)."}
+{"id":"card/enrapture","pdf":335,"text":"Spellcast Roll at Close range to make a target temporarily Enraptured, its attention fixed on you. Once per rest on a success, mark a Stress to make it mark a Stress."}
+{"id":"card/gifted-tracker","pdf":339,"text":"When tracking creatures by their signs, spend any number of Hope to ask the GM that many questions about them. Gain +1 Evasion against creatures you tracked this way."}
+{"id":"card/natures-tongue","pdf":339,"text":"You can speak with plants and animals using an Instinct Roll (12). Also, before a Spellcast Roll in a natural environment, spend a Hope for +2 to the roll."}
+{"id":"card/mending-touch","pdf":341,"text":"Given a few minutes with a creature, spend 2 Hope to clear 1 Hit Point or 1 Stress on them. Once per long rest, if that time is spent learning something about them or revealing something about yourself, clear 2 Hit Points or 2 Stress instead."}

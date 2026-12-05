@@ -173,7 +173,7 @@
       "pdf": 333,
       "card": "Book of Illiat (DH Core 146/270)"
     },
-    "summary": "Grimoire with Slumber (put a Very Close target Asleep), Arcane Barrage (spend any Hope for that many d6s of magic damage at Close range, once per rest) and Telepathy (spend a Hope to link minds with a visible target)."
+    "summary": "Grimoire with Slumber (Spellcast Roll: put a Very Close target Asleep until it takes damage or the GM spends a Fear to wake it), Arcane Barrage (spend any Hope for that many d6s of magic damage at Close range, once per rest) and Telepathy (spend a Hope to link minds with a visible target until your next rest)."
   },
   {
     "id": "book-of-tyfar",
@@ -301,11 +301,11 @@
       "pdf": 339,
       "card": "Gifted Tracker (DH Core 208/270)"
     },
-    "summary": "When tracking creatures by their signs, spend any number of Hope to ask the GM that many questions about them. Gain +1 Evasion against creatures you tracked this way."
+    "summary": "When tracking creatures by their signs, spend any number of Hope to ask the GM that many questions from the tracking list (direction, time passed, activity, numbers). Gain +1 Evasion against creatures you tracked this way."
   },
   {
     "id": "natures-tongue",
-    "name": "Nature’S Tongue",
+    "name": "Nature’s Tongue",
     "domain": "sage",
     "level": 1,
     "type": "ability",
@@ -315,7 +315,7 @@
       "book": "core",
       "page": 338,
       "pdf": 339,
-      "card": "Nature’S Tongue (DH Core 209/270)"
+      "card": "Nature’s Tongue (DH Core 209/270)"
     },
     "summary": "You can speak with plants and animals using an Instinct Roll (12). Also, before a Spellcast Roll in a natural environment, spend a Hope for +2 to the roll."
   },

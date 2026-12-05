@@ -43,7 +43,7 @@ export function titleCase(s) {
   return s
     .toLowerCase()
     .split(' ')
-    .map((w, i) => (i > 0 && small.has(w) ? w : w.replace(/(^|[-’'])([a-z])/g, (_, p, c) => p + c.toUpperCase())))
+    .map((w, i) => (i > 0 && small.has(w) ? w : w.replace(/(^|-)([a-z])/g, (_, p, c) => p + c.toUpperCase())))
     .join(' ');
 }
 

@@ -1,0 +1,204 @@
+== pdf 29
+class bard: evasion=10 hp=5 domains=grace+codex items=a romance novel | a letter never opened hopeCost={"hope":3} subclasses=troubadour,wordsmith
+subclass troubadour (bard): spellcastTrait=presence
+== pdf 30
+subclass wordsmith (bard): spellcastTrait=presence
+== pdf 31
+class druid: evasion=10 hp=6 domains=sage+arcana items=a small bag of rocks and bones | a strange pendant found in the dirt hopeCost={"hope":3} subclasses=warden-of-the-elements,warden-of-renewal
+subclass warden-of-the-elements (druid): spellcastTrait=instinct
+== pdf 32
+subclass warden-of-renewal (druid): spellcastTrait=instinct
+== pdf 37
+class guardian: evasion=9 hp=7 domains=valor+blade items=a totem from your mentor | a secret key hopeCost={"hope":3} subclasses=stalwart,vengeance
+subclass stalwart (guardian): spellcastTrait=null
+subclass stalwart foundation "Unwavering" effects=thrMajor+1,thrSevere+1
+subclass stalwart specialization "Unrelenting" effects=thrMajor+2,thrSevere+2
+subclass stalwart mastery "Undaunted" effects=thrMajor+3,thrSevere+3
+subclass vengeance (guardian): spellcastTrait=null
+subclass vengeance foundation "At Ease" effects=stress+1
+== pdf 39
+class ranger: evasion=12 hp=6 domains=bone+sage items=a trophy from your first kill | a seemingly broken compass hopeCost={"hope":3} subclasses=beastbound,wayfinder
+subclass beastbound (ranger): spellcastTrait=agility
+== pdf 40
+subclass wayfinder (ranger): spellcastTrait=agility
+== pdf 43
+class rogue: evasion=12 hp=6 domains=midnight+grace items=a set of forgery tools | a grappling hook hopeCost={"hope":3} subclasses=nightwalker,syndicate
+subclass nightwalker (rogue): spellcastTrait=finesse
+subclass nightwalker mastery "Fleeting Shadow" effects=evasion+1
+== pdf 44
+subclass syndicate (rogue): spellcastTrait=finesse
+== pdf 45
+class seraph: evasion=9 hp=7 domains=splendor+valor items=a bundle of offerings | a sigil of your god hopeCost={"hope":3} subclasses=divine-wielder,winged-sentinel
+subclass divine-wielder (seraph): spellcastTrait=strength
+== pdf 46
+subclass winged-sentinel (seraph): spellcastTrait=strength
+subclass winged-sentinel mastery "Ascendant" effects=thrSevere+4
+== pdf 47
+class sorcerer: evasion=10 hp=6 domains=arcana+midnight items=a whispering orb | a family heirloom hopeCost={"hope":3} subclasses=elemental-origin,primal-origin
+subclass elemental-origin (sorcerer): spellcastTrait=instinct
+== pdf 48
+subclass primal-origin (sorcerer): spellcastTrait=instinct
+== pdf 49
+class warrior: evasion=11 hp=6 domains=blade+bone items=the drawing of a lover | a sharpening stone hopeCost={"hope":3} subclasses=call-of-the-brave,call-of-the-slayer
+subclass call-of-the-brave (warrior): spellcastTrait=null
+subclass call-of-the-slayer (warrior): spellcastTrait=null
+== pdf 51
+class wizard: evasion=11 hp=5 domains=codex+splendor items=a book you’re trying to translate | a tiny, harmless elemental pet hopeCost={"hope":3} subclasses=school-of-knowledge,school-of-war
+subclass school-of-knowledge (wizard): spellcastTrait=knowledge
+subclass school-of-knowledge foundation "Prepared" effects=domainCards+1
+subclass school-of-knowledge specialization "Accomplished" effects=domainCards+1
+subclass school-of-knowledge mastery "Brilliant" effects=domainCards+1
+== pdf 52
+subclass school-of-war (wizard): spellcastTrait=knowledge
+subclass school-of-war foundation "Battlemage" effects=hp+1
+== pdf 54
+ancestry clank #1 "Purposeful Design" effects=none
+ancestry clank #2 "Efficient" effects=none
+== pdf 55
+ancestry drakona #1 "Scales" effects=none
+ancestry drakona #2 "Elemental Breath" effects=none
+== pdf 56
+ancestry dwarf #1 "Thick Skin" effects=none
+ancestry dwarf #2 "Increased Fortitude" effects=none
+== pdf 57
+ancestry elf #1 "Quick Reactions" effects=none
+ancestry elf #2 "Celestial Trance" effects=none
+== pdf 58
+ancestry faerie #1 "Luckbender" effects=none
+ancestry faerie #2 "Wings" effects=none
+== pdf 59
+ancestry faun #1 "Caprine Leap" effects=none
+ancestry faun #2 "Kick" effects=none
+== pdf 60
+ancestry firbolg #1 "Charge" effects=none
+ancestry firbolg #2 "Unshakable" effects=none
+== pdf 61
+ancestry fungril #1 "Fungril Network" effects=none
+ancestry fungril #2 "Death Connection" effects=none
+== pdf 62
+ancestry galapa #1 "Shell" effects=thrMajorproficiency,thrSevereproficiency
+ancestry galapa #2 "Retract" effects=none
+== pdf 63
+ancestry giant #1 "Endurance" effects=hp+1(creation)
+ancestry giant #2 "Reach" effects=none
+== pdf 64
+ancestry goblin #1 "Surefooted" effects=none
+ancestry goblin #2 "Danger Sense" effects=none
+== pdf 65
+ancestry halfling #1 "Luckbringer" effects=none
+ancestry halfling #2 "Internal Compass" effects=none
+== pdf 66
+ancestry human #1 "High Stamina" effects=stress+1(creation)
+ancestry human #2 "Adaptability" effects=none
+== pdf 67
+ancestry infernis #1 "Fearless" effects=none
+ancestry infernis #2 "Dread Visage" effects=none
+== pdf 68
+ancestry katari #1 "Feline Instincts" effects=none
+ancestry katari #2 "Retracting Claws" effects=none
+== pdf 69
+ancestry orc #1 "Sturdy" effects=none
+ancestry orc #2 "Tusks" effects=none
+== pdf 70
+ancestry ribbet #1 "Amphibious" effects=none
+ancestry ribbet #2 "Long Tongue" effects=none
+== pdf 71
+ancestry simiah #1 "Natural Climber" effects=none
+ancestry simiah #2 "Nimble" effects=evasion+1(creation)
+== pdf 74
+community highborne "Privilege" effects=none
+== pdf 75
+community loreborne "Well-Read" effects=none
+== pdf 76
+community orderborne "Dedicated" effects=none
+== pdf 77
+community ridgeborne "Steady" effects=none
+== pdf 78
+community seaborne "Know the Tide" effects=none
+== pdf 79
+community slyborne "Scoundrel" effects=none
+== pdf 80
+community underborne "Low-Light Living" effects=none
+== pdf 81
+community wanderborne "Nomadic Pack" effects=none
+== pdf 82
+community wildborne "Lightfoot" effects=none
+== pdf 116
+weapon broadsword: slot=primary cat=physical trait=agility range=melee dmg=d8+0 phy burden=1 feature=Reliable effects=none
+weapon longsword: slot=primary cat=physical trait=agility range=melee dmg=d10+3 phy burden=2 feature=- effects=none
+weapon battleaxe: slot=primary cat=physical trait=strength range=melee dmg=d10+3 phy burden=2 feature=- effects=none
+weapon greatsword: slot=primary cat=physical trait=strength range=melee dmg=d10+3 phy burden=2 feature=Massive effects=evasion-1
+weapon mace: slot=primary cat=physical trait=strength range=melee dmg=d8+1 phy burden=1 feature=- effects=none
+weapon warhammer: slot=primary cat=physical trait=strength range=melee dmg=d12+3 phy burden=2 feature=Heavy effects=evasion-1
+weapon dagger: slot=primary cat=physical trait=finesse range=melee dmg=d8+1 phy burden=1 feature=- effects=none
+weapon quarterstaff: slot=primary cat=physical trait=instinct range=melee dmg=d10+3 phy burden=2 feature=- effects=none
+weapon cutlass: slot=primary cat=physical trait=presence range=melee dmg=d8+1 phy burden=1 feature=- effects=none
+weapon rapier: slot=primary cat=physical trait=presence range=melee dmg=d8+0 phy burden=1 feature=Quick effects=none
+weapon halberd: slot=primary cat=physical trait=strength range=veryClose dmg=d10+2 phy burden=2 feature=Cumbersome effects=finesse-1
+weapon spear: slot=primary cat=physical trait=finesse range=veryClose dmg=d8+3 phy burden=2 feature=- effects=none
+weapon shortbow: slot=primary cat=physical trait=agility range=far dmg=d6+3 phy burden=2 feature=- effects=none
+weapon crossbow: slot=primary cat=physical trait=finesse range=far dmg=d6+1 phy burden=1 feature=- effects=none
+weapon longbow: slot=primary cat=physical trait=agility range=veryFar dmg=d8+3 phy burden=2 feature=Cumbersome effects=finesse-1
+weapon arcane-gauntlets: slot=primary cat=magic trait=strength range=melee dmg=d10+3 mag burden=2 feature=- effects=none
+weapon hallowed-axe: slot=primary cat=magic trait=strength range=melee dmg=d8+1 mag burden=1 feature=- effects=none
+weapon glowing-rings: slot=primary cat=magic trait=agility range=veryClose dmg=d10+2 mag burden=2 feature=- effects=none
+weapon hand-runes: slot=primary cat=magic trait=instinct range=veryClose dmg=d10+0 mag burden=1 feature=- effects=none
+weapon returning-blade: slot=primary cat=magic trait=finesse range=close dmg=d8+0 mag burden=1 feature=Returning effects=none
+weapon shortstaff: slot=primary cat=magic trait=instinct range=close dmg=d8+1 mag burden=1 feature=- effects=none
+weapon dualstaff: slot=primary cat=magic trait=instinct range=far dmg=d6+3 mag burden=2 feature=- effects=none
+weapon scepter: slot=primary cat=magic trait=presence range=far dmg=d6+0 mag burden=2 feature=Versatile effects=none
+weapon wand: slot=primary cat=magic trait=knowledge range=far dmg=d6+1 mag burden=1 feature=- effects=none
+weapon greatstaff: slot=primary cat=magic trait=knowledge range=veryFar dmg=d6+0 mag burden=2 feature=Powerful effects=none
+== pdf 124
+weapon light-frame-wheelchair: slot=wheelchair cat=physical trait=agility range=melee dmg=d8+0 phy burden=1 feature=Quick effects=none
+weapon heavy-frame-wheelchair: slot=wheelchair cat=physical trait=strength range=melee dmg=d12+3 phy burden=2 feature=Heavy effects=evasion-1
+weapon arcane-frame-wheelchair: slot=wheelchair cat=magic trait=spellcast range=far dmg=d6+0 mag burden=1 feature=Reliable effects=none
+== pdf 125
+weapon shortsword: slot=secondary cat=physical trait=agility range=melee dmg=d8+0 phy burden=1 feature=Paired effects=none
+weapon round-shield: slot=secondary cat=physical trait=strength range=melee dmg=d4+0 phy burden=1 feature=Protective effects=armorScore+1
+weapon tower-shield: slot=secondary cat=physical trait=strength range=melee dmg=d6+0 phy burden=1 feature=Barrier effects=armorScore+2,evasion-1
+weapon small-dagger: slot=secondary cat=physical trait=finesse range=melee dmg=d8+0 phy burden=1 feature=Paired effects=none
+weapon whip: slot=secondary cat=physical trait=presence range=veryClose dmg=d6+0 phy burden=1 feature=Startling effects=none
+weapon grappler: slot=secondary cat=physical trait=finesse range=close dmg=d6+0 phy burden=1 feature=Hooked effects=none
+weapon hand-crossbow: slot=secondary cat=physical trait=finesse range=far dmg=d6+1 phy burden=1 feature=- effects=none
+== pdf 127
+armor gambeson-armor: thresholds=5/11 score=3 feature=Flexible effects=evasion+1
+armor leather-armor: thresholds=6/13 score=3 feature=- effects=none
+armor chainmail-armor: thresholds=7/15 score=4 feature=Heavy effects=evasion-1
+armor full-plate-armor: thresholds=8/17 score=4 feature=Very Heavy effects=evasion-2,agility-1
+== pdf 329
+card rune-ward domain=arcana level=1 type=spell recall=0 (Rune Ward (DH Core 082/270))
+card unleash-chaos domain=arcana level=1 type=spell recall=1 (Unleash Chaos (DH Core 083/270))
+card wall-walk domain=arcana level=1 type=spell recall=1 (Wall Walk (DH Core 084/270))
+== pdf 330
+card get-back-up domain=blade level=1 type=ability recall=1 (Get Back Up (DH Core 103/270))
+card not-good-enough domain=blade level=1 type=ability recall=1 (Not Good Enough (DH Core 104/270))
+card whirlwind domain=blade level=1 type=ability recall=0 (Whirlwind (DH Core 105/270))
+== pdf 332
+card deft-maneuvers domain=bone level=1 type=ability recall=0 (Deft Maneuvers (DH Core 124/270))
+card i-see-it-coming domain=bone level=1 type=ability recall=1 (I See It Coming (DH Core 125/270))
+card untouchable domain=bone level=1 type=ability recall=1 (Untouchable (DH Core 126/270))
+== pdf 333
+card book-of-ava domain=codex level=1 type=grimoire recall=2 (Book of Ava (DH Core 145/270))
+card book-of-illiat domain=codex level=1 type=grimoire recall=2 (Book of Illiat (DH Core 146/270))
+card book-of-tyfar domain=codex level=1 type=grimoire recall=2 (Book of Tyfar (DH Core 147/270))
+== pdf 335
+card deft-deceiver domain=grace level=1 type=ability recall=0 (Deft Deceiver (DH Core 166/270))
+card enrapture domain=grace level=1 type=spell recall=0 (Enrapture (DH Core 167/270))
+card inspirational-words domain=grace level=1 type=ability recall=1 (Inspirational Words (DH Core 168/270))
+== pdf 337
+card pick-and-pull domain=midnight level=1 type=ability recall=0 (Pick and Pull (DH Core 187/270))
+card rain-of-blades domain=midnight level=1 type=spell recall=1 (Rain of Blades (DH Core 188/270))
+card uncanny-disguise domain=midnight level=1 type=spell recall=0 (Uncanny Disguise (DH Core 189/270))
+== pdf 339
+card gifted-tracker domain=sage level=1 type=ability recall=0 (Gifted Tracker (DH Core 208/270))
+card natures-tongue domain=sage level=1 type=ability recall=0 (Nature’S Tongue (DH Core 209/270))
+card vicious-entangle domain=sage level=1 type=spell recall=1 (Vicious Entangle (DH Core 210/270))
+== pdf 341
+card bolt-beacon domain=splendor level=1 type=spell recall=1 (Bolt Beacon (DH Core 229/270))
+card mending-touch domain=splendor level=1 type=spell recall=1 (Mending Touch (DH Core 230/270))
+card reassurance domain=splendor level=1 type=ability recall=0 (Reassurance (DH Core 231/270))
+== pdf 342
+card bare-bones domain=valor level=1 type=ability recall=0 (Bare Bones (DH Core 250/270))
+card forceful-push domain=valor level=1 type=ability recall=0 (Forceful Push (DH Core 251/270))
+card i-am-your-shield domain=valor level=1 type=ability recall=1 (I Am Your Shield (DH Core 252/270))

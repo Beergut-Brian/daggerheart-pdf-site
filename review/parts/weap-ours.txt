@@ -1,0 +1,43 @@
+== pdf 116
+weapon broadsword: slot=primary cat=physical trait=agility range=melee dmg=d8+0 phy burden=1 feature=Reliable effects=none
+weapon longsword: slot=primary cat=physical trait=agility range=melee dmg=d10+3 phy burden=2 feature=- effects=none
+weapon battleaxe: slot=primary cat=physical trait=strength range=melee dmg=d10+3 phy burden=2 feature=- effects=none
+weapon greatsword: slot=primary cat=physical trait=strength range=melee dmg=d10+3 phy burden=2 feature=Massive effects=evasion-1
+weapon mace: slot=primary cat=physical trait=strength range=melee dmg=d8+1 phy burden=1 feature=- effects=none
+weapon warhammer: slot=primary cat=physical trait=strength range=melee dmg=d12+3 phy burden=2 feature=Heavy effects=evasion-1
+weapon dagger: slot=primary cat=physical trait=finesse range=melee dmg=d8+1 phy burden=1 feature=- effects=none
+weapon quarterstaff: slot=primary cat=physical trait=instinct range=melee dmg=d10+3 phy burden=2 feature=- effects=none
+weapon cutlass: slot=primary cat=physical trait=presence range=melee dmg=d8+1 phy burden=1 feature=- effects=none
+weapon rapier: slot=primary cat=physical trait=presence range=melee dmg=d8+0 phy burden=1 feature=Quick effects=none
+weapon halberd: slot=primary cat=physical trait=strength range=veryClose dmg=d10+2 phy burden=2 feature=Cumbersome effects=finesse-1
+weapon spear: slot=primary cat=physical trait=finesse range=veryClose dmg=d8+3 phy burden=2 feature=- effects=none
+weapon shortbow: slot=primary cat=physical trait=agility range=far dmg=d6+3 phy burden=2 feature=- effects=none
+weapon crossbow: slot=primary cat=physical trait=finesse range=far dmg=d6+1 phy burden=1 feature=- effects=none
+weapon longbow: slot=primary cat=physical trait=agility range=veryFar dmg=d8+3 phy burden=2 feature=Cumbersome effects=finesse-1
+weapon arcane-gauntlets: slot=primary cat=magic trait=strength range=melee dmg=d10+3 mag burden=2 feature=- effects=none
+weapon hallowed-axe: slot=primary cat=magic trait=strength range=melee dmg=d8+1 mag burden=1 feature=- effects=none
+weapon glowing-rings: slot=primary cat=magic trait=agility range=veryClose dmg=d10+2 mag burden=2 feature=- effects=none
+weapon hand-runes: slot=primary cat=magic trait=instinct range=veryClose dmg=d10+0 mag burden=1 feature=- effects=none
+weapon returning-blade: slot=primary cat=magic trait=finesse range=close dmg=d8+0 mag burden=1 feature=Returning effects=none
+weapon shortstaff: slot=primary cat=magic trait=instinct range=close dmg=d8+1 mag burden=1 feature=- effects=none
+weapon dualstaff: slot=primary cat=magic trait=instinct range=far dmg=d6+3 mag burden=2 feature=- effects=none
+weapon scepter: slot=primary cat=magic trait=presence range=far dmg=d6+0 mag burden=2 feature=Versatile effects=none
+weapon wand: slot=primary cat=magic trait=knowledge range=far dmg=d6+1 mag burden=1 feature=- effects=none
+weapon greatstaff: slot=primary cat=magic trait=knowledge range=veryFar dmg=d6+0 mag burden=2 feature=Powerful effects=none
+== pdf 124
+weapon light-frame-wheelchair: slot=wheelchair cat=physical trait=agility range=melee dmg=d8+0 phy burden=1 feature=Quick effects=none
+weapon heavy-frame-wheelchair: slot=wheelchair cat=physical trait=strength range=melee dmg=d12+3 phy burden=2 feature=Heavy effects=evasion-1
+weapon arcane-frame-wheelchair: slot=wheelchair cat=magic trait=spellcast range=far dmg=d6+0 mag burden=1 feature=Reliable effects=none
+== pdf 125
+weapon shortsword: slot=secondary cat=physical trait=agility range=melee dmg=d8+0 phy burden=1 feature=Paired effects=none
+weapon round-shield: slot=secondary cat=physical trait=strength range=melee dmg=d4+0 phy burden=1 feature=Protective effects=armorScore+1
+weapon tower-shield: slot=secondary cat=physical trait=strength range=melee dmg=d6+0 phy burden=1 feature=Barrier effects=armorScore+2,evasion-1
+weapon small-dagger: slot=secondary cat=physical trait=finesse range=melee dmg=d8+0 phy burden=1 feature=Paired effects=none
+weapon whip: slot=secondary cat=physical trait=presence range=veryClose dmg=d6+0 phy burden=1 feature=Startling effects=none
+weapon grappler: slot=secondary cat=physical trait=finesse range=close dmg=d6+0 phy burden=1 feature=Hooked effects=none
+weapon hand-crossbow: slot=secondary cat=physical trait=finesse range=far dmg=d6+1 phy burden=1 feature=- effects=none
+== pdf 127
+armor gambeson-armor: thresholds=5/11 score=3 feature=Flexible effects=evasion+1
+armor leather-armor: thresholds=6/13 score=3 feature=- effects=none
+armor chainmail-armor: thresholds=7/15 score=4 feature=Heavy effects=evasion-1
+armor full-plate-armor: thresholds=8/17 score=4 feature=Very Heavy effects=evasion-2,agility-1

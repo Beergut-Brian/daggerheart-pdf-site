@@ -24,7 +24,16 @@
           "book": "core",
           "page": 53,
           "pdf": 54
-        }
+        },
+        "effects": [
+          {
+            "stat": "experience",
+            "op": "add",
+            "value": 1,
+            "when": "creation",
+            "choice": "one Experience of the player's pick"
+          }
+        ]
       },
       {
         "id": "efficient",

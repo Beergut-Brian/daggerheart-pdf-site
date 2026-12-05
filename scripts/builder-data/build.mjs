@@ -150,6 +150,8 @@ const rules = {
   startingDomainCards: { count: 2, level: 1, src: src(22) },
   caps: { hp: { value: 12, src: src(92) }, stress: { value: 12, src: src(93) }, armorScore: { value: 12, src: src(115) } },
   thresholds: { rule: 'base thresholds plus level', unarmored: { armorScore: 0, major: 'level', severe: '2 x level' }, src: src(115) },
+  // R1: level-up table (pdf 110-112) and starting equipment (pdf 19-20), read from the page images
+  ...readJson(path.join(ROOT, 'scripts/builder-data/rules-extra.json')),
 };
 
 const pdfDir = process.env.PDF_DIR || '/srv/ai-hub/jobs/daggerheart-site-2026-10-23/pdfs';

@@ -1,4 +1,22 @@
 {
-  "bIdAlias": { "ribbit": "ribbet" },
-  "overrides": []
+  "bIdAlias": {
+    "ribbit": "ribbet"
+  },
+  "overrides": [
+    {
+      "file": "ancestries",
+      "id": "clank",
+      "path": "features.0.effects",
+      "value": [
+        {
+          "stat": "experience",
+          "op": "add",
+          "value": 1,
+          "when": "creation",
+          "choice": "one Experience of the player's pick"
+        }
+      ],
+      "why": "R1: pdf 54 Purposeful Design gives a permanent +1 to one Experience at creation; both D1 passes left it out"
+    }
+  ]
 }

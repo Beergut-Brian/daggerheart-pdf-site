@@ -1,0 +1,72 @@
+== pdf 54
+ancestry clank #1 "Purposeful Design" effects=none
+ancestry clank #2 "Efficient" effects=none
+== pdf 55
+ancestry drakona #1 "Scales" effects=none
+ancestry drakona #2 "Elemental Breath" effects=none
+== pdf 56
+ancestry dwarf #1 "Thick Skin" effects=none
+ancestry dwarf #2 "Increased Fortitude" effects=none
+== pdf 57
+ancestry elf #1 "Quick Reactions" effects=none
+ancestry elf #2 "Celestial Trance" effects=none
+== pdf 58
+ancestry faerie #1 "Luckbender" effects=none
+ancestry faerie #2 "Wings" effects=none
+== pdf 59
+ancestry faun #1 "Caprine Leap" effects=none
+ancestry faun #2 "Kick" effects=none
+== pdf 60
+ancestry firbolg #1 "Charge" effects=none
+ancestry firbolg #2 "Unshakable" effects=none
+== pdf 61
+ancestry fungril #1 "Fungril Network" effects=none
+ancestry fungril #2 "Death Connection" effects=none
+== pdf 62
+ancestry galapa #1 "Shell" effects=thrMajorproficiency,thrSevereproficiency
+ancestry galapa #2 "Retract" effects=none
+== pdf 63
+ancestry giant #1 "Endurance" effects=hp+1(creation)
+ancestry giant #2 "Reach" effects=none
+== pdf 64
+ancestry goblin #1 "Surefooted" effects=none
+ancestry goblin #2 "Danger Sense" effects=none
+== pdf 65
+ancestry halfling #1 "Luckbringer" effects=none
+ancestry halfling #2 "Internal Compass" effects=none
+== pdf 66
+ancestry human #1 "High Stamina" effects=stress+1(creation)
+ancestry human #2 "Adaptability" effects=none
+== pdf 67
+ancestry infernis #1 "Fearless" effects=none
+ancestry infernis #2 "Dread Visage" effects=none
+== pdf 68
+ancestry katari #1 "Feline Instincts" effects=none
+ancestry katari #2 "Retracting Claws" effects=none
+== pdf 69
+ancestry orc #1 "Sturdy" effects=none
+ancestry orc #2 "Tusks" effects=none
+== pdf 70
+ancestry ribbet #1 "Amphibious" effects=none
+ancestry ribbet #2 "Long Tongue" effects=none
+== pdf 71
+ancestry simiah #1 "Natural Climber" effects=none
+ancestry simiah #2 "Nimble" effects=evasion+1(creation)
+== pdf 74
+community highborne "Privilege" effects=none
+== pdf 75
+community loreborne "Well-Read" effects=none
+== pdf 76
+community orderborne "Dedicated" effects=none
+== pdf 77
+community ridgeborne "Steady" effects=none
+== pdf 78
+community seaborne "Know the Tide" effects=none
+== pdf 79
+community slyborne "Scoundrel" effects=none
+== pdf 80
+community underborne "Low-Light Living" effects=none
+== pdf 81
+community wanderborne "Nomadic Pack" effects=none
+== pdf 82
+community wildborne "Lightfoot" effects=none
