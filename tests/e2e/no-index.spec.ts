@@ -6,8 +6,12 @@ test("robots.txt disallows everything for * and the AI crawlers; no sitemap", as
   const res = await request.get("/robots.txt");
   expect(res.status()).toBe(200);
   const txt = await res.text();
-  for (const agent of ["*", "GPTBot", "ClaudeBot", "Google-Extended", "Googlebot", "CCBot", "Applebot-Extended", "ImagesiftBot"]) {
+  for (const agent of ["*", "GPTBot", "ClaudeBot", "Google-Extended", "CCBot", "Applebot-Extended", "ImagesiftBot"]) {
     expect(txt).toMatch(new RegExp(`User-Agent: ${agent.replace(/[*-]/g, "\\$&")}\\nDisallow: /\\n`, "i"));
+  }
+  for (const agent of ["Googlebot", "Bingbot"]) {
+    expect(txt).toMatch(new RegExp(`User-Agent: ${agent}\\nAllow: /\\n`, "i"));
+    expect(txt).not.toMatch(new RegExp(`User-Agent: ${agent}\\nDisallow`, "i"));
   }
   expect(txt).not.toMatch(/sitemap/i);
   expect((await request.get("/sitemap.xml")).status()).toBe(404);

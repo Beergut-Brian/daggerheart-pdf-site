@@ -1,8 +1,14 @@
 import type { MetadataRoute } from "next";
 
-/** Personal site: nothing should be indexed or used for AI training. */
+/**
+ * Personal site: nothing should be indexed or used for AI training.
+ * Googlebot and Bingbot may crawl for now (Kaden, Dec 4): Google already indexed pages, and a crawler blocked here
+ * never sees the noindex header and tag, so the pages would stay in results. Switch them to Disallow once
+ * a site: search shows nothing (card daggerheart-noindex).
+ */
+export const recrawlAgents = ["Googlebot", "Bingbot"];
 const extra = [
-  "Google-Extended", "Googlebot", "Bingbot", "CCBot", "PerplexityBot", "Bytespider", "Amazonbot",
+  "Google-Extended", "CCBot", "PerplexityBot", "Bytespider", "Amazonbot",
   "Applebot", "Applebot-Extended", "meta-externalagent", "FacebookBot", "Diffbot", "cohere-ai",
   "YouBot", "DuckAssistBot", "Timpibot", "ImagesiftBot",
 ];
@@ -12,6 +18,10 @@ export const blockedAgents = [...new Set([...listed, ...extra])];
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", disallow: "/" }, ...blockedAgents.map((userAgent) => ({ userAgent, disallow: "/" }))],
+    rules: [
+      { userAgent: "*", disallow: "/" },
+      ...recrawlAgents.map((userAgent) => ({ userAgent, allow: "/" })),
+      ...blockedAgents.map((userAgent) => ({ userAgent, disallow: "/" })),
+    ],
   };
 }
