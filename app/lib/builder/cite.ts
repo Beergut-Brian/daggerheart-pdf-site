@@ -10,7 +10,7 @@ export const bookPageHref = (slug: string, pdfPage: number): string => `/resourc
 export function citeOf(src: Src): Cite {
   const label = BOOK_LABEL[src.book];
   const printed = src.page ?? src.pdf - 1;
-  return { label: `${label} p.${printed}`, href: bookPageHref(BOOK_SLUG[src.book], src.pdf), aria: `${label} page ${printed}, opens the book in a new tab` };
+  return { label: `${label} p.${printed}`, href: bookPageHref(BOOK_SLUG[src.book], src.pdf), aria: `${label} p.${printed}, opens the book in a new tab` };
 }
 
 /** Source of a rule printed on a core page. */

@@ -44,7 +44,7 @@ export default function Sheet({ c, d }: { c: Character; d: Derived }) {
     );
     return (
       <div className="wpn">
-        <span className="slot">{label} <span className="hands" aria-label={w.hands ? `${w.hands} hand${w.hands > 1 ? "s" : ""}` : "no hands"}><i className="on" />{w.hands === 2 ? <i className="on" /> : null}</span></span>
+        <span className="slot">{label} <span className="hands" role="img" aria-label={w.hands ? `${w.hands} hand${w.hands > 1 ? "s" : ""}` : "no hands"}><i className="on" />{w.hands === 2 ? <i className="on" /> : null}</span></span>
         <div className="f full"><span className="l">Name</span><span className="v">{w.name}</span></div>
         <div className="f"><span className="l">Trait &amp; range</span><span className="v">{w.trait ? cap(w.trait) : w.traitNote ?? "—"} {w.range}</span></div>
         <div className="f"><span className="l">Damage dice &amp; type</span><span className="v">{w.damage}</span></div>

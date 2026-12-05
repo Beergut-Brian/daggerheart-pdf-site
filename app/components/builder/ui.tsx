@@ -49,23 +49,18 @@ export function Opt(p: {
   blocked?: string; onPick: () => void; children?: ReactNode;
 }) {
   const pick = (e: MouseEvent) => { if ((e.target as HTMLElement).closest("a,input,select,textarea,button")) return; if (!p.blocked) p.onPick(); };
-  const key = (e: KeyboardEvent<HTMLLIElement>) => {
+  const key = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.target !== e.currentTarget) return;
     if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!p.blocked) p.onPick(); }
-    if (["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"].includes(e.key)) {
-      e.preventDefault();
-      const all = Array.from(e.currentTarget.closest("[role=radiogroup]")?.querySelectorAll<HTMLElement>(":scope [role=radio][data-opt]") ?? []);
-      const i = all.indexOf(e.currentTarget), step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
-      all[(i + step + all.length) % all.length]?.focus();
-    }
+    else arrowFocus(e);
   };
   const err = p.blocked ? `e-${p.id}` : undefined;
   return (
-    <li className={`opt${p.wide && p.checked ? " opt--wide" : ""}${p.blocked ? " opt--blocked" : ""}`} role="radio" data-opt={p.id} aria-checked={p.checked}
-      aria-disabled={p.blocked ? true : undefined} tabIndex={p.tab ? 0 : -1} aria-labelledby={`o-${p.id}`} aria-describedby={err} onClick={pick} onKeyDown={key}>
+    <li className={`opt${p.wide && p.checked ? " opt--wide" : ""}${p.blocked ? " opt--blocked" : ""}`} role="none" data-opt={p.id} data-checked={p.checked} onClick={pick}>
       <div className="opt-head">
-        <span className="radio" aria-hidden="true" />
-        <div>
+        <div className="opt-main" role="radio" aria-checked={p.checked} aria-disabled={p.blocked ? true : undefined} tabIndex={p.tab ? 0 : -1}
+          aria-labelledby={`o-${p.id}`} aria-describedby={err} onKeyDown={key}>
+          <span className="radio" aria-hidden="true" />
           <h3 className="opt-name" id={`o-${p.id}`}>{p.name}{p.book === "hope-and-fear" ? <> <BookTag book={p.book} /></> : null}</h3>
           <p className="opt-facts">{p.facts}</p>
         </div>
@@ -84,17 +79,19 @@ export function Group({ label, children, grid }: { label: string; children: Reac
   return <ul className={`opts${grid ? " opts--grid" : ""}`} role="radiogroup" aria-label={label}>{children}</ul>;
 }
 
-/** One option card in a checkbox group (domain cards). Space or click toggles. */
+/** One option card in a checkbox group (domain cards). Space or click toggles. The checkbox is the card's head; its cite chip sits beside it, not inside it. */
 export function Check(p: { id: string; name: string; facts: ReactNode; src: Src; book?: string; checked: boolean; blocked?: boolean; onToggle: () => void; children?: ReactNode }) {
   const toggle = () => { if (!p.blocked || p.checked) p.onToggle(); };
   return (
-    <li className={`opt${p.blocked && !p.checked ? " opt--blocked" : ""}`} role="checkbox" data-opt={p.id} aria-checked={p.checked} aria-disabled={p.blocked && !p.checked ? true : undefined}
-      tabIndex={0} aria-labelledby={`o-${p.id}`}
-      onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) toggle(); }}
-      onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === " " || e.key === "Enter")) { e.preventDefault(); toggle(); } }}>
+    <li className={`opt${p.blocked && !p.checked ? " opt--blocked" : ""}`} role="none" data-opt={p.id} data-checked={p.checked}
+      onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) toggle(); }}>
       <div className="opt-head">
-        <span className="radio check" aria-hidden="true" />
-        <div><h3 className="opt-name" id={`o-${p.id}`}>{p.name}{p.book === "hope-and-fear" ? <> <BookTag book={p.book} /></> : null}</h3><p className="opt-facts">{p.facts}</p></div>
+        <div className="opt-main" role="checkbox" aria-checked={p.checked} aria-disabled={p.blocked && !p.checked ? true : undefined} tabIndex={0} aria-labelledby={`o-${p.id}`}
+          onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === " " || e.key === "Enter")) { e.preventDefault(); toggle(); } }}>
+          <span className="radio check" aria-hidden="true" />
+          <h3 className="opt-name" id={`o-${p.id}`}>{p.name}{p.book === "hope-and-fear" ? <> <BookTag book={p.book} /></> : null}</h3>
+          <p className="opt-facts">{p.facts}</p>
+        </div>
         <div className="opt-side"><Cite src={p.src} /></div>
       </div>
       {p.children ? <div className="opt-body">{p.children}</div> : null}
@@ -106,7 +103,8 @@ export function Check(p: { id: string; name: string; facts: ReactNode; src: Src;
 export function arrowFocus(e: KeyboardEvent<HTMLElement>) {
   if (e.target !== e.currentTarget || !["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"].includes(e.key)) return;
   e.preventDefault();
-  const all = Array.from(e.currentTarget.closest("[role=radiogroup]")?.querySelectorAll<HTMLElement>("[role=radio]") ?? []);
+  const group = e.currentTarget.closest("[role=radiogroup]");
+  const all = Array.from(group?.querySelectorAll<HTMLElement>("[role=radio]") ?? []).filter((r) => r.closest("[role=radiogroup]") === group);
   const i = all.indexOf(e.currentTarget), step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
   all[(i + step + all.length) % all.length]?.focus();
 }

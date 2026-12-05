@@ -54,12 +54,13 @@ export function StepClass({ c, set }: StepProps) {
                       <h3>Choose a subclass</h3>
                       <ul className="subs" role="none">
                         {subs.map((s, i) => (
-                          <li key={s.id} className="bsub" role="radio" aria-checked={c.subclassId === s.id} tabIndex={c.subclassId === s.id || (!c.subclassId && i === 0) ? 0 : -1}
-                            aria-labelledby={`s-${s.id}`} data-sub={s.id}
-                            onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) set((x) => ({ ...x, subclassId: s.id })); }}
-                            onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); set((x) => ({ ...x, subclassId: s.id })); } else arrowFocus(e); }}>
-                            <span className="radio" aria-hidden="true" />
-                            <div><b id={`s-${s.id}`}>{s.name}{s.book === "hope-and-fear" ? <> <BookTag book={s.book} /></> : null}</b><span className="s">Spellcast: {s.spellcastTrait ? cap(s.spellcastTrait) : "none"} · {s.foundation.map((f) => f.name).join(", ")}</span></div>
+                          <li key={s.id} className="bsub bsub--cite" role="none" data-sub={s.id} data-checked={c.subclassId === s.id}
+                            onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) set((x) => ({ ...x, subclassId: s.id })); }}>
+                            <div className="bsub-main" role="radio" aria-checked={c.subclassId === s.id} tabIndex={c.subclassId === s.id || (!c.subclassId && i === 0) ? 0 : -1} aria-labelledby={`s-${s.id}`}
+                              onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); set((x) => ({ ...x, subclassId: s.id })); } else arrowFocus(e); }}>
+                              <span className="radio" aria-hidden="true" />
+                              <div><b id={`s-${s.id}`}>{s.name}{s.book === "hope-and-fear" ? <> <BookTag book={s.book} /></> : null}</b><span className="s">Spellcast: {s.spellcastTrait ? cap(s.spellcastTrait) : "none"} · {s.foundation.map((f) => f.name).join(", ")}</span></div>
+                            </div>
                             <Cite src={s.src} />
                           </li>
                         ))}
@@ -87,8 +88,9 @@ function SubDetails({ sub, c, setFc, str }: { sub: NonNullable<ReturnType<typeof
       {sub.id === "elemental-origin" ? (
         <div className="subq" role="radiogroup" aria-label="Element"><h3>Choose your element</h3>
           <ul className="subs" role="none">{ELEMENTS.map((el) => (
-            <li key={el} className="bsub" role="radio" aria-checked={str("element") === el} tabIndex={0} onClick={() => setFc("element", el)} onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); setFc("element", el); } }}>
-              <span className="radio" aria-hidden="true" /><div><b>{cap(el)}</b></div><Cite src={ELEMENT_SRC} /></li>))}</ul></div>
+            <li key={el} className="bsub bsub--cite" role="none" data-checked={str("element") === el} onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) setFc("element", el); }}>
+              <div className="bsub-main" role="radio" aria-checked={str("element") === el} tabIndex={0} onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); setFc("element", el); } }}>
+                <span className="radio" aria-hidden="true" /><div><b>{cap(el)}</b></div></div><Cite src={ELEMENT_SRC} /></li>))}</ul></div>
       ) : null}
       {cls.id === "warlock" ? (
         <>
@@ -143,8 +145,9 @@ export function StepHeritage({ c, set }: StepProps) {
       <div className="subq" role="radiogroup" aria-label="Ancestry kind">
         <ul className="subs" role="none">
           {(["single", "mixed"] as const).map((m) => (
-            <li key={m} className="bsub" role="radio" aria-checked={mode === m} tabIndex={0} onClick={() => setMode2(m)} onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); setMode2(m); } }}>
-              <span className="radio" aria-hidden="true" /><div><b>{m === "single" ? "One ancestry" : "Mixed ancestry"}</b><span className="s">{m === "single" ? "Both features of one ancestry" : "One feature from each of two ancestries"}</span></div>{m === "mixed" ? <Cite src={core(71)} /> : <span />}</li>
+            <li key={m} className="bsub bsub--cite" role="none" data-checked={mode === m} onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) setMode2(m); }}>
+              <div className="bsub-main" role="radio" aria-checked={mode === m} tabIndex={0} onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); setMode2(m); } }}>
+                <span className="radio" aria-hidden="true" /><div><b>{m === "single" ? "One ancestry" : "Mixed ancestry"}</b><span className="s">{m === "single" ? "Both features of one ancestry" : "One feature from each of two ancestries"}</span></div></div>{m === "mixed" ? <Cite src={core(71)} /> : null}</li>
           ))}
         </ul>
       </div>
@@ -300,8 +303,13 @@ export function StepEquipment({ c, set, d }: StepProps) {
     </>
   );
   const none = (id: string, label: string, checked: boolean, pick: () => void, tab: boolean, note: string) => (
-    <li className="opt" role="radio" data-opt={id} aria-checked={checked} tabIndex={tab ? 0 : -1} aria-labelledby={`o-${id}`} onClick={pick} onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); pick(); } else arrowFocus(e); }}>
-      <div className="opt-head"><span className="radio" aria-hidden="true" /><div><h3 className="opt-name" id={`o-${id}`}>{label}</h3><p className="opt-facts">{note}</p></div><div className="opt-side" /></div></li>
+    <li className="opt" role="none" data-opt={id} data-checked={checked} onClick={pick}>
+      <div className="opt-head">
+        <div className="opt-main" role="radio" aria-checked={checked} tabIndex={tab ? 0 : -1} aria-labelledby={`o-${id}`} onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); pick(); } else arrowFocus(e); }}>
+          <span className="radio" aria-hidden="true" /><h3 className="opt-name" id={`o-${id}`}>{label}</h3><p className="opt-facts">{note}</p>
+        </div>
+      </div>
+    </li>
   );
   const pIds = primaries.map((w) => w.id), tabP = tabFor(cls?.grantedWeapon ? ["none-p", ...pIds] : pIds, c.primaryId ?? (cls?.grantedWeapon ? "none-p" : null));
   const sIds = secondaries.map((w) => w.id), tabS = tabFor(["none-s", ...sIds], c.secondaryId ?? "none-s");

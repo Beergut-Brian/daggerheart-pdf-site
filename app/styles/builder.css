@@ -51,15 +51,15 @@
 }
 .opt-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); min-height: 4rem; }
 .radio { width: 1.25rem; height: 1.25rem; border-radius: var(--radius-full); border: 2px solid var(--color-text-dim); display: grid; place-items: center; flex: none; }
-.opt[aria-checked="true"] > .opt-head .radio, .bsub[aria-checked="true"] .radio { border-color: var(--color-ember); }
-.opt[aria-checked="true"] > .opt-head .radio::after, .bsub[aria-checked="true"] .radio::after { content: ""; width: 0.625rem; height: 0.625rem; border-radius: var(--radius-full); background: var(--color-ember); }
+.opt[data-checked="true"] > .opt-head .radio, .bsub[aria-checked="true"] .radio, .bsub[data-checked="true"] .radio { border-color: var(--color-ember); }
+.opt[data-checked="true"] > .opt-head .radio::after, .bsub[aria-checked="true"] .radio::after, .bsub[data-checked="true"] .radio::after { content: ""; width: 0.625rem; height: 0.625rem; border-radius: var(--radius-full); background: var(--color-ember); }
 .opt-name { margin: 0; font-size: var(--text-lead); font-weight: var(--weight-medium); line-height: var(--leading-tight); display: flex; gap: var(--space-2); align-items: baseline; flex-wrap: wrap; }
 .opt-facts { margin: var(--space-1) 0 0; font-size: var(--text-small); color: var(--color-text-soft); line-height: 1.4; }
 .opt-facts b { color: var(--color-text); font-weight: var(--weight-medium); }
 .opt-side { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); }
 .opt-more { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) 0 0; color: var(--color-text-soft); border-radius: var(--radius-sm); }
 .opt-more svg { width: 1.125rem; height: 1.125rem; }
-.opt[aria-checked="true"] { border-color: var(--color-ember); background: var(--color-surface-2); }
+.opt[data-checked="true"] { border-color: var(--color-ember); background: var(--color-surface-2); }
 .opt--blocked { opacity: 1; }
 .opt--blocked .opt-name, .opt--blocked .opt-facts { color: var(--color-text-dim); }
 .opt-body { border-top: 1px solid var(--color-line); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-4); }
@@ -84,7 +84,7 @@
 .subq h3 { margin: 0; font-size: var(--text-body); font-weight: var(--weight-semibold); }
 .subs { display: grid; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
 .bsub { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-3); border: 1px solid var(--color-line-strong); border-radius: var(--radius-md); background: var(--color-surface); min-height: 3.5rem; }
-.bsub[aria-checked="true"] { border-color: var(--color-ember); }
+.bsub[aria-checked="true"], .bsub[data-checked="true"] { border-color: var(--color-ember); }
 .bsub b { display: block; font-weight: var(--weight-medium); }
 .bsub span.s { font-size: var(--text-small); color: var(--color-text-soft); }
 .err { display: flex; gap: var(--space-3); align-items: flex-start; justify-content: space-between; padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--color-ember); background: var(--color-surface); font-size: var(--text-small); color: var(--color-text); }
@@ -274,12 +274,13 @@
 /* fixes after first render */
 .b-stepbtn { white-space: nowrap; }
 .sum-toggle > svg { width: 1.25rem; height: 1.25rem; color: var(--color-text-soft); flex: none; }
-.opt-head { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "radio name side" "radio facts facts"; row-gap: var(--space-1); }
-.opt-head > .radio { grid-area: radio; }
-.opt-head > div:not(.opt-side) { display: contents; }
-.opt-head .opt-name { grid-area: name; align-self: center; }
-.opt-head .opt-facts { grid-area: facts; margin: 0; }
-.opt-head .opt-side { grid-area: side; }
+.opt-head { grid-template-columns: minmax(0, 1fr) auto; }
+/* the radio (or checkbox) is the head's left part; the cite chip is its sibling, so no link sits inside the control */
+.opt-main { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "radio name" "radio facts"; column-gap: var(--space-3); row-gap: var(--space-1); align-items: center; min-width: 0; cursor: pointer; border-radius: var(--radius-sm); }
+.opt-main > .radio { grid-area: radio; }
+.opt-main .opt-name { grid-area: name; align-self: center; }
+.opt-main .opt-facts { grid-area: facts; margin: 0; }
+.opt-head .opt-side { align-self: center; }
 @media (max-width: 699px) { .b-save .long { display: none; } }
 @media (min-width: 700px) { .b-save .short { display: none; } }
 .cite-focus-demo .cite { outline: 2px solid var(--color-ember); outline-offset: 2px; }
@@ -301,9 +302,10 @@ h2.b-mock-label { font-weight: var(--weight-regular); margin-top: 0; }
 .bsub label { cursor: pointer; }
 .bsub label b { display: block; }
 .b-layout > section { min-width: 0; }
-.opt:focus-visible, .bsub:focus-visible, .bbtn:focus-visible, .why:focus-visible, .linkish:focus-visible, .cite:focus-visible, .b-stepbtn:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 2px; }
-.opt[aria-disabled="true"] { cursor: not-allowed; }
-.opt[role="radio"], .bsub[role="radio"] { cursor: pointer; }
+.opt-main:focus-visible, .bsub-main:focus-visible, .bsub:focus-visible, .bbtn:focus-visible, .why:focus-visible, .linkish:focus-visible, .cite:focus-visible, .b-stepbtn:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 2px; }
+.opt--blocked .opt-main { cursor: not-allowed; }
+.opt[data-opt] { cursor: pointer; }
+.bsub[role="radio"], .bsub--cite { cursor: pointer; }
 .sumbar .err { margin-top: var(--space-2); }
 @media (max-width: 1023px) { .sumbar .sum-panel { max-height: 45vh; overflow: auto; } }
 @media (max-width: 1023px) {
@@ -318,9 +320,7 @@ h2.b-mock-label { font-weight: var(--weight-regular); margin-top: 0; }
 /* ---------- U3 additions: textarea, checkbox card, report, sheet actions ---------- */
 .inp.ta { min-height: 5rem; padding: var(--space-2) var(--space-3); resize: vertical; line-height: 1.5; }
 .radio.check { border-radius: var(--radius-sm); }
-.opt[aria-checked="true"] .radio.check::after { content: ""; display: block; width: 0.5rem; height: 0.3rem; margin: 0.28rem 0 0 0.25rem; border-left: 2px solid var(--color-cta-ink); border-bottom: 2px solid var(--color-cta-ink); transform: rotate(-45deg); }
-.opt[role="checkbox"] { cursor: pointer; }
-.opt[role="checkbox"]:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 2px; }
+.opt[data-checked="true"] .radio.check::after { content: ""; display: block; width: 0.5rem; height: 0.3rem; margin: 0.28rem 0 0 0.25rem; border-left: 2px solid var(--color-cta-ink); border-bottom: 2px solid var(--color-cta-ink); transform: rotate(-45deg); }
 .report { margin: var(--space-3) 0; }
 .report summary { cursor: pointer; }
 .report summary:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 2px; }
@@ -336,3 +336,7 @@ h2.b-mock-label { font-weight: var(--weight-regular); margin-top: 0; }
   .sh-page:last-of-type { break-after: auto; }
   .wpn .f.full .v, .ftext { overflow-wrap: anywhere; }
 }
+
+/* a subclass, element or ancestry-kind choice: the radio is the left part, the cite chip its sibling */
+.bsub--cite { grid-template-columns: minmax(0, 1fr) auto; }
+.bsub-main { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: center; min-width: 0; border-radius: var(--radius-sm); }
