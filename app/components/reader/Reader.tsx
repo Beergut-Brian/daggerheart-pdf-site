@@ -1,13 +1,21 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import type { PDFDocumentProxy } from "pdfjs-dist";
 import { pdfUrl, type Book } from "../../books";
-import { chapterFor, highlightRects, prepare, search, snippet, type LineBox, type OutlineItem, type Prepared, type SearchResult } from "../../lib/search";
+import { chapterFor, highlightRects, prepare, search, snippet, type LineBox, type OutlineItem, type Prepared, type Rect, type SearchResult } from "../../lib/search";
+import PageSlot from "./PageSlot";
 import PageThumb from "./PageThumb";
-import { openDocument, readOutline, RenderQueue, renderInto } from "./pdf";
+import { openDocument, readOutline, RenderQueue } from "./pdf";
+import { anchorAt, layoutPages, viewFor, yFor, type Layout } from "./virtual";
 
 const SUGGEST = ["Hope", "Fear", "Stress", "Evasion"];
+/** most pages that may hold a canvas at once, however far the reader is zoomed out */
+const MAX_LIVE = 8;
+/** pages this far (in viewports) above and below the view are drawn ahead of the scroll */
+const AHEAD = 0.75;
+const NO_RECTS: Rect[] = [];
+const LETTER = 792 / 612;
 
 function useDesktop(): boolean | null {
   return useSyncExternalStore(
@@ -51,11 +59,24 @@ export default function Reader({ book, staticOutline }: { book: Book; staticOutl
   const [indexState, setIndexState] = useState<"idle" | "loading" | "failed">("idle");
   const [lines, setLines] = useState<Record<string, LineBox[]> | null>(null);
   const [matchIdx, setMatchIdx] = useState(0);
-  const [canvasBox, setCanvasBox] = useState({ w: 0, h: 0 });
+  const [aspects, setAspects] = useState<Record<number, number>>({});
+  const [defAspect, setDefAspect] = useState(LETTER);
+  const [gap, setGap] = useState(16);
+  const [live, setLive] = useState<number[]>([]);
+  const [markTick, setMarkTick] = useState(0);
 
   const queue = useMemo(() => new RenderQueue(2), []);
   const stage = useRef<HTMLElement | null>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const pagesEl = useRef<HTMLDivElement>(null);
+  const layoutRef = useRef<Layout>(layoutPages([], 0));
+  const geo = useRef({ padTop: 0 });
+  const pageRef = useRef(page);
+  /** the spot the view is pinned to: a page and how far down it. Layout changes (zoom, resize, page sizes) restore it. */
+  const anchor = useRef({ page, frac: 0 });
+  /** true from a jump until the reader scrolls by hand, so the jump target stays the current page */
+  const pinned = useRef(true);
+  const selfScrollUntil = useRef(0);
+  const pendingMark = useRef(typeof window !== "undefined" && !!new URLSearchParams(window.location.search).get("q"));
   const searchInput = useRef<HTMLInputElement>(null);
   const t0 = useRef(0);
   const fetching = useRef(false);
@@ -63,7 +84,42 @@ export default function Reader({ book, staticOutline }: { book: Book; staticOutl
   const [avail, setAvail] = useState(360);
   const total = book.pages;
 
-  const setPage = useCallback((n: number) => { setPageRaw(Math.min(Math.max(1, Math.round(n)), total)); setMatchIdx(0); }, [total]);
+  /** which pages hold a canvas, and which one the bar shows, for the current scroll position */
+  const recompute = useCallback(() => {
+    const el = stage.current;
+    if (!el) return;
+    const l = layoutRef.current;
+    const y = el.scrollTop - ((pagesEl.current?.offsetTop ?? 0) - geo.current.padTop);
+    // a scroll we did not ask for (scrollbar, wheel, touch, script) ends the pin
+    if (pinned.current && Date.now() > selfScrollUntil.current) {
+      const want = yFor(l, anchor.current.page, anchor.current.frac) + (pagesEl.current?.offsetTop ?? 0) - geo.current.padTop;
+      if (Math.abs(el.scrollTop - Math.min(Math.max(0, want), el.scrollHeight - el.clientHeight)) > 2) pinned.current = false;
+    }
+    const v = viewFor(l, y, el.clientHeight, el.clientHeight * AHEAD, MAX_LIVE);
+    setLive((cur) => (cur.length === v.active.length && cur.every((n, i) => n === v.active[i]) ? cur : v.active));
+    if (!pinned.current) {
+      anchor.current = anchorAt(l, y);
+      if (v.current !== pageRef.current) { pageRef.current = v.current; setPageRaw(v.current); setMatchIdx(0); }
+    }
+  }, []);
+
+  const applyAnchor = useCallback(() => {
+    const el = stage.current;
+    if (!el) return;
+    el.scrollTop = Math.max(0, yFor(layoutRef.current, anchor.current.page, anchor.current.frac) + (pagesEl.current?.offsetTop ?? 0) - geo.current.padTop);
+    recompute();
+  }, [recompute]);
+
+  /** scroll to a page; it becomes the current page at once and stays so until the reader scrolls */
+  const setPage = useCallback((n: number) => {
+    const t = Math.min(Math.max(1, Math.round(n)), total);
+    anchor.current = { page: t, frac: 0 };
+    pinned.current = true;
+    pageRef.current = t;
+    setPageRaw(t); setMatchIdx(0);
+    applyAnchor();
+  }, [total, applyAnchor]);
+  const release = useCallback(() => { pinned.current = false; pendingMark.current = false; }, []);
   const pageText = draft ?? String(page);
   const pageError = pageErr && pageErr.page === page ? pageErr.msg : "";
 
@@ -80,6 +136,7 @@ export default function Reader({ book, staticOutline }: { book: Book; staticOutl
         const d = await task.promise;
         if (dead) return;
         setDoc(d); setLoad({ state: "ready" });
+        d.getPage(1).then((p1) => { const v = p1.getViewport({ scale: 1 }); if (!dead) setDefAspect(v.height / v.width); }).catch(() => {});
         if (!staticOutline) readOutline(d).then((o) => { if (!dead) setOutline(o); });
       } catch { if (!dead) setLoad({ state: "failed" }); }
     })();
@@ -88,11 +145,14 @@ export default function Reader({ book, staticOutline }: { book: Book; staticOutl
 
   // ---- state to the URL (?p=19&q=hope); read back by the initialisers above ----
   useEffect(() => {
-    const sp = new URLSearchParams();
-    if (page > 1) sp.set("p", String(page));
-    if (query.trim()) sp.set("q", query.trim());
-    const s = sp.toString();
-    window.history.replaceState(null, "", s ? `?${s}` : window.location.pathname);
+    const t = setTimeout(() => { // scrolling changes the page often; browsers limit how fast history may be rewritten
+      const sp = new URLSearchParams();
+      if (page > 1) sp.set("p", String(page));
+      if (query.trim()) sp.set("q", query.trim());
+      const s = sp.toString();
+      window.history.replaceState(null, "", s ? `?${s}` : window.location.pathname);
+    }, 250);
+    return () => clearTimeout(t);
   }, [page, query]);
 
   // ---- measure the stage ----
@@ -102,36 +162,60 @@ export default function Reader({ book, staticOutline }: { book: Book; staticOutl
     const measure = () => {
       const cs = getComputedStyle(el);
       setAvail(el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+      geo.current.padTop = parseFloat(cs.paddingTop) || 0;
+      const g = pagesEl.current ? parseFloat(getComputedStyle(pagesEl.current).rowGap) : NaN;
+      if (g >= 0) setGap(g);
+      if (pinned.current) applyAnchor(); else recompute(); // a deep link or jump waits for these numbers
     };
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [desktop, load.state]);
+  }, [desktop, load.state, recompute, applyAnchor]);
 
-  // ---- render the current page ----
+  // ---- the stack of pages: every page has its real height from the start; only pages near the view hold a canvas ----
   const fitWidth = Math.max(160, Math.min(avail, desktop ? 900 : 760));
   const pageWidth = Math.round(fitWidth * zoom);
+  const layout = useMemo(
+    () => layoutPages(Array.from({ length: total }, (_, i) => Math.round(pageWidth * (aspects[i + 1] ?? defAspect))), gap),
+    [total, pageWidth, aspects, defAspect, gap],
+  );
+  // any change of layout (zoom, window size, a page turning out taller than guessed) keeps the same spot in view
+  const mounted = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const prev = layoutRef.current;
+    layoutRef.current = layout;
+    const same = prev.total === layout.total && prev.heights.length === layout.heights.length && prev.heights.every((h, i) => h === layout.heights[i]);
+    if (same && mounted.current === stage.current) return; // nothing moved: leave a flinging scroll alone
+    mounted.current = stage.current;
+    applyAnchor();
+  }, [layout, desktop, applyAnchor]);
+  useEffect(() => { pageRef.current = page; }, [page]);
+
   useEffect(() => {
-    if (!doc || !canvas.current) return;
-    let dead = false, task: RenderTask | null = null;
-    (async () => {
-      const p = await doc.getPage(page);
-      if (dead || !canvas.current) return;
-      const r = renderInto(p, canvas.current, pageWidth);
-      task = r.task;
-      setCanvasBox({ w: pageWidth, h: r.cssHeight });
-      try { await task.promise; } catch { return; }
-      if (!firstPaint.current && !dead) {
-        firstPaint.current = true;
-        const ms = Math.round(performance.now() - t0.current);
-        (window as unknown as { __firstPageMs?: number }).__firstPageMs = ms;
-        document.body.dataset.firstPageMs = String(ms);
-        queue.resume();
-      }
-      if (!dead) document.body.dataset.pageReady = String(page);
-    })().catch(() => {});
-    return () => { dead = true; task?.cancel(); };
-  }, [doc, page, pageWidth, desktop, queue]);
+    const el = stage.current;
+    if (!el) return;
+    let raf = 0;
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; recompute(); }); };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => { el.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, [desktop, recompute]);
+
+  const onAspect = useCallback((n: number, a: number) => {
+    setAspects((cur) => (cur[n] !== undefined && Math.abs(cur[n] - a) < 0.002 ? cur : { ...cur, [n]: a }));
+  }, []);
+  const onPainted = useCallback((n: number) => {
+    if (!firstPaint.current) {
+      firstPaint.current = true;
+      const ms = Math.round(performance.now() - t0.current);
+      (window as unknown as { __firstPageMs?: number }).__firstPageMs = ms;
+      document.body.dataset.firstPageMs = String(ms);
+      queue.resume();
+    }
+    if (n === pageRef.current) document.body.dataset.pageReady = String(n);
+  }, [queue]);
+  useEffect(() => {
+    if (document.querySelector(`[data-slot="${page}"][data-painted="true"]`)) document.body.dataset.pageReady = String(page);
+  }, [page, live]);
 
   // ---- search: lazy index, instant ranking ----
   const wantIndex = query.trim().length >= 2;
@@ -154,7 +238,7 @@ export default function Reader({ book, staticOutline }: { book: Book; staticOutl
   const shown = 40 + (moreAt.q === debounced ? moreAt.n : 0); // render 40 rows, then 40 more on demand (keeps typing snappy)
   const setFocus = (f: number | ((n: number) => number)) => setFocusAt((cur) => ({ q: debounced, i: typeof f === "function" ? f(cur.q === debounced ? cur.i : 0) : f }));
 
-  // ---- highlight boxes for the current page ----
+  // ---- highlight boxes: drawn on every page near the view, the focused match only on the current page ----
   const wantBoxes = !!result && result.total > 0 && !lines;
   useEffect(() => {
     if (!wantBoxes) return;
@@ -162,15 +246,26 @@ export default function Reader({ book, staticOutline }: { book: Book; staticOutl
     fetch(`/search/${book.searchIndex.replace(/\.json$/, "")}.boxes.json`).then((r) => r.json()).then((j) => { if (!dead) setLines(j.p); }).catch(() => {});
     return () => { dead = true; };
   }, [wantBoxes, book.searchIndex]);
-  const rects = useMemo(() => (result && lines && lines[String(page)] ? highlightRects(lines[String(page)], result.tokens) : []), [result, lines, page]);
+  const liveRects = useMemo(() => {
+    const m = new Map<number, Rect[]>();
+    if (result && lines) for (const n of live.includes(page) ? live : [...live, page]) if (lines[String(n)]) m.set(n, highlightRects(lines[String(n)], result.tokens));
+    return m;
+  }, [result, lines, live, page]);
+  const rectsOf = (n: number): Rect[] => liveRects.get(n) ?? NO_RECTS;
+  const rects = rectsOf(page);
   const onPageHit = result?.hits.some((h) => h.page === page) ?? false;
+  const wantMark = () => { pendingMark.current = true; setMarkTick((t) => t + 1); };
   useEffect(() => {
-    if (!rects.length) return;
-    document.querySelector('[data-active="true"]')?.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
-  }, [rects, matchIdx, page]);
+    if (!pendingMark.current) return;
+    const el = document.querySelector('[data-active="true"]');
+    if (!el) return;
+    pendingMark.current = false;
+    selfScrollUntil.current = Date.now() + 1200; // the smooth scroll to the match is ours
+    el.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
+  }, [markTick, rects, matchIdx, live]);
 
   const jump = (n: number) => { setPage(n); setSheet(null); };
-  const openHit = (i: number) => { const h = result?.hits[i]; if (h) { setFocus(i); jump(h.page); } };
+  const openHit = (i: number) => { const h = result?.hits[i]; if (h) { setFocus(i); jump(h.page); wantMark(); } };
   const clearSearch = () => { setQuery(""); searchInput.current?.focus(); };
   const commitPage = () => {
     const n = parseInt(pageText, 10);
@@ -183,6 +278,7 @@ export default function Reader({ book, staticOutline }: { book: Book; staticOutl
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       const typing = el.tagName === "INPUT" || el.tagName === "TEXTAREA";
       if (el === searchInput.current) {
         if (e.key === "ArrowDown" && result?.hits.length) { e.preventDefault(); setFocus((f) => Math.min(f + 1, Math.min(shown, result.hits.length) - 1)); }
@@ -198,22 +294,22 @@ export default function Reader({ book, staticOutline }: { book: Book; staticOutl
       else if (e.key === "End") setPage(total);
       else if (e.key === "/") { e.preventDefault(); if (desktop) searchInput.current?.focus(); else setSheet("search"); }
       else if (e.key === "Escape") setSheet(null);
+      else if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === " ") release(); // the browser scrolls the page
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  // ---- phone gestures: swipe to turn, double-tap to zoom ----
-  const touch = useRef<{ x: number; y: number; t: number } | null>(null);
+  // ---- phone: the page scrolls like any page; a double tap zooms ----
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const lastTap = useRef(0);
-  const onTouchStart = (e: React.PointerEvent) => { touch.current = { x: e.clientX, y: e.clientY, t: Date.now() }; };
+  const onTouchStart = (e: React.PointerEvent) => { touch.current = { x: e.clientX, y: e.clientY }; };
   const onTouchEnd = (e: React.PointerEvent) => {
     const s = touch.current; touch.current = null;
     if (!s || desktop) return;
-    const dx = e.clientX - s.x, dy = e.clientY - s.y;
-    if (zoom === 1 && Math.abs(dx) > 60 && Math.abs(dy) < 45) { setPage(page + (dx < 0 ? 1 : -1)); return; }
-    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) { const now = Date.now(); if (now - lastTap.current < 300) setZoom((z) => (z === 1 ? 2.2 : 1)); lastTap.current = now; }
+    if (Math.abs(e.clientX - s.x) < 10 && Math.abs(e.clientY - s.y) < 10) { const now = Date.now(); if (now - lastTap.current < 300) setZoom((z) => (z === 1 ? 2.2 : 1)); lastTap.current = now; }
   };
+  const byHand = { onWheel: release, onTouchStart: release };
 
   const noun = book.title.includes("Rulebook") ? "the rulebook" : "this book";
   const placeholder = `Search ${noun} — try "Hope"`;
@@ -297,19 +393,19 @@ export default function Reader({ book, staticOutline }: { book: Book; staticOutl
   );
 
   const pageView = (
-    <div className="pagewrap" style={{ width: canvasBox.w || pageWidth, height: canvasBox.h || undefined }}>
-      <canvas ref={canvas} aria-label={`Page ${page} of ${total}`} role="img" />
-      <div className="marks" aria-hidden="true">
-        {rects.map((r, i) => <span key={i} className={`mk${i === matchIdx ? " active" : ""}`} data-active={i === matchIdx ? "true" : undefined}
-          style={{ left: `${r.x * 100}%`, top: `${r.y * 100}%`, width: `${r.w * 100}%`, height: `${r.h * 100}%` }} />)}
-      </div>
+    <div className="pages" ref={pagesEl} style={{ width: pageWidth }}>
+      {layout.heights.map((h, i) => {
+        const n = i + 1, on = live.includes(n);
+        return <PageSlot key={n} doc={doc} n={n} total={total} width={pageWidth} height={h} live={on} rects={on ? rectsOf(n) : NO_RECTS}
+          activeMark={n === page ? matchIdx : -1} onAspect={onAspect} onPainted={onPainted} />;
+      })}
     </div>
   );
   const matchNav = onPageHit && rects.length > 0 && (
     <div className="onpage">
-      <button className="ib" aria-label="Previous match" onClick={() => setMatchIdx((i) => (i - 1 + rects.length) % rects.length)}><Icon id="up" /></button>
+      <button className="ib" aria-label="Previous match" onClick={() => { setMatchIdx((i) => (i - 1 + rects.length) % rects.length); wantMark(); }}><Icon id="up" /></button>
       <span>{matchIdx + 1} of {rects.length} on this page</span>
-      <button className="ib" aria-label="Next match" onClick={() => setMatchIdx((i) => (i + 1) % rects.length)}><Icon id="down" /></button>
+      <button className="ib" aria-label="Next match" onClick={() => { setMatchIdx((i) => (i + 1) % rects.length); wantMark(); }}><Icon id="down" /></button>
     </div>
   );
 
@@ -352,11 +448,12 @@ export default function Reader({ book, staticOutline }: { book: Book; staticOutl
             </div>
             <div className="railbody">{railTab === "pages" ? thumbGrid(110) : chapterList}</div>
           </aside>
-          <main className="stage" id="main" ref={stage} tabIndex={-1}>
+          <div className="stagewrap">
+            <main className="stage" id="main" ref={stage} tabIndex={-1} {...byHand} onPointerDown={release}>{pageView}</main>
             {pageError && <p className="perr" role="alert">{pageError}</p>}
-            {pageView}{matchNav}
+            {matchNav}
             {status}
-          </main>
+          </div>
           {showResults && (
             <aside className="results" aria-label="Search results">
               <div className="rhead"><b>{result && result.total ? "Results" : "Search"}</b><button className="ib sm" aria-label="Close results" onClick={() => setClosedFor(query)}><Icon id="x" /></button></div>
@@ -373,11 +470,12 @@ export default function Reader({ book, staticOutline }: { book: Book; staticOutl
   return (
     <div className="vphone viewer">
       <div className="vbar pbar"><Link className="ib" href="/resources" aria-label="Daggerheart Resources"><Icon id="back" /></Link><span className="vtitle">{book.title}</span><Link className="hsg" href="/" aria-label="High Sodium Gaming home"><img src="/brand/shaker.png" alt="High Sodium Gaming" width={26} height={24} /></Link></div>
-      <main className="stage pstage" id="main" ref={stage} onPointerDown={onTouchStart} onPointerUp={onTouchEnd}>
+      <div className="stagewrap">
+        <main className="stage pstage" id="main" ref={stage} {...byHand} onPointerDown={(e) => { release(); onTouchStart(e); }} onPointerUp={onTouchEnd}>{pageView}</main>
         {pageError && <p className="perr" role="alert">{pageError}</p>}
-        {pageView}{matchNav}
+        {matchNav}
         {status}
-      </main>
+      </div>
       <nav className="dock" aria-label="Reader">
         <button className="dpill" onClick={() => setSheet("pages")}><Icon id="pages" />Pages</button>
         <span className="dpager">
