@@ -20,7 +20,6 @@ export function ancestryFeatures(c: Character): Feature[] {
   return [f, s].filter((x): x is Feature => !!x);
 }
 
-const dieOf = (d: string) => Number(d.replace(/\D/g, "")) || 0;
 const sign = (n: number) => (n < 0 ? `−${-n}` : `+${n}`);
 
 export function derive(c: Character, opts: DeriveOptions = {}): Derived {

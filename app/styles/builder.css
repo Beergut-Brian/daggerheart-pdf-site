@@ -1,11 +1,5 @@
 /* U1 mockup: proposed app/styles/builder.css. Tokens only (site/tokens.css); no raw colours here. */
-@font-face { font-family: "Inter Tight"; font-weight: 400; src: url(fonts/inter-tight-latin-400-normal.woff2) format("woff2"); }
-@font-face { font-family: "Inter Tight"; font-weight: 500; src: url(fonts/inter-tight-latin-500-normal.woff2) format("woff2"); }
-@font-face { font-family: "Inter Tight"; font-weight: 600; src: url(fonts/inter-tight-latin-600-normal.woff2) format("woff2"); }
-@font-face { font-family: "Geist Mono"; font-weight: 400; src: url(fonts/geist-mono-latin-400-normal.woff2) format("woff2"); }
-@font-face { font-family: "Geist Mono"; font-weight: 500; src: url(fonts/geist-mono-latin-500-normal.woff2) format("woff2"); }
 
-:root { --font-inter-tight: "Inter Tight"; --font-geist-mono: "Geist Mono"; } /* next/font sets these in the app */
 
 /* ---------- Shell ---------- */
 .b-main { padding: calc(var(--nav-top) + var(--nav-height) + var(--space-6)) var(--space-5) calc(var(--space-24) + var(--space-12)); max-width: 72rem; margin: 0 auto; }
@@ -57,8 +51,8 @@
 }
 .opt-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); min-height: 4rem; }
 .radio { width: 1.25rem; height: 1.25rem; border-radius: var(--radius-full); border: 2px solid var(--color-text-dim); display: grid; place-items: center; flex: none; }
-.opt[aria-checked="true"] > .opt-head .radio, .sub[aria-checked="true"] .radio { border-color: var(--color-ember); }
-.opt[aria-checked="true"] > .opt-head .radio::after, .sub[aria-checked="true"] .radio::after { content: ""; width: 0.625rem; height: 0.625rem; border-radius: var(--radius-full); background: var(--color-ember); }
+.opt[aria-checked="true"] > .opt-head .radio, .bsub[aria-checked="true"] .radio { border-color: var(--color-ember); }
+.opt[aria-checked="true"] > .opt-head .radio::after, .bsub[aria-checked="true"] .radio::after { content: ""; width: 0.625rem; height: 0.625rem; border-radius: var(--radius-full); background: var(--color-ember); }
 .opt-name { margin: 0; font-size: var(--text-lead); font-weight: var(--weight-medium); line-height: var(--leading-tight); display: flex; gap: var(--space-2); align-items: baseline; flex-wrap: wrap; }
 .opt-facts { margin: var(--space-1) 0 0; font-size: var(--text-small); color: var(--color-text-soft); line-height: 1.4; }
 .opt-facts b { color: var(--color-text); font-weight: var(--weight-medium); }
@@ -76,23 +70,23 @@
 .feat-row p b { color: var(--color-text); font-weight: var(--weight-medium); }
 .opt-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
 .linkish { font-size: var(--text-small); color: var(--color-text-soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-line-strong); min-height: 2.75rem; display: inline-flex; align-items: center; }
-.btn {
+.bbtn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   min-height: 2.75rem; padding: 0 var(--space-5); border-radius: var(--radius-md);
   border: 1px solid var(--color-cta-border); background: var(--color-surface-2); color: var(--color-text);
   font-size: var(--text-body); font-weight: var(--weight-medium); white-space: nowrap;
 }
-.btn svg { width: 1rem; height: 1rem; }
-.btn--light { background: var(--color-cta-square); border-color: var(--color-cta-square); color: var(--color-cta-ink); }
-.btn--quiet { border-color: var(--color-line-strong); }
-.btn[disabled] { color: var(--color-text-faint); border-color: var(--color-line-strong); background: var(--color-surface); }
+.bbtn svg { width: 1rem; height: 1rem; }
+.bbtn--light { background: var(--color-cta-square); border-color: var(--color-cta-square); color: var(--color-cta-ink); }
+.bbtn--quiet { border-color: var(--color-line-strong); }
+.bbtn[disabled] { color: var(--color-text-faint); border-color: var(--color-line-strong); background: var(--color-surface); }
 .subq { display: flex; flex-direction: column; gap: var(--space-2); }
 .subq h3 { margin: 0; font-size: var(--text-body); font-weight: var(--weight-semibold); }
 .subs { display: grid; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
-.sub { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-3); border: 1px solid var(--color-line-strong); border-radius: var(--radius-md); background: var(--color-surface); min-height: 3.5rem; }
-.sub[aria-checked="true"] { border-color: var(--color-ember); }
-.sub b { display: block; font-weight: var(--weight-medium); }
-.sub span.s { font-size: var(--text-small); color: var(--color-text-soft); }
+.bsub { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-3); border: 1px solid var(--color-line-strong); border-radius: var(--radius-md); background: var(--color-surface); min-height: 3.5rem; }
+.bsub[aria-checked="true"] { border-color: var(--color-ember); }
+.bsub b { display: block; font-weight: var(--weight-medium); }
+.bsub span.s { font-size: var(--text-small); color: var(--color-text-soft); }
 .err { display: flex; gap: var(--space-3); align-items: flex-start; justify-content: space-between; padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--color-ember); background: var(--color-surface); font-size: var(--text-small); color: var(--color-text); }
 .err p { margin: 0; }
 .err b { color: var(--color-ember-text); font-weight: var(--weight-medium); }
@@ -265,11 +259,6 @@
   .book-tag, .sh-pagelabel { color: var(--color-page-ink-soft); }
 }
 
-/* ---------- Nav (proposed SiteNav change, variant A): phone keeps the mark, hides the wordmark text ---------- */
-@media (max-width: 699px) {
-  .wordmark .wm-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .nav-links { gap: var(--space-5); }
-}
 
 /* summary panel: closed on phone until the bar is tapped; always open in the desktop side panel */
 .sumbar .sum-panel { display: none; }
@@ -300,3 +289,28 @@
 .sum-grid li .why { grid-area: why; min-height: 2.75rem; }
 .whyrows li { grid-template-columns: 4rem minmax(0, 1fr) auto; }
 h2.b-mock-label { font-weight: var(--weight-regular); margin-top: 0; }
+
+/* ---------- U2 additions: form fields, step menu, checkbox rows ---------- */
+.fld { display: flex; flex-direction: column; gap: var(--space-1); margin: var(--space-3) 0; }
+.inp { min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--color-line-strong); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: inherit; max-width: 28rem; width: 100%; }
+.inp:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 2px; }
+.stepmenu { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.stepmenu .bbtn { width: 100%; justify-content: flex-start; }
+.stepmenu .bbtn[aria-current="step"] { border-color: var(--color-ember); }
+.bsub input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--color-ember); }
+.bsub label { cursor: pointer; }
+.bsub label b { display: block; }
+.b-layout > section { min-width: 0; }
+.opt:focus-visible, .bsub:focus-visible, .bbtn:focus-visible, .why:focus-visible, .linkish:focus-visible, .cite:focus-visible, .b-stepbtn:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 2px; }
+.opt[aria-disabled="true"] { cursor: not-allowed; }
+.opt[role="radio"], .bsub[role="radio"] { cursor: pointer; }
+.sumbar .err { margin-top: var(--space-2); }
+@media (max-width: 1023px) { .sumbar .sum-panel { max-height: 45vh; overflow: auto; } }
+@media (max-width: 1023px) {
+  .b-main { padding-bottom: 18rem; }
+  html:has(.sumbar) { scroll-padding-bottom: 14rem; }
+}
+.b-h1:focus { outline: none; }
+.saved-row { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); }
+.saved-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+@media (min-width: 700px) { .saved-row { flex-direction: row; align-items: center; justify-content: space-between; } }
