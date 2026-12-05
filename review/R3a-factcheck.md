@@ -539,3 +539,7 @@ Counts: 215 ✓, 1 ✗.
 - Mage Robes Enchanted adds Spellcast trait value (character dependent), so effects is empty and must be computed in code.
 - Banded Armor Bulky: the Evasion penalty is encoded as an effect; the Severe-damage Stress is conditional and only in the summary.
 - Shadowblade Otherworldly: page says 'you can deal physical or magic damage'; ours says 'you choose', same meaning.
+
+## RobBot's calls on section 3 (2026-12-05 11:40)
+- Q1 (Padded, Stoneskin threshold bonus): sent to Kaden as DHB18, default both Major and Severe.
+- Q2-Q7: decided by RobBot as the defaults above. They only change how text is shown or are level-up scope (v2), and each shows the book's own rule with its page link. Revisit if Kaden or a player reports one.
