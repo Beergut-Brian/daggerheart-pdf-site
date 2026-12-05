@@ -1,0 +1,434 @@
+[
+  {
+    "id": "rune-ward",
+    "name": "Rune Ward",
+    "domain": "arcana",
+    "level": 1,
+    "type": "spell",
+    "recall": 0,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 328,
+      "pdf": 329,
+      "card": "Rune Ward (DH Core 082/270)"
+    },
+    "summary": "A personal trinket serves as a ward; its holder can spend a Hope to cut incoming damage by 1d8. If the Ward Die shows 8, the ward recharges free on your next rest."
+  },
+  {
+    "id": "unleash-chaos",
+    "name": "Unleash Chaos",
+    "domain": "arcana",
+    "level": 1,
+    "type": "spell",
+    "recall": 1,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 328,
+      "pdf": 329,
+      "card": "Unleash Chaos (DH Core 083/270)"
+    },
+    "summary": "Each session start, place tokens equal to your Spellcast trait here. Spellcast Roll at Far range, spending tokens to deal that many d10s magic damage; mark a Stress to regain tokens (up to your Spellcast trait). Clear leftover tokens at session end."
+  },
+  {
+    "id": "wall-walk",
+    "name": "Wall Walk",
+    "domain": "arcana",
+    "level": 1,
+    "type": "spell",
+    "recall": 1,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 328,
+      "pdf": 329,
+      "card": "Wall Walk (DH Core 084/270)"
+    },
+    "summary": "Spend a Hope so a creature you touch can climb walls and ceilings like level ground until the scene ends or you recast it."
+  },
+  {
+    "id": "get-back-up",
+    "name": "Get Back Up",
+    "domain": "blade",
+    "level": 1,
+    "type": "ability",
+    "recall": 1,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 329,
+      "pdf": 330,
+      "card": "Get Back Up (DH Core 103/270)"
+    },
+    "summary": "When you take Severe damage, mark a Stress to lower its severity by one threshold."
+  },
+  {
+    "id": "not-good-enough",
+    "name": "Not Good Enough",
+    "domain": "blade",
+    "level": 1,
+    "type": "ability",
+    "recall": 1,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 329,
+      "pdf": 330,
+      "card": "Not Good Enough (DH Core 104/270)"
+    },
+    "summary": "When rolling damage dice, you may reroll any 1s or 2s."
+  },
+  {
+    "id": "whirlwind",
+    "name": "Whirlwind",
+    "domain": "blade",
+    "level": 1,
+    "type": "ability",
+    "recall": 0,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 329,
+      "pdf": 330,
+      "card": "Whirlwind (DH Core 105/270)"
+    },
+    "summary": "On a successful attack against a target within Very Close range, spend a Hope to apply the attack to every other target in Very Close range; extra targets take half damage."
+  },
+  {
+    "id": "deft-maneuvers",
+    "name": "Deft Maneuvers",
+    "domain": "bone",
+    "level": 1,
+    "type": "ability",
+    "recall": 0,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 331,
+      "pdf": 332,
+      "card": "Deft Maneuvers (DH Core 124/270)"
+    },
+    "summary": "Once per rest, mark a Stress to dash anywhere within Far range with no Agility Roll. If you stop in Melee range of an adversary and attack straight away, gain +1 to that attack roll."
+  },
+  {
+    "id": "i-see-it-coming",
+    "name": "I See It Coming",
+    "domain": "bone",
+    "level": 1,
+    "type": "ability",
+    "recall": 1,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 331,
+      "pdf": 332,
+      "card": "I See It Coming (DH Core 125/270)"
+    },
+    "summary": "When targeted by an attack from beyond Melee range, mark a Stress to roll a d4 and add it to your Evasion against that attack."
+  },
+  {
+    "id": "untouchable",
+    "name": "Untouchable",
+    "domain": "bone",
+    "level": 1,
+    "type": "ability",
+    "recall": 1,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 331,
+      "pdf": 332,
+      "card": "Untouchable (DH Core 126/270)"
+    },
+    "summary": "Gain an Evasion bonus equal to half your Agility."
+  },
+  {
+    "id": "book-of-ava",
+    "name": "Book of Ava",
+    "domain": "codex",
+    "level": 1,
+    "type": "grimoire",
+    "recall": 2,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 332,
+      "pdf": 333,
+      "card": "Book of Ava (DH Core 145/270)"
+    },
+    "summary": "Grimoire with Power Push (knock a target back to Far range and deal d10+2 magic damage), Tava's Armor (spend a Hope to give +1 Armor Score until next rest) and Ice Spike (Spellcast Roll at Far range for d6 physical damage using Proficiency)."
+  },
+  {
+    "id": "book-of-illiat",
+    "name": "Book of Illiat",
+    "domain": "codex",
+    "level": 1,
+    "type": "grimoire",
+    "recall": 2,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 332,
+      "pdf": 333,
+      "card": "Book of Illiat (DH Core 146/270)"
+    },
+    "summary": "Grimoire with Slumber (put a Very Close target Asleep), Arcane Barrage (spend any Hope for that many d6s of magic damage at Close range, once per rest) and Telepathy (spend a Hope to link minds with a visible target)."
+  },
+  {
+    "id": "book-of-tyfar",
+    "name": "Book of Tyfar",
+    "domain": "codex",
+    "level": 1,
+    "type": "grimoire",
+    "recall": 2,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 332,
+      "pdf": 333,
+      "card": "Book of Tyfar (DH Core 147/270)"
+    },
+    "summary": "Grimoire with Wild Flame (2d6 magic damage to up to three Melee-range adversaries, who mark a Stress), Magic Hand (a magical hand at Far range) and Mysterious Mist (Spellcast Roll (13) for a thick fog within Very Close range)."
+  },
+  {
+    "id": "deft-deceiver",
+    "name": "Deft Deceiver",
+    "domain": "grace",
+    "level": 1,
+    "type": "ability",
+    "recall": 0,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 334,
+      "pdf": 335,
+      "card": "Deft Deceiver (DH Core 166/270)"
+    },
+    "summary": "Spend a Hope for advantage on a roll to deceive someone or trick them into believing a lie."
+  },
+  {
+    "id": "enrapture",
+    "name": "Enrapture",
+    "domain": "grace",
+    "level": 1,
+    "type": "spell",
+    "recall": 0,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 334,
+      "pdf": 335,
+      "card": "Enrapture (DH Core 167/270)"
+    },
+    "summary": "Spellcast Roll at Close range to make a target temporarily Enraptured, its attention fixed on you. Once per rest on a success, mark a Stress to make it mark a Stress."
+  },
+  {
+    "id": "inspirational-words",
+    "name": "Inspirational Words",
+    "domain": "grace",
+    "level": 1,
+    "type": "ability",
+    "recall": 1,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 334,
+      "pdf": 335,
+      "card": "Inspirational Words (DH Core 168/270)"
+    },
+    "summary": "After a long rest, place tokens equal to your Presence here. When you speak to an ally, spend a token so they clear a Stress, clear a Hit Point, or gain a Hope. Clear unspent tokens on a long rest."
+  },
+  {
+    "id": "pick-and-pull",
+    "name": "Pick and Pull",
+    "domain": "midnight",
+    "level": 1,
+    "type": "ability",
+    "recall": 0,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 336,
+      "pdf": 337,
+      "card": "Pick and Pull (DH Core 187/270)"
+    },
+    "summary": "Gain advantage on action rolls to pick nonmagical locks, defuse nonmagical traps, or filch items from a target by stealth or force."
+  },
+  {
+    "id": "rain-of-blades",
+    "name": "Rain of Blades",
+    "domain": "midnight",
+    "level": 1,
+    "type": "spell",
+    "recall": 1,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 336,
+      "pdf": 337,
+      "card": "Rain of Blades (DH Core 188/270)"
+    },
+    "summary": "Spend a Hope for a Spellcast Roll: thrown blades hit all targets in Very Close range for d8+2 magic damage using Proficiency; Vulnerable targets take an extra 1d8."
+  },
+  {
+    "id": "uncanny-disguise",
+    "name": "Uncanny Disguise",
+    "domain": "midnight",
+    "level": 1,
+    "type": "spell",
+    "recall": 0,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 336,
+      "pdf": 337,
+      "card": "Uncanny Disguise (DH Core 189/270)"
+    },
+    "summary": "With a few minutes to prepare, mark a Stress to look like any humanoid you can picture, gaining advantage on Presence Rolls to avoid scrutiny. Tokens equal to your Spellcast trait are spent on actions; the last one dropping ends the disguise."
+  },
+  {
+    "id": "gifted-tracker",
+    "name": "Gifted Tracker",
+    "domain": "sage",
+    "level": 1,
+    "type": "ability",
+    "recall": 0,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 338,
+      "pdf": 339,
+      "card": "Gifted Tracker (DH Core 208/270)"
+    },
+    "summary": "When tracking creatures by their signs, spend any number of Hope to ask the GM that many questions about them. Gain +1 Evasion against creatures you tracked this way."
+  },
+  {
+    "id": "natures-tongue",
+    "name": "Nature’S Tongue",
+    "domain": "sage",
+    "level": 1,
+    "type": "ability",
+    "recall": 0,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 338,
+      "pdf": 339,
+      "card": "Nature’S Tongue (DH Core 209/270)"
+    },
+    "summary": "You can speak with plants and animals using an Instinct Roll (12). Also, before a Spellcast Roll in a natural environment, spend a Hope for +2 to the roll."
+  },
+  {
+    "id": "vicious-entangle",
+    "name": "Vicious Entangle",
+    "domain": "sage",
+    "level": 1,
+    "type": "spell",
+    "recall": 1,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 338,
+      "pdf": 339,
+      "card": "Vicious Entangle (DH Core 210/270)"
+    },
+    "summary": "Spellcast Roll at Far range: on a success, roots deal 1d8+1 physical damage and temporarily Restrain the target. Spend a Hope to also Restrain another adversary within Very Close range of the target."
+  },
+  {
+    "id": "bolt-beacon",
+    "name": "Bolt Beacon",
+    "domain": "splendor",
+    "level": 1,
+    "type": "spell",
+    "recall": 1,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 340,
+      "pdf": 341,
+      "card": "Bolt Beacon (DH Core 229/270)"
+    },
+    "summary": "Spellcast Roll at Far range; on a success, spend a Hope to deal d8+2 magic damage using Proficiency and leave the target temporarily Vulnerable."
+  },
+  {
+    "id": "mending-touch",
+    "name": "Mending Touch",
+    "domain": "splendor",
+    "level": 1,
+    "type": "spell",
+    "recall": 1,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 340,
+      "pdf": 341,
+      "card": "Mending Touch (DH Core 230/270)"
+    },
+    "summary": "Given a few minutes with a creature, spend 2 Hope to clear 1 Hit Point or 1 Stress on them. Once per long rest, if that time is spent learning something about them or revealing something about yourself, clear 2 Hit Points or 2 Stress instead."
+  },
+  {
+    "id": "reassurance",
+    "name": "Reassurance",
+    "domain": "splendor",
+    "level": 1,
+    "type": "ability",
+    "recall": 0,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 340,
+      "pdf": 341,
+      "card": "Reassurance (DH Core 231/270)"
+    },
+    "summary": "Once per rest, once an ally has attempted an action roll but not yet suffered its consequences, offer support so they can reroll their dice."
+  },
+  {
+    "id": "bare-bones",
+    "name": "Bare Bones",
+    "domain": "valor",
+    "level": 1,
+    "type": "ability",
+    "recall": 0,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 341,
+      "pdf": 342,
+      "card": "Bare Bones (DH Core 250/270)"
+    },
+    "summary": "If you wear no armor, your base Armor Score is 3 + your Strength, and your base damage thresholds are 9/19 (Tier 1), 11/24 (Tier 2), 13/31 (Tier 3), 15/38 (Tier 4)."
+  },
+  {
+    "id": "forceful-push",
+    "name": "Forceful Push",
+    "domain": "valor",
+    "level": 1,
+    "type": "ability",
+    "recall": 0,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 341,
+      "pdf": 342,
+      "card": "Forceful Push (DH Core 251/270)"
+    },
+    "summary": "Attack with your primary weapon at Melee range; on a success, deal damage and knock the target back to Close range. A success with Hope adds a d6 to damage. Spend a Hope to make them temporarily Vulnerable."
+  },
+  {
+    "id": "i-am-your-shield",
+    "name": "I Am Your Shield",
+    "domain": "valor",
+    "level": 1,
+    "type": "ability",
+    "recall": 1,
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 341,
+      "pdf": 342,
+      "card": "I Am Your Shield (DH Core 252/270)"
+    },
+    "summary": "When an ally within Very Close range would take damage, mark a Stress to become the attack's target instead. You may mark any number of Armor Slots against that damage."
+  }
+]

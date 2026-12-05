@@ -1,0 +1,6 @@
+{
+  "scaling": {
+    "classes/guardian/unstoppable": [{ "level": 1, "die": "d4" }, { "level": 5, "die": "d6" }],
+    "classes/bard/rally": [{ "level": 1, "die": "d6" }, { "level": 5, "die": "d8" }]
+  }
+}

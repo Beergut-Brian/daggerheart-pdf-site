@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "build:search": "node scripts/build-search-index.mjs",
+    "build:builder-data": "node scripts/builder-data/build.mjs",
     "test": "vitest run",
     "predev": "node scripts/copy-pdfjs-assets.mjs",
     "prebuild": "node scripts/copy-pdfjs-assets.mjs",

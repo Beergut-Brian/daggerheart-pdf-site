@@ -1,0 +1,758 @@
+[
+  {
+    "id": "clank",
+    "name": "Clank",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 53,
+      "pdf": 54
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 396,
+      "card": "Clank (DH Core 056/270)"
+    },
+    "blurb": "Sentient mechanical beings of metal, wood, or stone whose bodies are custom-built and who can last indefinitely as long as parts are replaced.",
+    "features": [
+      {
+        "id": "purposeful-design",
+        "name": "Purposeful Design",
+        "position": 1,
+        "summary": "At character creation, pick the Experience that best fits who built you and why, and give it a permanent +1 bonus.",
+        "src": {
+          "book": "core",
+          "page": 53,
+          "pdf": 54
+        }
+      },
+      {
+        "id": "efficient",
+        "name": "Efficient",
+        "position": 2,
+        "summary": "On a short rest, you may take a long rest move in place of a short rest move.",
+        "src": {
+          "book": "core",
+          "page": 53,
+          "pdf": 54
+        }
+      }
+    ]
+  },
+  {
+    "id": "drakona",
+    "name": "Drakona",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 54,
+      "pdf": 55
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 396,
+      "card": "Drakona (DH Core 057/270)"
+    },
+    "blurb": "Wingless, dragon-like humanoids with thick scales and an inherited elemental breath.",
+    "features": [
+      {
+        "id": "scales",
+        "name": "Scales",
+        "position": 1,
+        "summary": "Facing Severe damage, you may mark a Stress to mark one fewer Hit Point.",
+        "src": {
+          "book": "core",
+          "page": 54,
+          "pdf": 55
+        }
+      },
+      {
+        "id": "elemental-breath",
+        "name": "Elemental Breath",
+        "position": 2,
+        "summary": "Pick an element; you can breathe it on a target or group within Very Close range, as an Instinct weapon dealing d8 magic damage using your Proficiency.",
+        "src": {
+          "book": "core",
+          "page": 54,
+          "pdf": 55
+        }
+      }
+    ]
+  },
+  {
+    "id": "dwarf",
+    "name": "Dwarf",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 55,
+      "pdf": 56
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 396,
+      "card": "Dwarf (DH Core 058/270)"
+    },
+    "blurb": "Short, broad, sturdy people with tough skin and nails and thick hair.",
+    "features": [
+      {
+        "id": "thick-skin",
+        "name": "Thick Skin",
+        "position": 1,
+        "summary": "Taking Minor damage, you may mark 2 Stress in place of a Hit Point.",
+        "src": {
+          "book": "core",
+          "page": 55,
+          "pdf": 56
+        }
+      },
+      {
+        "id": "increased-fortitude",
+        "name": "Increased Fortitude",
+        "position": 2,
+        "summary": "Spend 3 Hope to halve incoming physical damage.",
+        "src": {
+          "book": "core",
+          "page": 55,
+          "pdf": 56
+        }
+      }
+    ]
+  },
+  {
+    "id": "elf",
+    "name": "Elf",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 56,
+      "pdf": 57
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 396,
+      "card": "Elf (DH Core 059/270)"
+    },
+    "blurb": "Tall, keen-sensed people with pointed ears who rest through a celestial trance and live for centuries.",
+    "features": [
+      {
+        "id": "quick-reactions",
+        "name": "Quick Reactions",
+        "position": 1,
+        "summary": "Mark a Stress to have advantage on a reaction roll.",
+        "src": {
+          "book": "core",
+          "page": 56,
+          "pdf": 57
+        }
+      },
+      {
+        "id": "celestial-trance",
+        "name": "Celestial Trance",
+        "position": 2,
+        "summary": "During a rest, you can enter a trance and take one extra downtime move.",
+        "src": {
+          "book": "core",
+          "page": 56,
+          "pdf": 57
+        }
+      }
+    ]
+  },
+  {
+    "id": "faerie",
+    "name": "Faerie",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 57,
+      "pdf": 58
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 396,
+      "card": "Faerie (DH Core 060/270)"
+    },
+    "blurb": "Winged, insect-featured humanoids who emerge from metamorphosis and live about fifty years.",
+    "features": [
+      {
+        "id": "luckbender",
+        "name": "Luckbender",
+        "position": 1,
+        "summary": "Once per session, when you or a willing ally within Close range finishes an action roll, spend 3 Hope to have the Duality Dice rerolled.",
+        "src": {
+          "book": "core",
+          "page": 57,
+          "pdf": 58
+        }
+      },
+      {
+        "id": "wings",
+        "name": "Wings",
+        "position": 2,
+        "summary": "You can fly. While flying, mark a Stress after an adversary attacks you to gain +2 Evasion against that attack.",
+        "src": {
+          "book": "core",
+          "page": 57,
+          "pdf": 58
+        }
+      }
+    ]
+  },
+  {
+    "id": "faun",
+    "name": "Faun",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 58,
+      "pdf": 59
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 396,
+      "card": "Faun (DH Core 063/270)"
+    },
+    "blurb": "Goat-like humanoids with curved horns, square pupils, cloven hooves, and strong legs.",
+    "features": [
+      {
+        "id": "caprine-leap",
+        "name": "Caprine Leap",
+        "position": 1,
+        "summary": "You can leap anywhere within Close range as if walking, clearing obstacles, gaps, and barriers.",
+        "src": {
+          "book": "core",
+          "page": 58,
+          "pdf": 59
+        }
+      },
+      {
+        "id": "kick",
+        "name": "Kick",
+        "position": 2,
+        "summary": "After succeeding on a Melee-range attack, mark a Stress to kick off the target, adding 2d6 damage and knocking either you or the target back to Very Close range.",
+        "src": {
+          "book": "core",
+          "page": 58,
+          "pdf": 59
+        }
+      }
+    ]
+  },
+  {
+    "id": "firbolg",
+    "name": "Firbolg",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 59,
+      "pdf": 60
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 396,
+      "card": "Firbolg (DH Core 061/270)"
+    },
+    "blurb": "Tall, muscular, furred bovine humanoids, some with fully cattle-like heads.",
+    "features": [
+      {
+        "id": "charge",
+        "name": "Charge",
+        "position": 1,
+        "summary": "After an Agility Roll succeeds in moving you from Far or Very Far range into Melee range of one or more targets, mark a Stress to deal 1d12 physical damage to every target in Melee range.",
+        "src": {
+          "book": "core",
+          "page": 59,
+          "pdf": 60
+        }
+      },
+      {
+        "id": "unshakable",
+        "name": "Unshakable",
+        "position": 2,
+        "summary": "Whenever you would mark a Stress, roll a d6; on a 6 you do not mark it.",
+        "src": {
+          "book": "core",
+          "page": 59,
+          "pdf": 60
+        }
+      }
+    ]
+  },
+  {
+    "id": "fungril",
+    "name": "Fungril",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 60,
+      "pdf": 61
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 396,
+      "card": "Fungril (DH Core 062/270)"
+    },
+    "blurb": "Mushroom-like people of every shape and color who share information through a mycelial array.",
+    "features": [
+      {
+        "id": "fungril-network",
+        "name": "Fungril Network",
+        "position": 1,
+        "summary": "Make an Instinct Roll (12) to talk to other fungril through the mycelial array; on a success you can reach them at any distance.",
+        "src": {
+          "book": "core",
+          "page": 60,
+          "pdf": 61
+        }
+      },
+      {
+        "id": "death-connection",
+        "name": "Death Connection",
+        "position": 2,
+        "summary": "While touching a recently dead corpse, mark a Stress to draw out one memory tied to an emotion or sensation you pick.",
+        "src": {
+          "book": "core",
+          "page": 60,
+          "pdf": 61
+        }
+      }
+    ]
+  },
+  {
+    "id": "galapa",
+    "name": "Galapa",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 61,
+      "pdf": 62
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 396,
+      "card": "Galapa (DH Core 064/270)"
+    },
+    "blurb": "Turtle-like people with large domed shells they can withdraw into.",
+    "features": [
+      {
+        "id": "shell",
+        "name": "Shell",
+        "position": 1,
+        "summary": "Your damage thresholds gain a bonus equal to your Proficiency.",
+        "effects": [
+          {
+            "stat": "thrMajor",
+            "op": "add",
+            "value": "proficiency"
+          },
+          {
+            "stat": "thrSevere",
+            "op": "add",
+            "value": "proficiency"
+          }
+        ],
+        "src": {
+          "book": "core",
+          "page": 61,
+          "pdf": 62
+        }
+      },
+      {
+        "id": "retract",
+        "name": "Retract",
+        "position": 2,
+        "summary": "Mark a Stress to pull into your shell: you resist physical damage, have disadvantage on action rolls, and cannot move.",
+        "src": {
+          "book": "core",
+          "page": 61,
+          "pdf": 62
+        }
+      }
+    ]
+  },
+  {
+    "id": "giant",
+    "name": "Giant",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 62,
+      "pdf": 63
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 397,
+      "card": "Giant (DH Core 065/270)"
+    },
+    "blurb": "Very tall, long-armed humanoids with one to three eyes.",
+    "features": [
+      {
+        "id": "endurance",
+        "name": "Endurance",
+        "position": 1,
+        "summary": "One extra Hit Point slot at character creation.",
+        "effects": [
+          {
+            "stat": "hp",
+            "op": "add",
+            "value": 1,
+            "when": "creation"
+          }
+        ],
+        "src": {
+          "book": "core",
+          "page": 62,
+          "pdf": 63
+        }
+      },
+      {
+        "id": "reach",
+        "name": "Reach",
+        "position": 2,
+        "summary": "Anything you use with Melee range counts as Very Close range instead.",
+        "src": {
+          "book": "core",
+          "page": 62,
+          "pdf": 63
+        }
+      }
+    ]
+  },
+  {
+    "id": "goblin",
+    "name": "Goblin",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 63,
+      "pdf": 64
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 397,
+      "card": "Goblin (DH Core 066/270)"
+    },
+    "blurb": "Small humanoids with large eyes and ears and excellent hearing and sight.",
+    "features": [
+      {
+        "id": "surefooted",
+        "name": "Surefooted",
+        "position": 1,
+        "summary": "Disadvantage on your Agility Rolls is ignored.",
+        "src": {
+          "book": "core",
+          "page": 63,
+          "pdf": 64
+        }
+      },
+      {
+        "id": "danger-sense",
+        "name": "Danger Sense",
+        "position": 2,
+        "summary": "Once per rest, mark a Stress to have an adversary redo an attack aimed at you or at an ally within Very Close range.",
+        "src": {
+          "book": "core",
+          "page": 63,
+          "pdf": 64
+        }
+      }
+    ]
+  },
+  {
+    "id": "halfling",
+    "name": "Halfling",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 64,
+      "pdf": 65
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 397,
+      "card": "Halfling (DH Core 067/270)"
+    },
+    "blurb": "Small, youthful-looking people with large hairy feet and a strong sense of direction.",
+    "features": [
+      {
+        "id": "luckbringer",
+        "name": "Luckbringer",
+        "position": 1,
+        "summary": "Every session starts with each party member gaining a Hope.",
+        "src": {
+          "book": "core",
+          "page": 64,
+          "pdf": 65
+        }
+      },
+      {
+        "id": "internal-compass",
+        "name": "Internal Compass",
+        "position": 2,
+        "summary": "A 1 on your Hope Die may be rerolled.",
+        "src": {
+          "book": "core",
+          "page": 64,
+          "pdf": 65
+        }
+      }
+    ]
+  },
+  {
+    "id": "human",
+    "name": "Human",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 65,
+      "pdf": 66
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 397,
+      "card": "Human (DH Core 068/270)"
+    },
+    "blurb": "Adaptable, enduring people with dexterous hands who live about a hundred years.",
+    "features": [
+      {
+        "id": "high-stamina",
+        "name": "High Stamina",
+        "position": 1,
+        "summary": "At character creation, gain an additional Stress slot.",
+        "effects": [
+          {
+            "stat": "stress",
+            "op": "add",
+            "value": 1,
+            "when": "creation"
+          }
+        ],
+        "src": {
+          "book": "core",
+          "page": 65,
+          "pdf": 66
+        }
+      },
+      {
+        "id": "adaptability",
+        "name": "Adaptability",
+        "position": 2,
+        "summary": "When you fail a roll that used one of your Experiences, mark a Stress to reroll.",
+        "src": {
+          "book": "core",
+          "page": 65,
+          "pdf": 66
+        }
+      }
+    ]
+  },
+  {
+    "id": "infernis",
+    "name": "Infernis",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 66,
+      "pdf": 67
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 397,
+      "card": "Infernis (DH Core 069/270)"
+    },
+    "blurb": "Descendants of demons with canine teeth, horns, and a fearsome dread visage.",
+    "features": [
+      {
+        "id": "fearless",
+        "name": "Fearless",
+        "position": 1,
+        "summary": "When you roll with Fear, mark 2 Stress to turn it into a roll with Hope.",
+        "src": {
+          "book": "core",
+          "page": 66,
+          "pdf": 67
+        }
+      },
+      {
+        "id": "dread-visage",
+        "name": "Dread Visage",
+        "position": 2,
+        "summary": "You have advantage on rolls to intimidate hostile creatures.",
+        "src": {
+          "book": "core",
+          "page": 66,
+          "pdf": 67
+        }
+      }
+    ]
+  },
+  {
+    "id": "katari",
+    "name": "Katari",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 67,
+      "pdf": 68
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 397,
+      "card": "Katari (DH Core 070/270)"
+    },
+    "blurb": "Feline humanoids with retractable claws, slit pupils, and swiveling ears.",
+    "features": [
+      {
+        "id": "feline-instincts",
+        "name": "Feline Instincts",
+        "position": 1,
+        "summary": "When you make an Agility Roll, spend 2 Hope to reroll your Hope Die.",
+        "src": {
+          "book": "core",
+          "page": 67,
+          "pdf": 68
+        }
+      },
+      {
+        "id": "retracting-claws",
+        "name": "Retracting Claws",
+        "position": 2,
+        "summary": "Make an Agility Roll to claw a target within Melee range; on a success the target is temporarily Vulnerable.",
+        "src": {
+          "book": "core",
+          "page": 67,
+          "pdf": 68
+        }
+      }
+    ]
+  },
+  {
+    "id": "orc",
+    "name": "Orc",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 68,
+      "pdf": 69
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 397,
+      "card": "Orc (DH Core 071/270)"
+    },
+    "blurb": "Muscular humanoids with boar-like tusks, pointed ears, and green, blue, pink, or gray tones.",
+    "features": [
+      {
+        "id": "sturdy",
+        "name": "Sturdy",
+        "position": 1,
+        "summary": "While you have 1 Hit Point left, attacks against you have disadvantage.",
+        "src": {
+          "book": "core",
+          "page": 68,
+          "pdf": 69
+        }
+      },
+      {
+        "id": "tusks",
+        "name": "Tusks",
+        "position": 2,
+        "summary": "After succeeding on a Melee-range attack, spend a Hope to gore the target for an extra 1d6 damage.",
+        "src": {
+          "book": "core",
+          "page": 68,
+          "pdf": 69
+        }
+      }
+    ]
+  },
+  {
+    "id": "ribbet",
+    "name": "Ribbet",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 69,
+      "pdf": 70
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 397,
+      "card": "Ribbet (DH Core 072/270)"
+    },
+    "blurb": "Frog-like people with webbed hands and feet who hatch from eggs laid in water.",
+    "features": [
+      {
+        "id": "amphibious",
+        "name": "Amphibious",
+        "position": 1,
+        "summary": "You breathe and move naturally underwater.",
+        "src": {
+          "book": "core",
+          "page": 69,
+          "pdf": 70
+        }
+      },
+      {
+        "id": "long-tongue",
+        "name": "Long Tongue",
+        "position": 2,
+        "summary": "Your tongue can snag objects within Close range, and by marking a Stress you can attack with it as a Finesse Close weapon dealing d12 physical damage, using your Proficiency.",
+        "src": {
+          "book": "core",
+          "page": 69,
+          "pdf": 70
+        }
+      }
+    ]
+  },
+  {
+    "id": "simiah",
+    "name": "Simiah",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 70,
+      "pdf": 71
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 397,
+      "card": "Simiah (DH Core 055/270)"
+    },
+    "blurb": "Monkey- and ape-like people with long limbs, prehensile feet, and climbing skill.",
+    "features": [
+      {
+        "id": "natural-climber",
+        "name": "Natural Climber",
+        "position": 1,
+        "summary": "You have advantage on Agility Rolls that involve balancing and climbing.",
+        "src": {
+          "book": "core",
+          "page": 70,
+          "pdf": 71
+        }
+      },
+      {
+        "id": "nimble",
+        "name": "Nimble",
+        "position": 2,
+        "summary": "At character creation, gain a permanent +1 bonus to Evasion.",
+        "effects": [
+          {
+            "stat": "evasion",
+            "op": "add",
+            "value": 1,
+            "when": "creation"
+          }
+        ],
+        "src": {
+          "book": "core",
+          "page": 70,
+          "pdf": 71
+        }
+      }
+    ]
+  }
+]

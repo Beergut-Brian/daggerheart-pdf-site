@@ -1,0 +1,107 @@
+{
+  "traits": [
+    "agility",
+    "strength",
+    "finesse",
+    "instinct",
+    "presence",
+    "knowledge"
+  ],
+  "traitModifiers": {
+    "values": [
+      2,
+      1,
+      1,
+      0,
+      0,
+      -1
+    ],
+    "src": {
+      "book": "core",
+      "page": 17,
+      "pdf": 18
+    }
+  },
+  "startingStress": {
+    "value": 6,
+    "src": {
+      "book": "core",
+      "page": 18,
+      "pdf": 19
+    }
+  },
+  "startingHope": {
+    "value": 2,
+    "max": 6,
+    "src": {
+      "book": "core",
+      "page": 18,
+      "pdf": 19
+    }
+  },
+  "startingProficiency": {
+    "value": 1,
+    "src": {
+      "book": "core",
+      "page": 18,
+      "pdf": 19
+    }
+  },
+  "startingExperiences": {
+    "count": 2,
+    "modifier": 2,
+    "src": {
+      "book": "core",
+      "page": 20,
+      "pdf": 21
+    }
+  },
+  "startingDomainCards": {
+    "count": 2,
+    "level": 1,
+    "src": {
+      "book": "core",
+      "page": 21,
+      "pdf": 22
+    }
+  },
+  "caps": {
+    "hp": {
+      "value": 12,
+      "src": {
+        "book": "core",
+        "page": 91,
+        "pdf": 92
+      }
+    },
+    "stress": {
+      "value": 12,
+      "src": {
+        "book": "core",
+        "page": 92,
+        "pdf": 93
+      }
+    },
+    "armorScore": {
+      "value": 12,
+      "src": {
+        "book": "core",
+        "page": 114,
+        "pdf": 115
+      }
+    }
+  },
+  "thresholds": {
+    "rule": "base thresholds plus level",
+    "unarmored": {
+      "armorScore": 0,
+      "major": "level",
+      "severe": "2 x level"
+    },
+    "src": {
+      "book": "core",
+      "page": 114,
+      "pdf": 115
+    }
+  }
+}

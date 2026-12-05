@@ -1,0 +1,586 @@
+[
+  {
+    "id": "bard",
+    "name": "Bard",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 28,
+      "pdf": 29
+    },
+    "domains": [
+      "grace",
+      "codex"
+    ],
+    "evasion": 10,
+    "hp": 5,
+    "classItems": [
+      "a romance novel",
+      "a letter never opened"
+    ],
+    "hopeFeature": {
+      "id": "make-a-scene",
+      "name": "Make a Scene",
+      "cost": {
+        "hope": 3
+      },
+      "summary": "Spend 3 Hope to temporarily Distract a target within Close range, lowering their Difficulty by 2.",
+      "src": {
+        "book": "core",
+        "page": 28,
+        "pdf": 29
+      }
+    },
+    "classFeatures": [
+      {
+        "id": "rally",
+        "name": "Rally",
+        "summary": "Once per session, give yourself and each ally a Rally Die (d6 at level 1, d8 at level 5). A PC may spend theirs to add it to an action, reaction or damage roll, or to clear Stress equal to the result. Unspent Rally Dice are cleared at session end.",
+        "scaling": [
+          {
+            "level": 1,
+            "die": "d6"
+          },
+          {
+            "level": 5,
+            "die": "d8"
+          }
+        ],
+        "src": {
+          "book": "core",
+          "page": 28,
+          "pdf": 29
+        }
+      }
+    ],
+    "subclassIds": [
+      "troubadour",
+      "wordsmith"
+    ],
+    "backgroundQs": 3,
+    "connectionQs": 3,
+    "qSrc": {
+      "book": "core",
+      "page": 29,
+      "pdf": 30
+    }
+  },
+  {
+    "id": "druid",
+    "name": "Druid",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 30,
+      "pdf": 31
+    },
+    "domains": [
+      "sage",
+      "arcana"
+    ],
+    "evasion": 10,
+    "hp": 6,
+    "classItems": [
+      "a small bag of rocks and bones",
+      "a strange pendant found in the dirt"
+    ],
+    "hopeFeature": {
+      "id": "evolution",
+      "name": "Evolution",
+      "cost": {
+        "hope": 3
+      },
+      "summary": "Spend 3 Hope to take Beastform without marking a Stress, and raise one trait by +1 until you leave that Beastform.",
+      "src": {
+        "book": "core",
+        "page": 30,
+        "pdf": 31
+      }
+    },
+    "classFeatures": [
+      {
+        "id": "beastform",
+        "name": "Beastform",
+        "summary": "Mark a Stress to take the shape of a creature of your tier or lower from the Beastform list, and drop the form whenever you like. In the form you can't use weapons or cast domain-card spells but keep your other features; you gain the form's features, add its Evasion bonus and use its attack trait. Your armor merges with the form (marked Armor Slots stay marked), and marking your last Hit Point ends it.",
+        "src": {
+          "book": "core",
+          "page": 30,
+          "pdf": 31
+        }
+      },
+      {
+        "id": "wildtouch",
+        "name": "Wildtouch",
+        "summary": "You can freely make harmless, subtle nature effects, such as growing a flower, a gust of wind or lighting a campfire, without marking a Stress.",
+        "src": {
+          "book": "core",
+          "page": 30,
+          "pdf": 31
+        }
+      }
+    ],
+    "subclassIds": [
+      "warden-of-the-elements",
+      "warden-of-renewal"
+    ],
+    "backgroundQs": 3,
+    "connectionQs": 3,
+    "qSrc": {
+      "book": "core",
+      "page": 31,
+      "pdf": 32
+    }
+  },
+  {
+    "id": "guardian",
+    "name": "Guardian",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 36,
+      "pdf": 37
+    },
+    "domains": [
+      "valor",
+      "blade"
+    ],
+    "evasion": 9,
+    "hp": 7,
+    "classItems": [
+      "a totem from your mentor",
+      "a secret key"
+    ],
+    "hopeFeature": {
+      "id": "frontline-tank",
+      "name": "Frontline Tank",
+      "cost": {
+        "hope": 3
+      },
+      "summary": "Spend 3 Hope to clear 2 Armor Slots.",
+      "src": {
+        "book": "core",
+        "page": 36,
+        "pdf": 37
+      }
+    },
+    "classFeatures": [
+      {
+        "id": "unstoppable",
+        "name": "Unstoppable",
+        "summary": "Once per long rest become Unstoppable with an Unstoppable Die (d4; d6 from level 5) starting at 1. It rises by one each time your damage roll makes a target mark HP, and ends when it would pass its maximum or the scene ends. While Unstoppable: physical damage you take drops one severity step, add the die's value to your damage rolls, and you can't be Restrained or Vulnerable.",
+        "scaling": [
+          {
+            "level": 1,
+            "die": "d4"
+          },
+          {
+            "level": 5,
+            "die": "d6"
+          }
+        ],
+        "src": {
+          "book": "core",
+          "page": 36,
+          "pdf": 37
+        }
+      }
+    ],
+    "subclassIds": [
+      "stalwart",
+      "vengeance"
+    ],
+    "backgroundQs": 3,
+    "connectionQs": 3,
+    "qSrc": {
+      "book": "core",
+      "page": 37,
+      "pdf": 38
+    }
+  },
+  {
+    "id": "ranger",
+    "name": "Ranger",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 38,
+      "pdf": 39
+    },
+    "domains": [
+      "bone",
+      "sage"
+    ],
+    "evasion": 12,
+    "hp": 6,
+    "classItems": [
+      "a trophy from your first kill",
+      "a seemingly broken compass"
+    ],
+    "hopeFeature": {
+      "id": "hold-them-off",
+      "name": "Hold Them Off",
+      "cost": {
+        "hope": 3
+      },
+      "summary": "When you hit with a weapon attack, spend 3 Hope to apply the same roll against two additional adversaries within the attack's range.",
+      "src": {
+        "book": "core",
+        "page": 38,
+        "pdf": 39
+      }
+    },
+    "classFeatures": [
+      {
+        "id": "rangers-focus",
+        "name": "Ranger’s Focus",
+        "summary": "Spend a Hope and attack a target; on a success deal normal damage and make them your Focus until the feature ends or you pick another. Against your Focus you know their exact direction, they mark a Stress when you damage them, and on a failed attack you may end the Focus to reroll your Duality Dice.",
+        "src": {
+          "book": "core",
+          "page": 38,
+          "pdf": 39
+        }
+      }
+    ],
+    "subclassIds": [
+      "beastbound",
+      "wayfinder"
+    ],
+    "backgroundQs": 3,
+    "connectionQs": 3,
+    "qSrc": {
+      "book": "core",
+      "page": 39,
+      "pdf": 40
+    }
+  },
+  {
+    "id": "rogue",
+    "name": "Rogue",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 42,
+      "pdf": 43
+    },
+    "domains": [
+      "midnight",
+      "grace"
+    ],
+    "evasion": 12,
+    "hp": 6,
+    "classItems": [
+      "a set of forgery tools",
+      "a grappling hook"
+    ],
+    "hopeFeature": {
+      "id": "rogues-dodge",
+      "name": "Rogue’s Dodge",
+      "cost": {
+        "hope": 3
+      },
+      "summary": "Spend 3 Hope for a +2 bonus to Evasion until an attack next succeeds against you; otherwise it lasts until your next rest.",
+      "src": {
+        "book": "core",
+        "page": 42,
+        "pdf": 43
+      }
+    },
+    "classFeatures": [
+      {
+        "id": "cloaked",
+        "name": "Cloaked",
+        "summary": "Whenever you would be Hidden you are Cloaked instead, which adds that you stay unseen while stationary when an adversary moves to where they would see you. Making an attack or ending a move in an adversary's line of sight ends it.",
+        "src": {
+          "book": "core",
+          "page": 42,
+          "pdf": 43
+        }
+      },
+      {
+        "id": "sneak-attack",
+        "name": "Sneak Attack",
+        "summary": "On a successful attack while Cloaked, or when an ally stands within Melee range of your target, add d6s equal to your tier to the damage (tier 1 at level 1, tier 2 at levels 2-4, tier 3 at 5-7, tier 4 at 8-10).",
+        "src": {
+          "book": "core",
+          "page": 42,
+          "pdf": 43
+        }
+      }
+    ],
+    "subclassIds": [
+      "nightwalker",
+      "syndicate"
+    ],
+    "backgroundQs": 3,
+    "connectionQs": 3,
+    "qSrc": {
+      "book": "core",
+      "page": 43,
+      "pdf": 44
+    }
+  },
+  {
+    "id": "seraph",
+    "name": "Seraph",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 44,
+      "pdf": 45
+    },
+    "domains": [
+      "splendor",
+      "valor"
+    ],
+    "evasion": 9,
+    "hp": 7,
+    "classItems": [
+      "a bundle of offerings",
+      "a sigil of your god"
+    ],
+    "hopeFeature": {
+      "id": "life-support",
+      "name": "Life Support",
+      "cost": {
+        "hope": 3
+      },
+      "summary": "Pay 3 Hope: an ally within Close range clears 1 Hit Point.",
+      "src": {
+        "book": "core",
+        "page": 44,
+        "pdf": 45
+      }
+    },
+    "classFeatures": [
+      {
+        "id": "prayer-dice",
+        "name": "Prayer Dice",
+        "summary": "At the start of each session roll d4s equal to your subclass Spellcast trait and keep them as Prayer Dice. Spend any number to help yourself or an ally within Far range: reduce incoming damage, add to a roll, or gain Hope equal to the result. Unspent dice are cleared at session end.",
+        "src": {
+          "book": "core",
+          "page": 44,
+          "pdf": 45
+        }
+      }
+    ],
+    "subclassIds": [
+      "divine-wielder",
+      "winged-sentinel"
+    ],
+    "backgroundQs": 3,
+    "connectionQs": 3,
+    "qSrc": {
+      "book": "core",
+      "page": 45,
+      "pdf": 46
+    }
+  },
+  {
+    "id": "sorcerer",
+    "name": "Sorcerer",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 46,
+      "pdf": 47
+    },
+    "domains": [
+      "arcana",
+      "midnight"
+    ],
+    "evasion": 10,
+    "hp": 6,
+    "classItems": [
+      "a whispering orb",
+      "a family heirloom"
+    ],
+    "hopeFeature": {
+      "id": "volatile-magic",
+      "name": "Volatile Magic",
+      "cost": {
+        "hope": 3
+      },
+      "summary": "Spend 3 Hope to reroll as many of your damage dice as you like on a magic-damage attack.",
+      "src": {
+        "book": "core",
+        "page": 46,
+        "pdf": 47
+      }
+    },
+    "classFeatures": [
+      {
+        "id": "arcane-sense",
+        "name": "Arcane Sense",
+        "summary": "You can sense magical people and objects within Close range.",
+        "src": {
+          "book": "core",
+          "page": 46,
+          "pdf": 47
+        }
+      },
+      {
+        "id": "minor-illusion",
+        "name": "Minor Illusion",
+        "summary": "Make a Spellcast Roll (10); on a success you create a small visual illusion within Close range, no bigger than you, that convinces anyone at Close range or farther.",
+        "src": {
+          "book": "core",
+          "page": 46,
+          "pdf": 47
+        }
+      },
+      {
+        "id": "channel-raw-power",
+        "name": "Channel Raw Power",
+        "summary": "Once per long rest, move a domain card from your loadout to your vault and either gain Hope equal to its level, or boost a damage spell's damage roll by twice the card's level.",
+        "src": {
+          "book": "core",
+          "page": 46,
+          "pdf": 47
+        }
+      }
+    ],
+    "subclassIds": [
+      "elemental-origin",
+      "primal-origin"
+    ],
+    "backgroundQs": 3,
+    "connectionQs": 3,
+    "qSrc": {
+      "book": "core",
+      "page": 47,
+      "pdf": 48
+    }
+  },
+  {
+    "id": "warrior",
+    "name": "Warrior",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 48,
+      "pdf": 49
+    },
+    "domains": [
+      "blade",
+      "bone"
+    ],
+    "evasion": 11,
+    "hp": 6,
+    "classItems": [
+      "the drawing of a lover",
+      "a sharpening stone"
+    ],
+    "hopeFeature": {
+      "id": "no-mercy",
+      "name": "No Mercy",
+      "cost": {
+        "hope": 3
+      },
+      "summary": "Spend 3 Hope for a +1 bonus to your attack rolls until your next rest.",
+      "src": {
+        "book": "core",
+        "page": 48,
+        "pdf": 49
+      }
+    },
+    "classFeatures": [
+      {
+        "id": "attack-of-opportunity",
+        "name": "Attack of Opportunity",
+        "summary": "When an adversary within Melee range tries to leave, make a reaction roll with a trait of your choice against their Difficulty. On a success pick one effect (two on a critical): they cannot move, you deal your primary weapon damage to them, or you move with them.",
+        "src": {
+          "book": "core",
+          "page": 48,
+          "pdf": 49
+        }
+      },
+      {
+        "id": "combat-training",
+        "name": "Combat Training",
+        "summary": "You ignore burden when equipping weapons, and your physical damage rolls gain a bonus equal to your level.",
+        "src": {
+          "book": "core",
+          "page": 48,
+          "pdf": 49
+        }
+      }
+    ],
+    "subclassIds": [
+      "call-of-the-brave",
+      "call-of-the-slayer"
+    ],
+    "backgroundQs": 3,
+    "connectionQs": 3,
+    "qSrc": {
+      "book": "core",
+      "page": 49,
+      "pdf": 50
+    }
+  },
+  {
+    "id": "wizard",
+    "name": "Wizard",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 50,
+      "pdf": 51
+    },
+    "domains": [
+      "codex",
+      "splendor"
+    ],
+    "evasion": 11,
+    "hp": 5,
+    "classItems": [
+      "a book you’re trying to translate",
+      "a tiny, harmless elemental pet"
+    ],
+    "hopeFeature": {
+      "id": "not-this-time",
+      "name": "Not This Time",
+      "cost": {
+        "hope": 3
+      },
+      "summary": "Spend 3 Hope to make an adversary within Far range reroll an attack or damage roll.",
+      "src": {
+        "book": "core",
+        "page": 50,
+        "pdf": 51
+      }
+    },
+    "classFeatures": [
+      {
+        "id": "prestidigitation",
+        "name": "Prestidigitation",
+        "summary": "You can freely create harmless minor magical effects, like changing a color, making a smell, lighting a candle, floating a tiny object, lighting a room or mending a small item.",
+        "src": {
+          "book": "core",
+          "page": 50,
+          "pdf": 51
+        }
+      },
+      {
+        "id": "strange-patterns",
+        "name": "Strange Patterns",
+        "summary": "Pick a number from 1 to 12. Whenever a Duality Die shows it, gain a Hope or clear a Stress. You may change the number on a long rest.",
+        "src": {
+          "book": "core",
+          "page": 50,
+          "pdf": 51
+        }
+      }
+    ],
+    "subclassIds": [
+      "school-of-knowledge",
+      "school-of-war"
+    ],
+    "backgroundQs": 3,
+    "connectionQs": 3,
+    "qSrc": {
+      "book": "core",
+      "page": 51,
+      "pdf": 52
+    }
+  }
+]

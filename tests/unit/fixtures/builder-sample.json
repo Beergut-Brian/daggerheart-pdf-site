@@ -1,0 +1,309 @@
+{
+  "classes": [
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "book": "core",
+      "src": {
+        "book": "core",
+        "page": 36,
+        "pdf": 37
+      },
+      "domains": [
+        "valor",
+        "blade"
+      ],
+      "evasion": 9,
+      "hp": 7,
+      "classItems": [
+        "a totem from your mentor",
+        "a secret key"
+      ],
+      "hopeFeature": {
+        "id": "frontline-tank",
+        "name": "Frontline Tank",
+        "cost": {
+          "hope": 3
+        },
+        "summary": "Spend 3 Hope to clear 2 Armor Slots.",
+        "src": {
+          "book": "core",
+          "page": 36,
+          "pdf": 37
+        }
+      },
+      "classFeatures": [
+        {
+          "id": "unstoppable",
+          "name": "Unstoppable",
+          "summary": "Once per long rest become Unstoppable with an Unstoppable Die (d4; d6 from level 5) starting at 1. It rises by one each time your damage roll makes a target mark HP, and ends when it would pass its maximum or the scene ends. While Unstoppable: physical damage you take drops one severity step, add the die's value to your damage rolls, and you can't be Restrained or Vulnerable.",
+          "scaling": [
+            {
+              "level": 1,
+              "die": "d4"
+            },
+            {
+              "level": 5,
+              "die": "d6"
+            }
+          ],
+          "src": {
+            "book": "core",
+            "page": 36,
+            "pdf": 37
+          }
+        }
+      ],
+      "subclassIds": [
+        "stalwart",
+        "vengeance"
+      ],
+      "backgroundQs": 3,
+      "connectionQs": 3,
+      "qSrc": {
+        "book": "core",
+        "page": 37,
+        "pdf": 38
+      }
+    }
+  ],
+  "subclasses": [
+    {
+      "id": "stalwart",
+      "classId": "guardian",
+      "name": "Stalwart",
+      "spellcastTrait": null,
+      "src": {
+        "book": "core",
+        "page": 36,
+        "pdf": 37
+      },
+      "foundation": [
+        {
+          "id": "unwavering",
+          "name": "Unwavering",
+          "summary": "Permanent +1 to your damage thresholds.",
+          "effects": [
+            {
+              "stat": "thrMajor",
+              "op": "add",
+              "value": 1
+            },
+            {
+              "stat": "thrSevere",
+              "op": "add",
+              "value": 1
+            }
+          ],
+          "src": {
+            "book": "core",
+            "page": 36,
+            "pdf": 37,
+            "card": "Stalwart Foundation"
+          }
+        },
+        {
+          "id": "iron-will",
+          "name": "Iron Will",
+          "summary": "When you take physical damage you may mark one extra Armor Slot to lower the severity further.",
+          "src": {
+            "book": "core",
+            "page": 36,
+            "pdf": 37,
+            "card": "Stalwart Foundation"
+          }
+        }
+      ],
+      "specialization": [
+        {
+          "id": "unrelenting",
+          "name": "Unrelenting",
+          "summary": "Permanent +2 to your damage thresholds.",
+          "effects": [
+            {
+              "stat": "thrMajor",
+              "op": "add",
+              "value": 2
+            },
+            {
+              "stat": "thrSevere",
+              "op": "add",
+              "value": 2
+            }
+          ],
+          "src": {
+            "book": "core",
+            "page": 36,
+            "pdf": 37,
+            "card": "Stalwart Specialization"
+          }
+        },
+        {
+          "id": "partners-in-arms",
+          "name": "Partners-in-Arms",
+          "summary": "When an ally within Very Close range takes damage, mark an Armor Slot to lower its severity by one step.",
+          "src": {
+            "book": "core",
+            "page": 36,
+            "pdf": 37,
+            "card": "Stalwart Specialization"
+          }
+        }
+      ],
+      "mastery": [
+        {
+          "id": "undaunted",
+          "name": "Undaunted",
+          "summary": "Permanent +3 to your damage thresholds.",
+          "effects": [
+            {
+              "stat": "thrMajor",
+              "op": "add",
+              "value": 3
+            },
+            {
+              "stat": "thrSevere",
+              "op": "add",
+              "value": 3
+            }
+          ],
+          "src": {
+            "book": "core",
+            "page": 36,
+            "pdf": 37,
+            "card": "Stalwart Mastery"
+          }
+        },
+        {
+          "id": "loyal-protector",
+          "name": "Loyal Protector",
+          "summary": "When an ally within Close range with 2 or fewer HP would take damage, mark a Stress to rush in and take it instead.",
+          "src": {
+            "book": "core",
+            "page": 36,
+            "pdf": 37,
+            "card": "Stalwart Mastery"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vengeance",
+      "classId": "guardian",
+      "name": "Vengeance",
+      "spellcastTrait": null,
+      "src": {
+        "book": "core",
+        "page": 36,
+        "pdf": 37
+      },
+      "foundation": [
+        {
+          "id": "at-ease",
+          "name": "At Ease",
+          "summary": "Gain one more Stress slot.",
+          "effects": [
+            {
+              "stat": "stress",
+              "op": "add",
+              "value": 1
+            }
+          ],
+          "src": {
+            "book": "core",
+            "page": 36,
+            "pdf": 37,
+            "card": "Vengeance Foundation"
+          }
+        },
+        {
+          "id": "revenge",
+          "name": "Revenge",
+          "summary": "When an adversary in Melee range hits you, mark 2 Stress to make it mark an HP.",
+          "src": {
+            "book": "core",
+            "page": 36,
+            "pdf": 37,
+            "card": "Vengeance Foundation"
+          }
+        }
+      ],
+      "specialization": [
+        {
+          "id": "act-of-reprisal",
+          "name": "Act of Reprisal",
+          "summary": "When an adversary damages an ally within Melee range, your next successful attack on it gets +1 Proficiency.",
+          "src": {
+            "book": "core",
+            "page": 36,
+            "pdf": 37,
+            "card": "Vengeance Specialization"
+          }
+        }
+      ],
+      "mastery": [
+        {
+          "id": "nemesis",
+          "name": "Nemesis",
+          "summary": "Spend 2 Hope to Prioritize one adversary until your next rest; on attacks against it you may swap your Hope and Fear Die results.",
+          "src": {
+            "book": "core",
+            "page": 36,
+            "pdf": 37,
+            "card": "Vengeance Mastery"
+          }
+        }
+      ]
+    }
+  ],
+  "ancestries": [
+    {
+      "id": "giant",
+      "name": "Giant",
+      "book": "core",
+      "src": {
+        "book": "core",
+        "page": 62,
+        "pdf": 63
+      },
+      "alsoSrc": {
+        "book": "core",
+        "pdf": 397,
+        "card": "Giant (DH Core 065/270)"
+      },
+      "blurb": "Very tall, long-armed humanoids with one to three eyes.",
+      "features": [
+        {
+          "id": "endurance",
+          "name": "Endurance",
+          "position": 1,
+          "summary": "One extra Hit Point slot at character creation.",
+          "effects": [
+            {
+              "stat": "hp",
+              "op": "add",
+              "value": 1,
+              "when": "creation"
+            }
+          ],
+          "src": {
+            "book": "core",
+            "page": 62,
+            "pdf": 63
+          }
+        },
+        {
+          "id": "reach",
+          "name": "Reach",
+          "position": 2,
+          "summary": "Anything you use with Melee range counts as Very Close range instead.",
+          "src": {
+            "book": "core",
+            "page": 62,
+            "pdf": 63
+          }
+        }
+      ]
+    }
+  ]
+}

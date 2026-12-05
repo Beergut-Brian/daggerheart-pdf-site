@@ -1,0 +1,106 @@
+[
+  {
+    "id": "gambeson-armor",
+    "name": "Gambeson Armor",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 126,
+      "pdf": 127
+    },
+    "tier": 1,
+    "baseThresholds": {
+      "major": 5,
+      "severe": 11
+    },
+    "baseScore": 3,
+    "feature": {
+      "name": "Flexible",
+      "summary": "+1 to Evasion"
+    },
+    "effects": [
+      {
+        "stat": "evasion",
+        "op": "add",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "leather-armor",
+    "name": "Leather Armor",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 126,
+      "pdf": 127
+    },
+    "tier": 1,
+    "baseThresholds": {
+      "major": 6,
+      "severe": 13
+    },
+    "baseScore": 3,
+    "feature": null,
+    "effects": []
+  },
+  {
+    "id": "chainmail-armor",
+    "name": "Chainmail Armor",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 126,
+      "pdf": 127
+    },
+    "tier": 1,
+    "baseThresholds": {
+      "major": 7,
+      "severe": 15
+    },
+    "baseScore": 4,
+    "feature": {
+      "name": "Heavy",
+      "summary": "-1 to Evasion"
+    },
+    "effects": [
+      {
+        "stat": "evasion",
+        "op": "add",
+        "value": -1
+      }
+    ]
+  },
+  {
+    "id": "full-plate-armor",
+    "name": "Full Plate Armor",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 126,
+      "pdf": 127
+    },
+    "tier": 1,
+    "baseThresholds": {
+      "major": 8,
+      "severe": 17
+    },
+    "baseScore": 4,
+    "feature": {
+      "name": "Very Heavy",
+      "summary": "-2 to Evasion; -1 to Agility"
+    },
+    "effects": [
+      {
+        "stat": "evasion",
+        "op": "add",
+        "value": -2
+      },
+      {
+        "stat": "agility",
+        "op": "add",
+        "value": -1
+      }
+    ]
+  }
+]

@@ -1,0 +1,173 @@
+[
+  {
+    "classId": "bard",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 29,
+      "pdf": 30
+    },
+    "background": [
+      "Which community member taught you such self-confidence?",
+      "You loved someone once; who, and how did they hurt you?",
+      "Which other bard did you always look up to, and why?"
+    ],
+    "connections": [
+      "What made you realize we would be great friends?",
+      "What do I do that annoys you?",
+      "Why do you hold my hand at night?"
+    ]
+  },
+  {
+    "classId": "druid",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 31,
+      "pdf": 32
+    },
+    "background": [
+      "Why did your community rely so heavily on nature and its creatures?",
+      "Which wild animal did you first bond with, and why did the bond end?",
+      "Who is hunting you, and what do they want?"
+    ],
+    "connections": [
+      "What did you confide that makes me leap into danger for you?",
+      "Which animal do I say you remind me of?",
+      "What affectionate nickname have you given me?"
+    ]
+  },
+  {
+    "classId": "guardian",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 37,
+      "pdf": 38
+    },
+    "background": [
+      "Which member of your community did you fail to protect, and why do they still haunt your thoughts?",
+      "You must carry something important to a dangerous place; what and where?",
+      "What trait do you see as a weakness, and how has it affected you?"
+    ],
+    "connections": [
+      "How did I save your life when we first met?",
+      "What small gift of yours do I always notice you carrying?",
+      "What lie about yourself have you told me that I fully believe?"
+    ]
+  },
+  {
+    "classId": "ranger",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 39,
+      "pdf": 40
+    },
+    "background": [
+      "A terrible creature hurt your community and you vowed to hunt it; what is it, and what trail or sign does it leave?",
+      "Your first kill nearly killed you; what was it, and what part of you never recovered?",
+      "What one place will you refuse to go despite your travels?"
+    ],
+    "connections": [
+      "What friendly competition do we have?",
+      "Why do you act differently when we are alone?",
+      "What threat have you asked me to watch for, and why does it worry you?"
+    ]
+  },
+  {
+    "classId": "rogue",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 43,
+      "pdf": 44
+    },
+    "background": [
+      "What did you get caught doing that got you exiled from home?",
+      "Who from your former life is still chasing you?",
+      "Whose goodbye from your past hurt you the most?"
+    ],
+    "connections": [
+      "What did I recently talk you into that got us both in trouble?",
+      "What have I learned about your past that I keep from the others?",
+      "Who do you know from your past, and how do they shape how you feel about me?"
+    ]
+  },
+  {
+    "classId": "seraph",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 45,
+      "pdf": 46
+    },
+    "background": [
+      "Which god did you devote yourself to, and what feat did they perform for you in desperation?",
+      "How did your appearance change after you took your oath?",
+      "How do you communicate with your god in a strange or unique way?"
+    ],
+    "connections": [
+      "What promise did you get me to make in case you fall in battle?",
+      "Why do you ask me so many questions about my god?",
+      "You told me to protect one party member above all, even you; who and why?"
+    ]
+  },
+  {
+    "classId": "sorcerer",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 47,
+      "pdf": 48
+    },
+    "background": [
+      "What did you do that made your community wary of you?",
+      "Which mentor taught you to control your wild magic, and why can they no longer guide you?",
+      "What deep fear do you hide from everyone, and why does it scare you?"
+    ],
+    "connections": [
+      "Why do you trust me so deeply?",
+      "What did I do that makes you cautious around me?",
+      "Why do we keep our shared past a secret?"
+    ]
+  },
+  {
+    "classId": "warrior",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 49,
+      "pdf": 50
+    },
+    "background": [
+      "Who trained you in combat, and why did they stay behind when you left?",
+      "Someone beat you years ago and left you for dead; who, and how did they betray you?",
+      "What legendary place do you want to visit, and why is it special?"
+    ],
+    "connections": [
+      "How did we know each other long before the party formed?",
+      "What mundane task do you usually help me with away from battle?",
+      "What fear am I helping you overcome?"
+    ]
+  },
+  {
+    "classId": "wizard",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 51,
+      "pdf": 52
+    },
+    "background": [
+      "What duties did your community once count on you for, and how did you fail them?",
+      "What book or object of great importance have you spent your life seeking, and why does it matter?",
+      "Who is your powerful rival, and why are you determined to beat them?"
+    ],
+    "connections": [
+      "What favor have I asked of you that you doubt you can fulfill?",
+      "What odd hobby or fascination do we share?",
+      "What secret about yourself have you told only me?"
+    ]
+  }
+]

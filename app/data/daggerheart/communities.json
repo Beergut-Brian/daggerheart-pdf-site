@@ -1,0 +1,236 @@
+[
+  {
+    "id": "highborne",
+    "name": "Highborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 73,
+      "pdf": 74
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 395,
+      "card": "Highborne (DH Core 073/270)"
+    },
+    "blurb": "A society of wealth, titles, and influence at the top of the social order.",
+    "feature": {
+      "id": "privilege",
+      "name": "Privilege",
+      "summary": "You have advantage on rolls to mingle with nobles, haggle over prices, or use your standing to get your way.",
+      "src": {
+        "book": "core",
+        "page": 73,
+        "pdf": 74
+      }
+    }
+  },
+  {
+    "id": "loreborne",
+    "name": "Loreborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 74,
+      "pdf": 75
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 395,
+      "card": "Loreborne (DH Core 074/270)"
+    },
+    "blurb": "Scholarly communities devoted to knowledge, study, and political skill.",
+    "feature": {
+      "id": "well-read",
+      "name": "Well-Read",
+      "summary": "You have advantage on rolls about the history, culture, or politics of a notable person or place.",
+      "src": {
+        "book": "core",
+        "page": 74,
+        "pdf": 75
+      }
+    }
+  },
+  {
+    "id": "orderborne",
+    "name": "Orderborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 75,
+      "pdf": 76
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 395,
+      "card": "Orderborne (DH Core 075/270)"
+    },
+    "blurb": "Communities built around discipline, faith, or a shared creed.",
+    "feature": {
+      "id": "dedicated",
+      "name": "Dedicated",
+      "summary": "Write down three sayings or values from your upbringing; once per rest, when you show yourself living by one, you may roll a d20 as your Hope Die.",
+      "src": {
+        "book": "core",
+        "page": 75,
+        "pdf": 76
+      }
+    }
+  },
+  {
+    "id": "ridgeborne",
+    "name": "Ridgeborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 76,
+      "pdf": 77
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 395,
+      "card": "Ridgeborne (DH Core 076/270)"
+    },
+    "blurb": "Mountain folk who live among peaks and cliffs and grow hardy there.",
+    "feature": {
+      "id": "steady",
+      "name": "Steady",
+      "summary": "You have advantage on rolls to cross dangerous cliffs and ledges, handle harsh environments, and draw on survival knowledge.",
+      "src": {
+        "book": "core",
+        "page": 76,
+        "pdf": 77
+      }
+    }
+  },
+  {
+    "id": "seaborne",
+    "name": "Seaborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 77,
+      "pdf": 78
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 395,
+      "card": "Seaborne (DH Core 077/270)"
+    },
+    "blurb": "Coastal, island, and ship-based communities tied to the sea.",
+    "feature": {
+      "id": "know-the-tide",
+      "name": "Know the Tide",
+      "summary": "Rolling with Fear lets you add a token to your community card (hold up to your level). Before an action roll, spend any tokens for +1 each to that roll. Unspent tokens clear at session end.",
+      "src": {
+        "book": "core",
+        "page": 77,
+        "pdf": 78
+      }
+    }
+  },
+  {
+    "id": "slyborne",
+    "name": "Slyborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 78,
+      "pdf": 79
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 395,
+      "card": "Slyborne (DH Core 078/270)"
+    },
+    "blurb": "Criminal, grifting communities that live outside the law by strict codes of honor.",
+    "feature": {
+      "id": "scoundrel",
+      "name": "Scoundrel",
+      "summary": "Advantage on rolls to bargain with criminals, spot lies, or find a safe place to hide.",
+      "src": {
+        "book": "core",
+        "page": 78,
+        "pdf": 79
+      }
+    }
+  },
+  {
+    "id": "underborne",
+    "name": "Underborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 79,
+      "pdf": 80
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 395,
+      "card": "Underborne (DH Core 079/270)"
+    },
+    "blurb": "Subterranean societies of bold, skilled builders and monster-hunters.",
+    "feature": {
+      "id": "low-light-living",
+      "name": "Low-Light Living",
+      "summary": "In dim or shadowy areas you have advantage on rolls to hide, investigate, or notice details there.",
+      "src": {
+        "book": "core",
+        "page": 79,
+        "pdf": 80
+      }
+    }
+  },
+  {
+    "id": "wanderborne",
+    "name": "Wanderborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 80,
+      "pdf": 81
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 395,
+      "card": "Wanderborne (DH Core 080/270)"
+    },
+    "blurb": "Nomads who value information, skills, and loyalty over possessions.",
+    "feature": {
+      "id": "nomadic-pack",
+      "name": "Nomadic Pack",
+      "summary": "Add a Nomadic Pack to your inventory; once per session, spend a Hope to pull a mundane item useful to the situation from it, working out the item with the GM.",
+      "src": {
+        "book": "core",
+        "page": 80,
+        "pdf": 81
+      }
+    }
+  },
+  {
+    "id": "wildborne",
+    "name": "Wildborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 81,
+      "pdf": 82
+    },
+    "alsoSrc": {
+      "book": "core",
+      "pdf": 395,
+      "card": "Wildborne (DH Core 081/270)"
+    },
+    "blurb": "Forest dwellers devoted to protecting their woodland homelands.",
+    "feature": {
+      "id": "lightfoot",
+      "name": "Lightfoot",
+      "summary": "Your movement is naturally silent, giving you advantage on rolls to move without being heard.",
+      "src": {
+        "book": "core",
+        "page": 81,
+        "pdf": 82
+      }
+    }
+  }
+]
