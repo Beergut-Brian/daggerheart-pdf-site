@@ -139,7 +139,7 @@ a.cta:hover::before, a.cta:focus-visible::before, button.cta:hover::before, butt
 .cta--sm { --cta-icon-size: var(--control); height: 3rem; gap: var(--space-4); padding-right: var(--space-5); font-size: var(--text-body); }
 .cta--sm .cta-icon svg { width: 1.125rem; height: 1.125rem; }
 @media (prefers-reduced-motion: reduce) {
-  .cta, .cta::before, a.cta:hover, a.cta:focus-visible, button.cta:hover, button.cta:focus-visible { transition: none; }
+  .cta, .cta::before, a.cta:hover, a.cta:focus-visible, button.cta:hover, button.cta:focus-visible, .nav-links a { transition: none; }
 }
 
 /* ---------- Meta (mono small caps) ---------- */
@@ -159,4 +159,7 @@ a.cta:hover::before, a.cta:focus-visible::before, button.cta:hover::before, butt
 @media (max-width: 699px) {
   .wordmark .wm-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .nav-links { gap: var(--space-5); }
+  .nav-links a, .wordmark { position: relative; }
+  .nav-links a::after { content: ""; position: absolute; inset: -0.95rem -0.25rem; } /* 44px tap targets for the small text links */
+  .wordmark::after { content: ""; position: absolute; inset: -0.75rem -0.5rem; }
 }

@@ -14,7 +14,7 @@
   color: var(--color-text-soft); background: var(--color-surface-2); white-space: nowrap;
   position: relative;
 }
-.cite::after { content: ""; position: absolute; inset: -0.5rem 0; } /* 44px-tall tap target without a bigger chip */
+.cite::after { content: ""; position: absolute; inset: -0.6rem 0; } /* 44px-tall tap target without a bigger chip (the inset starts inside the 1px border) */
 .cite svg { width: 0.75rem; height: 0.75rem; }
 .cite:hover { color: var(--color-text); border-color: var(--color-text-dim); }
 .cite--focus { outline: 2px solid var(--color-ember); outline-offset: 2px; }
@@ -276,7 +276,7 @@
 .sum-toggle > svg { width: 1.25rem; height: 1.25rem; color: var(--color-text-soft); flex: none; }
 .opt-head { grid-template-columns: minmax(0, 1fr) auto; }
 /* the radio (or checkbox) is the head's left part; the cite chip is its sibling, so no link sits inside the control */
-.opt-main { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "radio name" "radio facts"; column-gap: var(--space-3); row-gap: var(--space-1); align-items: center; min-width: 0; cursor: pointer; border-radius: var(--radius-sm); }
+.opt-main { min-height: 2.75rem; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "radio name" "radio facts"; column-gap: var(--space-3); row-gap: var(--space-1); align-items: center; min-width: 0; cursor: pointer; border-radius: var(--radius-sm); }
 .opt-main > .radio { grid-area: radio; }
 .opt-main .opt-name { grid-area: name; align-self: center; }
 .opt-main .opt-facts { grid-area: facts; margin: 0; }
@@ -334,9 +334,14 @@ h2.b-mock-label { font-weight: var(--weight-regular); margin-top: 0; }
   .thr .lab { letter-spacing: 0; } .thr .hpmk { font-size: 7pt; }
   .thr .val { padding: 0.03in 0.08in; }
   .sh-page:last-of-type { break-after: auto; }
+  .b-main { padding: 0 !important; } /* the phone spacer for the sticky bar (18rem) comes later in the file and would push a blank third page */
   .wpn .f.full .v, .ftext { overflow-wrap: anywhere; }
 }
 
 /* a subclass, element or ancestry-kind choice: the radio is the left part, the cite chip its sibling */
 .bsub--cite { grid-template-columns: minmax(0, 1fr) auto; }
 .bsub-main { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: center; min-width: 0; border-radius: var(--radius-sm); }
+
+@media (prefers-reduced-motion: reduce) {
+  .b-main, .b-main *, .b-main *::before, .b-main *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
+}

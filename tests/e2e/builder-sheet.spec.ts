@@ -204,6 +204,26 @@ test.describe("builder: steps 6-9, review, sheet, saves, sharing", () => {
     await expect(sheet.locator('[data-sheet="severe"]')).toHaveText("13");
   });
 
+  test("Hope and Fear share link: a fresh context shows the same sheet, with H&F chips and the Dread cards", async ({ page, browser, context, baseURL }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
+    await warlock15(page);
+    await steps6to9(page, "Ilsa Dray", ["Umbral Veil", "Enrapture"], ["Pact Signer", "Dune Runner"]);
+    await page.getByRole("button", { name: "Share link" }).click();
+    await expect(page.getByTestId("sheet-status")).toHaveText("Share link copied.");
+    const link = await page.evaluate(() => navigator.clipboard.readText());
+    expect(link).toContain("/builder/sheet#s=");
+    const fresh = await browser.newContext({ baseURL, viewport: page.viewportSize() ?? undefined, hasTouch: test.info().project.name === "phone-390" });
+    const p2 = await fresh.newPage();
+    await p2.goto(link);
+    await expect(p2.getByRole("heading", { name: "Ilsa Dray" })).toBeVisible();
+    for (const [k, v] of [["evasion", "11"], ["major", "7"], ["severe", "13"]]) await expect(p2.getByTestId("sheet").locator(`[data-sheet="${k}"]`)).toHaveText(v);
+    await expect(p2.getByText(/Patron: Vesh/)).toBeVisible();
+    await expect(p2.getByText("Umbral Veil").first()).toBeVisible();
+    await expect(p2.getByTestId("sheet").locator('a.cite[href*="hope-and-fear"]').first()).toBeVisible();
+    expect(await p2.evaluate(() => localStorage.getItem("dhb:characters:v1"))).toBeNull();
+    await fresh.close();
+  });
+
   test("review shows a missing choice in red and blocks the sheet; the fix link goes to the step", async ({ page }) => {
     await startNew(page);
     await radio(page, /^Guardian/).click(); await page.getByRole("radio", { name: "Stalwart" }).click();
@@ -223,6 +243,118 @@ test.describe("builder: steps 6-9, review, sheet, saves, sharing", () => {
     await radio(page, /^Guardian/).click();
     await expect(page.getByText("Not saved in this browser: export the file to keep it.")).toBeVisible();
     await shot(page, "storage-blocked", false);
+  });
+
+  test("homebrew entries (an item and a note) change nothing else on the sheet's first page", async ({ page }) => {
+    await page.goto("/builder");
+    await page.getByRole("button", { name: /Load the book’s example/ }).click();
+    await page.waitForURL(/step=class/);
+    const edit = page.url(), sheet = edit.replace("/builder/edit?c=", "/builder/sheet?c=").replace(/&step=.*/, "");
+    const firstPage = async () => { await page.goto(sheet); await page.getByTestId("sheet").waitFor(); return page.locator("#p1").evaluate((el) => { const c = el.cloneNode(true) as HTMLElement; c.querySelectorAll(".inv").forEach((n) => n.remove()); return (c.textContent ?? "").replace(/\s+/g, " "); }); };
+    const before = await firstPage();
+    await page.goto(edit.replace("step=class", "step=equipment"));
+    await page.getByLabel("Item or note").fill("Star chart +3 Evasion"); await page.getByRole("button", { name: "Add homebrew item" }).click();
+    await page.goto(edit.replace("step=class", "step=connections"));
+    await page.getByLabel("Note", { exact: true }).fill("Armor +5 and 20 more HP"); await page.getByRole("button", { name: "Add homebrew note" }).click();
+    await page.waitForTimeout(500);
+    const after = await firstPage();
+    expect(after).toBe(before);
+    await expect(page.getByText("Star chart +3 Evasion (Homebrew)")).toBeVisible();
+    await expect(page.getByTestId("sheet").locator('[data-sheet="evasion"]')).toHaveText("10");
+  });
+
+  test("our readings DHB13 to DHB18 are labelled 'Our reading' with the book page, where they apply", async ({ page }) => {
+    const mk = (id: string, over: Record<string, unknown>) => ({
+      schema: 1, id, created: "2026-12-05T00:00:00.000Z", updated: "2026-12-05T00:00:00.000Z", name: id, pronouns: "", description: "", level: 1, classId: "guardian", subclassId: "stalwart", featureChoices: {},
+      ancestry: { kind: "mixed", label: "Mix", first: "faerie", second: "orc" }, communityId: "highborne", adjectives: [], traits: { agility: 1, strength: 2, finesse: 1, instinct: 0, presence: 0, knowledge: -1 },
+      primaryId: "mace", secondaryId: null, armorId: "leather-armor", potion: "health", classItem: 0, spellFocus: "", gold: "", experiences: [{ text: "A" }, { text: "B" }], domainCardIds: [],
+      background: [], connections: [], customEntries: [], dataVersion: "1.1.0", ...over,
+    });
+    const chars = [mk("g1", {}), mk("r1", { classId: "ranger", subclassId: "beastbound", ancestry: { kind: "single", id: "human" } })];
+    await page.goto("/builder");
+    await page.evaluate((cs) => localStorage.setItem("dhb:characters:v1", JSON.stringify(Object.fromEntries(cs.map((c) => [c.id, c])))), chars);
+    // DHB13 Stalwart p.36, DHB14 mixed ancestry p.71, DHB15 companion p.40, DHB17 gold p.104, DHB18 thresholds p.114 (reader links are the pdf page, +1)
+    const want: Record<string, string[]> = { g1: ["p=37", "p=72", "p=105", "p=115"], r1: ["p=41", "p=105", "p=115"] };
+    for (const [id, pages] of Object.entries(want)) {
+      await page.goto(`/builder/edit?c=${id}&step=review`);
+      await page.getByRole("heading", { name: "Review" }).waitFor();
+      const box = page.locator(".feat", { has: page.locator(".feat-k", { hasText: "Our reading" }) });
+      expect(await box.count(), `${id} readings shown`).toBe(pages.length);
+      expect(await box.locator("a.cite").evaluateAll((els) => els.map((e) => (e.getAttribute("href") ?? "").split("?")[1]).sort())).toEqual([...pages].sort());
+    }
+    // each reading is on the step it belongs to, too
+    await page.goto("/builder/edit?c=g1&step=class"); await expect(page.locator(".feat-k", { hasText: "Our reading" })).toBeVisible();
+    await page.goto("/builder/edit?c=g1&step=heritage"); await expect(page.locator(".feat-k", { hasText: "Our reading" })).toBeVisible();
+    await page.goto("/builder/edit?c=g1&step=equipment"); await expect(page.locator(".feat-k", { hasText: "Our reading" })).toBeVisible();
+  });
+
+  test("mixed-ancestry Wizard, School of Knowledge: three domain cards, the fourth is blocked, the sheet lists all three", async ({ page }) => {
+    const c = {
+      schema: 1, id: "wiz", created: "2026-12-05T00:00:00.000Z", updated: "2026-12-05T00:00:00.000Z", name: "Mixa Wiz", pronouns: "", description: "", level: 1, classId: "wizard", subclassId: "school-of-knowledge", featureChoices: {},
+      ancestry: { kind: "mixed", label: "Goblin-Orc", first: "goblin", second: "orc" }, communityId: "loreborne", adjectives: [], traits: { agility: 0, strength: -1, finesse: 1, instinct: 1, presence: 0, knowledge: 2 },
+      primaryId: "dualstaff", secondaryId: null, armorId: "leather-armor", potion: "health", classItem: 0, spellFocus: "", gold: "", experiences: [{ text: "Scribe" }, { text: "Climber" }], domainCardIds: [],
+      background: [], connections: [], customEntries: [], dataVersion: "1.1.0",
+    };
+    await page.goto("/builder");
+    await page.evaluate((x) => localStorage.setItem("dhb:characters:v1", JSON.stringify({ [x.id]: x })), c);
+    await page.goto("/builder/edit?c=wiz&step=cards");
+    await expect(page.getByRole("heading", { name: "Domain cards" })).toBeVisible();
+    await expect(page.getByText(/Pick 3 level 1 cards/)).toBeVisible();
+    const boxes = page.getByRole("checkbox");
+    await boxes.nth(0).click(); await boxes.nth(1).click(); await boxes.nth(2).click();
+    await expect(page.getByRole("checkbox", { checked: true })).toHaveCount(3);
+    await expect(page.locator("[role=checkbox][aria-disabled=true]").first()).toBeVisible(); // the fourth is blocked
+    await page.goto("/builder/sheet?c=wiz");
+    await expect(page.getByTestId("sheet").locator(".dcard")).toHaveCount(3);
+    await expect(page.getByTestId("sheet").getByText("Surefooted").first()).toBeVisible(); // Goblin's first feature
+    await expect(page.getByTestId("sheet").getByText("Tusks").first()).toBeVisible(); // Orc's second feature
+  });
+
+  test("storage blocked: the whole build still works in this tab, to the sheet and the export", async ({ page }) => {
+    await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException("blocked", "QuotaExceededError"); }; });
+    await page.goto("/builder");
+    await page.getByRole("button", { name: /Load the book’s example/ }).click();
+    await expect(page.getByRole("heading", { name: "Choose a class" })).toBeVisible();
+    for (let i = 0; i < 9; i++) await next(page).click(); // client-side only: a reload would lose the unsaved character
+    await expect(page.getByRole("heading", { name: "Review" })).toBeVisible();
+    await page.getByRole("link", { name: "View sheet" }).click();
+    await expect(page.getByRole("heading", { name: "Marlowe Fairwind" })).toBeVisible();
+    await expect(page.getByText("Not saved in this browser: export the file to keep it.")).toBeVisible();
+    await expect(page.getByTestId("sheet").locator('[data-sheet="evasion"]')).toHaveText("10");
+    const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export file" }).click()]);
+    expect(dl.suggestedFilename()).toMatch(/marlowe-fairwind\.dhchar\.json$/);
+  });
+
+  test("storage denied outright (localStorage throws on access): no crash, banner, share links still open", async ({ page, browser, baseURL }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.addInitScript(() => { Object.defineProperty(window, "localStorage", { get() { throw new DOMException("denied", "SecurityError"); } }); });
+    await page.goto("/builder");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.getByRole("button", { name: "New character" }).click();
+    await expect(page.getByRole("heading", { name: "Choose a class" })).toBeVisible();
+    await radio(page, /^Guardian/).click();
+    await expect(page.getByText("Not saved in this browser: export the file to keep it.")).toBeVisible();
+    await expect(radio(page, /^Guardian/)).toHaveAttribute("aria-checked", "true");
+    await page.goto("/builder/sheet?c=nothing");
+    await expect(page.getByRole("heading", { name: "Character not found" })).toBeVisible();
+    // a share link made elsewhere still opens here
+    const maker = await browser.newContext({ baseURL });
+    await maker.grantPermissions(["clipboard-read", "clipboard-write"], { origin: baseURL }).catch(() => {});
+    const mp = await maker.newPage();
+    await mp.goto("/builder"); await mp.getByRole("button", { name: /Load the book’s example/ }).click(); await mp.waitForURL(/step=class/);
+    const url = mp.url().replace("/builder/edit?c=", "/builder/sheet?c=").replace(/&step=.*/, "");
+    await mp.goto(url);
+    await mp.getByRole("button", { name: "Share link" }).click();
+    const manual = mp.locator("#manual-copy");
+    await expect(manual.or(mp.getByTestId("sheet-status").filter({ hasText: "copied" }))).toBeVisible();
+    const link = (await manual.isVisible()) ? await manual.inputValue() : await mp.evaluate(() => navigator.clipboard.readText());
+    expect(link).toContain("/builder/sheet#s=");
+    await maker.close();
+    await page.goto(link);
+    await expect(page.getByRole("heading", { name: "Marlowe Fairwind" })).toBeVisible();
+    await expect(page.getByTestId("sheet").locator('[data-sheet="evasion"]')).toHaveText("10");
+    expect(errors).toEqual([]);
   });
 
   test("print: both sheet pages, Letter, nothing clipped", async ({ page }) => {

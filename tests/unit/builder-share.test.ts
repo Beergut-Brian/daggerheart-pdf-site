@@ -22,6 +22,27 @@ describe("share link", () => {
   it("has no fragment when there is nothing to read", () => { expect(packedFromHash("")).toBeNull(); expect(packedFromHash("#other=1")).toBeNull(); });
 });
 
+describe("share link, every book", () => {
+  it("round-trips a character for every class, subclass, ancestry, community and card of both books", async () => {
+    const { CLASSES, SUBCLASSES, ANCESTRIES, COMMUNITIES, CARDS } = await import("../../app/lib/builder/data");
+    const base = marlowe();
+    const variants = [
+      ...CLASSES.map((k) => ({ ...base, classId: k.id, subclassId: SUBCLASSES.find((s) => s.classId === k.id)!.id })),
+      ...ANCESTRIES.map((a) => ({ ...base, ancestry: { kind: "single" as const, id: a.id } })),
+      ...ANCESTRIES.map((a, i) => ({ ...base, ancestry: { kind: "mixed" as const, label: "Mix", first: a.id, second: ANCESTRIES[(i + 7) % ANCESTRIES.length].id } })),
+      ...COMMUNITIES.map((m) => ({ ...base, communityId: m.id })),
+      ...CARDS.map((k) => ({ ...base, domainCardIds: [k.id] })),
+    ];
+    expect(new Set(variants.map((v) => (v.classId))).size).toBe(CLASSES.length);
+    for (const v of variants) {
+      const packed = await packCharacter(v);
+      expect(packed.length).toBeLessThan(3000);
+      const r = await unpackCharacter(packed);
+      expect(r.ok && r.character).toEqual(v);
+    }
+  });
+});
+
 describe("import shape", () => {
   it("refuses a file with parts of the wrong kind", () => {
     for (const bad of [{ traits: "x" }, { experiences: [] }, { domainCardIds: [1] }, { featureChoices: { a: 1 } }, { name: 5 }, { ancestry: { kind: "alien" } }])
