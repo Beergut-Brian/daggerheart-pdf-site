@@ -174,7 +174,7 @@ test("the reader opens the page of every chip and every data row", async ({ page
 });
 
 test.afterAll(() => {
-  if (process.env.CITE_OUT) fs.writeFileSync(process.env.CITE_OUT, JSON.stringify(out, null, 1));
+  if (process.env.CITE_OUT && out.checked > 0) fs.writeFileSync(process.env.CITE_OUT, JSON.stringify(out, null, 1));
 });
 
 test("sweep result: nothing wrong, nothing missing", () => {
