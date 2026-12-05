@@ -904,5 +904,568 @@
       "summary": "+1 to attack rolls"
     },
     "effects": []
+  },
+  {
+    "id": "katana",
+    "name": "Katana",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 43,
+      "pdf": 44
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Katana"
+    },
+    "tier": 1,
+    "slot": "primary",
+    "category": "physical",
+    "trait": "agility",
+    "range": "melee",
+    "damage": {
+      "dice": "d10",
+      "mod": 3,
+      "type": "phy"
+    },
+    "burden": 2,
+    "feature": {
+      "name": "Quick",
+      "summary": "When you attack, you can mark a Stress to also target another creature within range."
+    },
+    "effects": []
+  },
+  {
+    "id": "brass-knuckles",
+    "name": "Brass Knuckles",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 43,
+      "pdf": 44
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Brass Knuckles"
+    },
+    "tier": 1,
+    "slot": "primary",
+    "category": "physical",
+    "trait": "strength",
+    "range": "melee",
+    "damage": {
+      "dice": "d8",
+      "mod": 1,
+      "type": "phy"
+    },
+    "burden": 1,
+    "feature": null,
+    "effects": []
+  },
+  {
+    "id": "scimitar",
+    "name": "Scimitar",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 43,
+      "pdf": 44
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Scimitar"
+    },
+    "tier": 1,
+    "slot": "primary",
+    "category": "physical",
+    "trait": "presence",
+    "range": "melee",
+    "damage": {
+      "dice": "d8",
+      "mod": 1,
+      "type": "phy"
+    },
+    "burden": 1,
+    "feature": null,
+    "effects": []
+  },
+  {
+    "id": "twisted-dagger",
+    "name": "Twisted Dagger",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 43,
+      "pdf": 44
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Twisted Dagger"
+    },
+    "tier": 1,
+    "slot": "primary",
+    "category": "physical",
+    "trait": "knowledge",
+    "range": "melee",
+    "damage": {
+      "dice": "d8",
+      "mod": 0,
+      "type": "phy"
+    },
+    "burden": 1,
+    "feature": {
+      "name": "Piercing",
+      "summary": "Damage from this weapon counts the target's Major threshold as 2 lower."
+    },
+    "effects": []
+  },
+  {
+    "id": "whipsword",
+    "name": "Whipsword",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 43,
+      "pdf": 44
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Whipsword"
+    },
+    "tier": 1,
+    "slot": "primary",
+    "category": "physical",
+    "trait": "finesse",
+    "range": "veryClose",
+    "damage": {
+      "dice": "d8",
+      "mod": 0,
+      "type": "phy"
+    },
+    "burden": 1,
+    "feature": {
+      "name": "Versatile",
+      "summary": "Can alternatively be used with Finesse, Melee range, d10 damage."
+    },
+    "effects": []
+  },
+  {
+    "id": "rope-dart",
+    "name": "Rope Dart",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 43,
+      "pdf": 44
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Rope Dart"
+    },
+    "tier": 1,
+    "slot": "primary",
+    "category": "physical",
+    "trait": "instinct",
+    "range": "close",
+    "damage": {
+      "dice": "d6",
+      "mod": 1,
+      "type": "phy"
+    },
+    "burden": 2,
+    "feature": null,
+    "effects": []
+  },
+  {
+    "id": "brightsword",
+    "name": "Brightsword",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 43,
+      "pdf": 44
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Brightsword"
+    },
+    "tier": 1,
+    "slot": "primary",
+    "category": "magic",
+    "trait": "strength",
+    "range": "melee",
+    "damage": {
+      "dice": "d10",
+      "mod": 3,
+      "type": "mag"
+    },
+    "burden": 2,
+    "feature": null,
+    "effects": []
+  },
+  {
+    "id": "shadowblade",
+    "name": "Shadowblade",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 43,
+      "pdf": 44
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Shadowblade"
+    },
+    "tier": 1,
+    "slot": "primary",
+    "category": "magic",
+    "trait": "presence",
+    "range": "melee",
+    "damage": {
+      "dice": "d8",
+      "mod": 0,
+      "type": "phy/mag"
+    },
+    "burden": 1,
+    "feature": {
+      "name": "Otherworldly",
+      "summary": "On a successful attack you choose whether the damage is physical or magic."
+    },
+    "effects": []
+  },
+  {
+    "id": "enchanted-chakram",
+    "name": "Enchanted Chakram",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 43,
+      "pdf": 44
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Enchanted Chakram"
+    },
+    "tier": 1,
+    "slot": "primary",
+    "category": "magic",
+    "trait": "finesse",
+    "range": "close",
+    "damage": {
+      "dice": "d6",
+      "mod": 1,
+      "type": "mag"
+    },
+    "burden": 1,
+    "feature": {
+      "name": "Ricochet",
+      "summary": "Thrown, it comes back to your hand. When you attack, mark a Stress to also hit a second creature that is within Very Close range of the first target."
+    },
+    "effects": []
+  },
+  {
+    "id": "casting-dagger",
+    "name": "Casting Dagger",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 43,
+      "pdf": 44
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Casting Dagger"
+    },
+    "tier": 1,
+    "slot": "primary",
+    "category": "magic",
+    "trait": "instinct",
+    "range": "close",
+    "damage": {
+      "dice": "d6",
+      "mod": 0,
+      "type": "mag"
+    },
+    "burden": 1,
+    "feature": {
+      "name": "Versatile",
+      "summary": "Can alternatively be used with Instinct, Melee range, d8 damage."
+    },
+    "effects": []
+  },
+  {
+    "id": "runelock-pistol",
+    "name": "Runelock Pistol",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 43,
+      "pdf": 44
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Runelock Pistol"
+    },
+    "tier": 1,
+    "slot": "primary",
+    "category": "magic",
+    "trait": "knowledge",
+    "range": "far",
+    "damage": {
+      "dice": "d6",
+      "mod": 3,
+      "type": "mag"
+    },
+    "burden": 1,
+    "feature": {
+      "name": "Reloading",
+      "summary": "After attacking, roll a d6; on a 1 you must mark a Stress to reload before firing again."
+    },
+    "effects": []
+  },
+  {
+    "id": "arcane-rifle",
+    "name": "Arcane Rifle",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 43,
+      "pdf": 44
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Arcane Rifle"
+    },
+    "tier": 1,
+    "slot": "primary",
+    "category": "magic",
+    "trait": "agility",
+    "range": "veryFar",
+    "damage": {
+      "dice": "d10",
+      "mod": 3,
+      "type": "mag"
+    },
+    "burden": 2,
+    "feature": {
+      "name": "Aimed",
+      "summary": "Your attacks have disadvantage when the target is within Very Close range of you, or in Melee range of one of your allies; mark a Stress to ignore that."
+    },
+    "effects": []
+  },
+  {
+    "id": "hatchet",
+    "name": "Hatchet",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 50,
+      "pdf": 51
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Hatchet"
+    },
+    "tier": 1,
+    "slot": "secondary",
+    "category": "physical",
+    "trait": "agility",
+    "range": "melee",
+    "damage": {
+      "dice": "d8",
+      "mod": 0,
+      "type": "phy"
+    },
+    "burden": 1,
+    "feature": {
+      "name": "Follow-Up",
+      "summary": "After a successful primary weapon attack within Melee range, mark a Stress to gain +1 Proficiency for that attack."
+    },
+    "effects": []
+  },
+  {
+    "id": "offhand-brass-knuckles",
+    "name": "Offhand Brass Knuckles",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 50,
+      "pdf": 51
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Offhand Brass Knuckles"
+    },
+    "tier": 1,
+    "slot": "secondary",
+    "category": "physical",
+    "trait": "strength",
+    "range": "melee",
+    "damage": {
+      "dice": "d8",
+      "mod": 0,
+      "type": "phy"
+    },
+    "burden": 1,
+    "feature": {
+      "name": "Paired",
+      "summary": "+2 to primary weapon damage against targets within Melee range."
+    },
+    "effects": []
+  },
+  {
+    "id": "throwing-knives",
+    "name": "Throwing Knives",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 50,
+      "pdf": 51
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Throwing Knives"
+    },
+    "tier": 1,
+    "slot": "secondary",
+    "category": "physical",
+    "trait": "finesse",
+    "range": "melee",
+    "damage": {
+      "dice": "d8",
+      "mod": 0,
+      "type": "phy"
+    },
+    "burden": 1,
+    "feature": {
+      "name": "Stockpiled",
+      "summary": "Can be thrown within Close range with an attack roll using Finesse; you always have another on hand, so no retrieving."
+    },
+    "effects": []
+  },
+  {
+    "id": "fighting-cloak",
+    "name": "Fighting Cloak",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 50,
+      "pdf": 51
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Fighting Cloak"
+    },
+    "tier": 1,
+    "slot": "secondary",
+    "category": "physical",
+    "trait": "presence",
+    "range": "melee",
+    "damage": {
+      "dice": "d4",
+      "mod": 0,
+      "type": "phy"
+    },
+    "burden": 1,
+    "feature": {
+      "name": "Padded",
+      "summary": "+2 to damage thresholds."
+    },
+    "effects": [
+      {
+        "stat": "thrMajor",
+        "op": "add",
+        "value": 2
+      },
+      {
+        "stat": "thrSevere",
+        "op": "add",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "rune-shield",
+    "name": "Rune Shield",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 50,
+      "pdf": 51
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Rune Shield"
+    },
+    "tier": 1,
+    "slot": "secondary",
+    "category": "magic",
+    "trait": "knowledge",
+    "range": "melee",
+    "damage": {
+      "dice": "d4",
+      "mod": 0,
+      "type": "mag"
+    },
+    "burden": 1,
+    "feature": {
+      "name": "Protective",
+      "summary": "+1 to Armor Score."
+    },
+    "effects": [
+      {
+        "stat": "armorScore",
+        "op": "add",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "focus-runes",
+    "name": "Focus Runes",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 50,
+      "pdf": 51
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Focus Runes"
+    },
+    "tier": 1,
+    "slot": "secondary",
+    "category": "magic",
+    "trait": "instinct",
+    "range": "veryClose",
+    "damage": {
+      "dice": "d6",
+      "mod": 0,
+      "type": "mag"
+    },
+    "burden": 1,
+    "feature": {
+      "name": "Focused",
+      "summary": "+1 to primary weapon damage against targets within Very Close range."
+    },
+    "effects": []
   }
 ]

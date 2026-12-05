@@ -8,6 +8,7 @@ export const WORK = process.env.BUILDER_WORK || path.resolve(ROOT, '..', 'work')
 
 export const BOOKS = {
   core: { slug: 'core-rulebook', label: 'Core', offset: 1 }, // printed page = pdf page - 1
+  'hope-and-fear': { slug: 'hope-and-fear', label: 'Hope & Fear', offset: 1 }, // printed page = pdf page - 1 (D3)
 };
 
 export function loadBook(book = 'core') {

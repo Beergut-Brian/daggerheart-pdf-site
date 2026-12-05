@@ -1,0 +1,18 @@
+{
+  "nameFix": {
+    "otherworldlylre": "Otherworldly Ire"
+  },
+  "overrides": [
+    { "file": "classes", "id": "assassin", "path": "hp", "value": 5, "why": "pdf 9 image: starting HP is a white-on-dark badge the OCR dropped; pass B read 5" },
+    { "file": "classes", "id": "brawler", "path": "hp", "value": 6, "why": "pdf 11 image: OCR dropped the HP badge; pass B read 6" },
+    { "file": "classes", "id": "warlock", "path": "hp", "value": 5, "why": "pdf 15 image: OCR dropped the HP badge; pass B read 5" },
+    { "file": "classes", "id": "witch", "path": "hp", "value": 6, "why": "pdf 17 image: OCR dropped the HP badge; pass B read 6" },
+    { "file": "classes", "id": "assassin", "path": "classItems", "value": ["a list of names with several marked off", "a rusted blade inscribed with an insignia"], "why": "pdf 9 image: the OCR ran 'or a rusted blade' together ('ora rustedblade'), so pass A saw one item; the page has two joined by 'or'" },
+    { "file": "classes", "id": "brawler", "path": "grantedWeapon.when", "value": "while no other Active Weapons are equipped", "why": "pdf 11 image: pass A only extracts the numbers; the condition text is read from the page" },
+    { "file": "armor", "id": "mage-robes", "path": "baseScore", "value": 2, "why": "pdf 53 image (also seen by the orchestrator): base score 2; the OCR dropped every armor base score" },
+    { "file": "armor", "id": "brigandine-armor", "path": "baseScore", "value": 3, "why": "pdf 53 image: base score 3" },
+    { "file": "armor", "id": "scale-mail-armor", "path": "baseScore", "value": 3, "why": "pdf 53 image: base score 3" },
+    { "file": "armor", "id": "banded-armor", "path": "baseScore", "value": 4, "why": "pdf 53 image: base score 4" }
+  ],
+  "spacingOnly": "domain-cards blighting-strike / umbral-veil ids: pass A had 'blightingstrike' / 'umbralveil' (OCR run-on); the build takes the page spelling from pass B (names-hf.json). 'Otherworldly Ire' was read 'lre' (I as l) by the OCR: nameFix."
+}

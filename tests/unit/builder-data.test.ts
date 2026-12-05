@@ -7,7 +7,7 @@ import path from "node:path";
 // are checked against that book's search text through BOOK_SLUG, with no change to the checks.
 const root = path.resolve(__dirname, "../..");
 const dataDir = path.join(root, "app/data/daggerheart");
-const BOOK_SLUG: Record<string, string> = { core: "core-rulebook" };
+const BOOK_SLUG: Record<string, string> = { core: "core-rulebook", "hope-and-fear": "hope-and-fear" };
 
 type Src = { book: string; page: number; pdf: number; card?: string };
 type Effect = { stat: string; op: string; value: number | string; when?: string };
@@ -15,14 +15,24 @@ type Feature = { id: string; name: string; summary: string; position?: number; e
 type Row = { id: string; name: string; book?: string; src: Src; alsoSrc?: { book: string; pdf: number; card: string } } & Record<string, any>;
 
 const read = <T = Row[]>(f: string): T => JSON.parse(fs.readFileSync(path.join(dataDir, f + ".json"), "utf8"));
-const classes = read("classes");
-const subclasses = read("subclasses");
-const questions = read<any[]>("questions");
-const ancestries = read("ancestries");
-const communities = read("communities");
-const cards = read("domain-cards");
-const weapons = read("weapons");
-const armor = read("armor");
+// every row, both books (the generic checks), and the Core rows alone (the Core counts, pairs and cross-sources)
+const allClasses = read("classes");
+const allSubclasses = read("subclasses");
+const allQuestions = read<any[]>("questions");
+const allAncestries = read("ancestries");
+const allCommunities = read("communities");
+const allCards = read("domain-cards");
+const allWeapons = read("weapons");
+const allArmor = read("armor");
+const coreRows = <T extends { book?: string }>(rows: T[]): T[] => rows.filter((r) => (r.book ?? "core") === "core");
+const classes = coreRows(allClasses);
+const subclasses = coreRows(allSubclasses);
+const questions = coreRows(allQuestions);
+const ancestries = coreRows(allAncestries);
+const communities = coreRows(allCommunities);
+const cards = coreRows(allCards);
+const weapons = coreRows(allWeapons);
+const armor = coreRows(allArmor);
 const rules = read<any>("rules");
 const version = read<any>("version");
 
@@ -35,11 +45,26 @@ function pageText(book: string, pdf: number): string {
 // compare text across the book's glyph quirks: ligature swaps, curly quotes, minus signs, case, spacing
 const norm = (s: string) =>
   s.replace(/ɇ/g, "ff").replace(/Ɋ/g, "fi").replace(/Ɉ/g, "ffi").replace(/[’‘`í]/g, "'").replace(/[−–—]/g, "-").replace(/\s+:/g, ":").replace(/\s+/g, " ").toLowerCase().trim();
-const has = (book: string, pdf: number, needle: string) => norm(pageText(book, pdf)).includes(norm(needle));
+// Hope & Fear is OCR text that runs words together ("MarkedforDeath"), so its names are also looked for without spaces
+const nospace = (s: string) => norm(s).replace(/\s+/g, "");
+// Known OCR misreads of a printed name (checked on the page image): "Otherworldly Ire" is read with a lowercase L for the I
+const OCR_VARIANTS: Record<string, string> = { "otherworldly ire": "otherworldly lre" };
+// A table row's name can be split over two lines of the flat text ("Brass ... Knuckles"), so each word is looked for on the page too
+const has = (book: string, pdf: number, needle: string) => {
+  const page = norm(pageText(book, pdf));
+  if (page.includes(norm(needle))) return true;
+  if (book === "core") return false;
+  const flat = nospace(pageText(book, pdf));
+  return (
+    flat.includes(nospace(needle)) ||
+    (OCR_VARIANTS[norm(needle)] !== undefined && flat.includes(nospace(OCR_VARIANTS[norm(needle)]))) ||
+    (norm(needle).includes(" ") && norm(needle).split(" ").every((w) => flat.includes(w)))
+  );
+};
 
 const allRows: [string, Row[]][] = [
-  ["classes", classes], ["subclasses", subclasses], ["questions", questions as Row[]], ["ancestries", ancestries],
-  ["communities", communities], ["domain-cards", cards], ["weapons", weapons], ["armor", armor],
+  ["classes", allClasses], ["subclasses", allSubclasses], ["questions", allQuestions as Row[]], ["ancestries", allAncestries],
+  ["communities", allCommunities], ["domain-cards", allCards], ["weapons", allWeapons], ["armor", allArmor],
 ];
 
 describe("every row cites a book and a page", () => {
@@ -95,7 +120,7 @@ describe("citation check: the cited page text holds the row's name", () => {
     expect(missing).toEqual([]);
   });
   it("question pages hold the BACKGROUND QUESTIONS heading", () => {
-    for (const q of questions) expect(has(q.src.book, q.src.pdf, "BACKGROUND QUESTIONS"), q.classId).toBe(true);
+    for (const q of allQuestions) expect(has(q.src.book, q.src.pdf, "BACKGROUND QUESTIONS"), q.classId).toBe(true);
   });
 });
 
@@ -112,7 +137,7 @@ describe("counts", () => {
     expect(weapons.filter((w) => w.slot === "wheelchair")).toHaveLength(3);
     expect(armor).toHaveLength(4);
     expect(questions).toHaveLength(9);
-    expect(version.counts).toMatchObject({ classes: 9, subclasses: 18, ancestries: 18, communities: 9, domainCards: 27, weapons: 35, armor: 4 });
+    expect(version.counts.core).toMatchObject({ classes: 9, subclasses: 18, ancestries: 18, communities: 9, domainCards: 27, weapons: 35, armor: 4 });
   });
   it("has 2 subclasses per class, each with the three tiers", () => {
     for (const c of classes) {
@@ -155,7 +180,7 @@ describe("domain pairs (Core p.24-26)", () => {
 
 describe("value ranges", () => {
   it("classes", () => {
-    for (const c of classes) {
+    for (const c of allClasses) {
       expect(c.evasion, c.id).toBeGreaterThanOrEqual(9);
       expect(c.evasion, c.id).toBeLessThanOrEqual(12);
       expect(c.hp, c.id).toBeGreaterThanOrEqual(5);
@@ -166,27 +191,28 @@ describe("value ranges", () => {
     }
   });
   it("domain cards", () => {
-    for (const c of cards) {
+    for (const c of allCards) {
       expect(c.recall, c.id).toBeGreaterThanOrEqual(0);
       expect(c.recall, c.id).toBeLessThanOrEqual(4);
       expect(["ability", "spell", "grimoire"], c.id).toContain(c.type);
     }
   });
   it("weapons", () => {
-    for (const w of weapons) {
+    for (const w of allWeapons) {
       expect(["d4", "d6", "d8", "d10", "d12", "d20"], w.id).toContain(w.damage.dice);
       expect([1, 2], w.id).toContain(w.burden);
-      expect(["phy", "mag"], w.id).toContain(w.damage.type);
+      expect(["phy", "mag", "phy/mag"], w.id).toContain(w.damage.type); // "phy/mag": the damage cell prints both (Hope & Fear Shadowblade)
       expect(["melee", "veryClose", "close", "far", "veryFar"], w.id).toContain(w.range);
       expect(w.tier).toBe(1);
       expect(Number.isInteger(w.damage.mod), w.id).toBe(true);
       // magic weapons need a Spellcast trait; the wheelchair's own trait is "spellcast"
-      if (w.damage.type === "mag") expect(w.category, w.id).toBe("magic");
+      if (w.damage.type !== "phy") expect(w.category, w.id).toBe("magic");
     }
   });
   it("armor", () => {
-    for (const a of armor) {
-      expect(a.baseScore, a.id).toBeGreaterThanOrEqual(3);
+    for (const a of allArmor) {
+      // Core Tier 1 scores are 3-4; Hope & Fear Mage Robes is 2 (read off the page image, pdf 53)
+      expect(a.baseScore, a.id).toBeGreaterThanOrEqual(a.book === "hope-and-fear" ? 2 : 3);
       expect(a.baseScore, a.id).toBeLessThanOrEqual(4);
       expect(a.baseThresholds.major, a.id).toBeLessThan(a.baseThresholds.severe);
       expect(a.tier).toBe(1);
@@ -195,7 +221,7 @@ describe("value ranges", () => {
   it("effects use known stats", () => {
     const stats = ["evasion", "hp", "stress", "hope", "experience", "armorScore", "thrMajor", "thrSevere", "domainCards", "agility", "strength", "finesse", "instinct", "presence", "knowledge"];
     const all: Effect[] = [];
-    for (const r of [...classes, ...subclasses, ...ancestries, ...communities, ...weapons, ...armor] as Row[]) {
+    for (const r of [...allClasses, ...allSubclasses, ...allAncestries, ...allCommunities, ...allWeapons, ...allArmor] as Row[]) {
       for (const k of ["classFeatures", "features", "foundation", "specialization", "mastery"]) for (const f of r[k] ?? []) all.push(...(f.effects ?? []));
       if (r.feature?.effects) all.push(...r.feature.effects);
       if (Array.isArray(r.effects)) all.push(...r.effects);
@@ -288,12 +314,12 @@ describe("worked sample in DATA-PLAN §8 matches the built data exactly", () => 
 describe("effects audit", () => {
   const rows = (): { id: string; summary: string; effects: Effect[]; scope: string }[] => {
     const out: { id: string; summary: string; effects: Effect[]; scope: string }[] = [];
-    for (const r of [...classes, ...subclasses, ...ancestries, ...communities] as Row[]) {
+    for (const r of [...allClasses, ...allSubclasses, ...allAncestries, ...allCommunities] as Row[]) {
       for (const k of ["classFeatures", "features", "foundation", "specialization", "mastery"]) for (const f of r[k] ?? []) out.push({ id: `${r.id}/${f.id}`, summary: f.summary, effects: f.effects ?? [], scope: r.id });
       if (r.hopeFeature) out.push({ id: `${r.id}/${r.hopeFeature.id}`, summary: r.hopeFeature.summary, effects: [], scope: r.id });
       if (r.feature && "summary" in r.feature) out.push({ id: `${r.id}/${r.feature.id}`, summary: r.feature.summary, effects: r.feature.effects ?? [], scope: r.id });
     }
-    for (const r of [...weapons, ...armor] as Row[]) if (r.feature) out.push({ id: r.id, summary: r.feature.summary, effects: r.effects ?? [], scope: r.id });
+    for (const r of [...allWeapons, ...allArmor] as Row[]) if (r.feature) out.push({ id: r.id, summary: r.feature.summary, effects: r.effects ?? [], scope: r.id });
     return out;
   };
   it("lists every feature that has effects", () => {
@@ -304,7 +330,8 @@ describe("effects audit", () => {
   });
   it("a summary that states a permanent number change has an effect for it", () => {
     // ids where the summary names an extra Hit Point or similar, but it is something the target marks, not a sheet number
-    const conditional = new Set<string>(["school-of-war/thrive-in-chaos"]);
+    // (Hope & Fear: Death Strike makes the target mark an extra Hit Point; Pummeljoy gives extra Hope and Stress on a critical, per attack)
+    const conditional = new Set<string>(["school-of-war/thrive-in-chaos", "executioners-guild/death-strike", "juggernaut/pummeljoy"]);
     const bad: string[] = [];
     for (const r of rows()) {
       if (conditional.has(r.id)) continue;
@@ -344,6 +371,18 @@ describe("no long verbatim passages ship (DHB4 a)", () => {
       for (const src of s.pdfs) {
         const page = grams(words(pageText(src.book, src.pdf)), RUN_WORDS);
         if ([...mine].some((g) => page.has(g))) { hits.push(`${s.where}: copied run from pdf ${src.pdf}`); break; }
+      }
+    }
+    expect(hits).toEqual([]);
+  });
+  it("Hope & Fear summaries share no 50-character run with their pages even once the OCR's missing spaces are ignored", () => {
+    const flat = (t: string) => norm(t).replace(/[^a-z0-9]/g, "");
+    const hits: string[] = [];
+    for (const s of strings) {
+      const f = flat(s.text);
+      for (const src of s.pdfs.filter((x) => x.book === "hope-and-fear")) {
+        const page = flat(pageText(src.book, src.pdf));
+        for (let i = 0; i + 50 <= f.length; i++) if (page.includes(f.slice(i, i + 50))) { hits.push(`${s.where}: ${f.slice(i, i + 50)}`); break; }
       }
     }
     expect(hits).toEqual([]);

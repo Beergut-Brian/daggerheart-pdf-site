@@ -1214,5 +1214,742 @@
         }
       }
     ]
+  },
+  {
+    "id": "executioners-guild",
+    "classId": "assassin",
+    "name": "Executioners Guild",
+    "book": "hope-and-fear",
+    "spellcastTrait": "agility",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 8,
+      "pdf": 9
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 200,
+      "card": "Executioners Guild"
+    },
+    "foundation": [
+      {
+        "id": "first-strike",
+        "name": "First Strike",
+        "summary": "The first time in a scene that you succeed on an attack, you deal double damage.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 8,
+          "pdf": 9,
+          "card": "Executioners Guild Foundation"
+        }
+      },
+      {
+        "id": "ambush",
+        "name": "Ambush",
+        "summary": "Marked for Death uses d6s rather than d4s.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 8,
+          "pdf": 9,
+          "card": "Executioners Guild Foundation"
+        }
+      }
+    ],
+    "specialization": [
+      {
+        "id": "death-strike",
+        "name": "Death Strike",
+        "summary": "On Severe damage to a creature, mark a Stress to make it mark one extra Hit Point.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 8,
+          "pdf": 9,
+          "card": "Executioners Guild Specialization"
+        }
+      },
+      {
+        "id": "scorpions-poise",
+        "name": "Scorpion's Poise",
+        "summary": "You get a +2 bonus to Evasion against attacks from a creature you have Marked for Death.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 8,
+          "pdf": 9,
+          "card": "Executioners Guild Specialization"
+        }
+      }
+    ],
+    "mastery": [
+      {
+        "id": "true-strike",
+        "name": "True Strike",
+        "summary": "Once per long rest, when you fail an attack, you can spend a Hope to turn it into a success.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 8,
+          "pdf": 9,
+          "card": "Executioners Guild Mastery"
+        }
+      },
+      {
+        "id": "backstab",
+        "name": "Backstab",
+        "summary": "Marked for Death uses d8s rather than d6s.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 8,
+          "pdf": 9,
+          "card": "Executioners Guild Mastery"
+        }
+      }
+    ]
+  },
+  {
+    "id": "poisoners-guild",
+    "classId": "assassin",
+    "name": "Poisoners Guild",
+    "book": "hope-and-fear",
+    "spellcastTrait": "knowledge",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 9,
+      "pdf": 10
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 200,
+      "card": "Poisoners Guild"
+    },
+    "foundation": [
+      {
+        "id": "toxic-concoctions",
+        "name": "Toxic Concoctions",
+        "summary": "Mark a Stress to put 1d4+1 tokens on this card. After a successful weapon attack, spend a token to poison the target. Ghost Petal: target temporarily Vulnerable. Grave Spore: target must mark a Stress. Leech Weed: extra 1d6 damage. Unspent tokens clear on a long rest.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 9,
+          "pdf": 10,
+          "card": "Poisoners Guild Foundation"
+        }
+      }
+    ],
+    "specialization": [
+      {
+        "id": "poison-compendium",
+        "name": "Poison Compendium",
+        "summary": "You learn two more poisons. Midnight Vine: the target has disadvantage on attacks until it marks a Stress to shake it off. Gorgon Root: the target is temporarily Restrained.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 9,
+          "pdf": 10,
+          "card": "Poisoners Guild Specialization"
+        }
+      },
+      {
+        "id": "twin-fang",
+        "name": "Twin Fang",
+        "summary": "When you poison a target that is Marked for Death, spend one extra token to also apply a second poison you know.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 9,
+          "pdf": 10,
+          "card": "Poisoners Guild Specialization"
+        }
+      }
+    ],
+    "mastery": [
+      {
+        "id": "venomancer",
+        "name": "Venomancer",
+        "summary": "You learn three more poisons. Blight Seed: target takes -3 to damage thresholds until end of scene (no stacking). Fear Leaf: extra damage equal to your Fear Die result. Corpse Thorn: target has disadvantage on reaction rolls until end of scene.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 9,
+          "pdf": 10,
+          "card": "Poisoners Guild Mastery"
+        }
+      },
+      {
+        "id": "adders-blessing",
+        "name": "Adder's Blessing",
+        "summary": "You cannot be harmed by poisons or other toxins.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 9,
+          "pdf": 10,
+          "card": "Poisoners Guild Mastery"
+        }
+      }
+    ]
+  },
+  {
+    "id": "juggernaut",
+    "classId": "brawler",
+    "name": "Juggernaut",
+    "book": "hope-and-fear",
+    "spellcastTrait": null,
+    "src": {
+      "book": "hope-and-fear",
+      "page": 10,
+      "pdf": 11
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 201,
+      "card": "Juggernaut"
+    },
+    "foundation": [
+      {
+        "id": "rugged",
+        "name": "Rugged",
+        "summary": "Permanent +3 bonus to your Severe damage threshold.",
+        "effects": [
+          {
+            "stat": "thrSevere",
+            "op": "add",
+            "value": 3
+          }
+        ],
+        "src": {
+          "book": "hope-and-fear",
+          "page": 10,
+          "pdf": 11,
+          "card": "Juggernaut Foundation"
+        }
+      },
+      {
+        "id": "overwhelm",
+        "name": "Overwhelm",
+        "summary": "When you succeed on an attack, you can spend a Hope to hurl the target somewhere within Close range or make it mark a Stress.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 10,
+          "pdf": 11,
+          "card": "Juggernaut Foundation"
+        }
+      }
+    ],
+    "specialization": [
+      {
+        "id": "surrounded",
+        "name": "Surrounded",
+        "summary": "When attacking with a Melee weapon, spend any number of Hope to also target that many additional creatures within Melee range.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 10,
+          "pdf": 11,
+          "card": "Juggernaut Specialization"
+        }
+      },
+      {
+        "id": "eye-for-an-eye",
+        "name": "Eye for an Eye",
+        "summary": "Once per rest, when an adversary within Melee range makes you mark Hit Points, mark a Stress to make it mark the same number of Hit Points.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 10,
+          "pdf": 11,
+          "card": "Juggernaut Specialization"
+        }
+      }
+    ],
+    "mastery": [
+      {
+        "id": "pummeljoy",
+        "name": "Pummeljoy",
+        "summary": "On a critical success with a Melee weapon attack, gain an extra Hope, clear an extra Stress, and get +1 Proficiency for that attack.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 10,
+          "pdf": 11,
+          "card": "Juggernaut Mastery"
+        }
+      },
+      {
+        "id": "not-done-yet",
+        "name": "Not Done Yet",
+        "summary": "When you take Severe damage, you can gain a Hope or clear a Stress.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 10,
+          "pdf": 11,
+          "card": "Juggernaut Mastery"
+        }
+      }
+    ]
+  },
+  {
+    "id": "martial-artist",
+    "classId": "brawler",
+    "name": "Martial Artist",
+    "book": "hope-and-fear",
+    "spellcastTrait": null,
+    "src": {
+      "book": "hope-and-fear",
+      "page": 11,
+      "pdf": 12
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 201,
+      "card": "Martial Artist"
+    },
+    "foundation": [
+      {
+        "id": "stance-fighter",
+        "name": "Stance Fighter",
+        "summary": "You can shift into martial stances that give combat benefits. Take the Martial Stances sheet and choose two Tier 1 stances; at each level-up, add one more stance from your tier or lower.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 11,
+          "pdf": 12,
+          "card": "Martial Artist Foundation"
+        }
+      }
+    ],
+    "specialization": [
+      {
+        "id": "keen-defenses",
+        "name": "Keen Defenses",
+        "summary": "When targeted by an attack, spend a Focus to add your tier to your Evasion against that attack.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 11,
+          "pdf": 12,
+          "card": "Martial Artist Specialization"
+        }
+      },
+      {
+        "id": "focus-cannon",
+        "name": "Focus Cannon",
+        "summary": "Spend a Focus to make an Instinct Roll against an adversary within Far range; on a success deal d20+3 magic damage using your Proficiency.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 11,
+          "pdf": 12,
+          "card": "Martial Artist Specialization"
+        }
+      }
+    ],
+    "mastery": [
+      {
+        "id": "limit-breaker",
+        "name": "Limit Breaker",
+        "summary": "Once per rest, perform a feat of athletics such as running over water, jumping between rooftops or climbing a building with no roll; you gain a Hope and clear a Stress.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 11,
+          "pdf": 12,
+          "card": "Martial Artist Mastery"
+        }
+      },
+      {
+        "id": "flow-state",
+        "name": "Flow State",
+        "summary": "You can mark a Stress instead of spending a Focus to change stance, and spend a Focus instead of marking a Stress to begin a combo strike.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 11,
+          "pdf": 12,
+          "card": "Martial Artist Mastery"
+        }
+      }
+    ],
+    "stanceChoice": {
+      "tier": 1,
+      "count": 2
+    },
+    "focus": {
+      "max": 6
+    },
+    "stances": [
+      {
+        "id": "favored",
+        "name": "Favored",
+        "tier": 1,
+        "summary": "Add a bonus to your damage rolls equal to one trait you choose.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 12,
+          "pdf": 13
+        },
+        "alsoSrc": {
+          "book": "hope-and-fear",
+          "pdf": 184,
+          "card": "Favored"
+        }
+      },
+      {
+        "id": "invigorating",
+        "name": "Invigorating",
+        "tier": 1,
+        "summary": "On a successful attack, roll a d4; on a 4, gain a Focus.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 12,
+          "pdf": 13
+        },
+        "alsoSrc": {
+          "book": "hope-and-fear",
+          "pdf": 184,
+          "card": "Invigorating"
+        }
+      },
+      {
+        "id": "quick",
+        "name": "Quick",
+        "tier": 1,
+        "summary": "When you attack, spend a Focus or mark a Stress to hit another creature within range with the same attack.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 12,
+          "pdf": 13
+        },
+        "alsoSrc": {
+          "book": "hope-and-fear",
+          "pdf": 184,
+          "card": "Quick"
+        }
+      },
+      {
+        "id": "reliable",
+        "name": "Reliable",
+        "tier": 1,
+        "summary": "Gain a +1 bonus to attack rolls.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 12,
+          "pdf": 13
+        },
+        "alsoSrc": {
+          "book": "hope-and-fear",
+          "pdf": 184,
+          "card": "Reliable"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pact-of-the-endless",
+    "classId": "warlock",
+    "name": "Pact of the Endless",
+    "book": "hope-and-fear",
+    "spellcastTrait": "presence",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 14,
+      "pdf": 15
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 201,
+      "card": "Pact of the Endless"
+    },
+    "foundation": [
+      {
+        "id": "patrons-mantle",
+        "name": "Patron's Mantle",
+        "summary": "Spend a Favor to wear a frightening aspect of your Patron until you take Severe damage or the scene ends. Meanwhile you get a damage threshold bonus equal to your tier and advantage on action rolls to intimidate.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 14,
+          "pdf": 15,
+          "card": "Pact of the Endless Foundation"
+        }
+      },
+      {
+        "id": "deathless-embrace",
+        "name": "Deathless Embrace",
+        "summary": "Once per rest, spend any number of Favor to roll that many Patron Dice; clear a Hit Point for each result of 4 or higher.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 14,
+          "pdf": 15,
+          "card": "Pact of the Endless Foundation"
+        }
+      }
+    ],
+    "specialization": [
+      {
+        "id": "harrowing-invocation",
+        "name": "Harrowing Invocation",
+        "summary": "When an adversary attacks you or an ally within Very Close range, spend a Favor to give it disadvantage on the roll; if it fails, it also marks a Stress.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 14,
+          "pdf": 15,
+          "card": "Pact of the Endless Specialization"
+        }
+      },
+      {
+        "id": "damage-sink",
+        "name": "Damage Sink",
+        "summary": "Once per rest, spend a Favor to halve incoming damage.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 14,
+          "pdf": 15,
+          "card": "Pact of the Endless Specialization"
+        }
+      }
+    ],
+    "mastery": [
+      {
+        "id": "dark-aegis",
+        "name": "Dark Aegis",
+        "summary": "Once per long rest, when you would take damage, spend a Favor rather than marking Hit Points.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 14,
+          "pdf": 15,
+          "card": "Pact of the Endless Mastery"
+        }
+      },
+      {
+        "id": "draining-bane",
+        "name": "Draining Bane",
+        "summary": "When an adversary attacks you or an ally within Very Close range, spend a Favor to Drain it: it marks a Stress and you may clear a Stress. A Drained target rolls a d12 instead of a d20 on attack rolls (including for advantage or disadvantage) until it fails a roll.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 14,
+          "pdf": 15,
+          "card": "Pact of the Endless Mastery"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pact-of-the-wrathful",
+    "classId": "warlock",
+    "name": "Pact of the Wrathful",
+    "book": "hope-and-fear",
+    "spellcastTrait": "presence",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 15,
+      "pdf": 16
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 202,
+      "card": "Pact of the Wrathful"
+    },
+    "foundation": [
+      {
+        "id": "patrons-fury",
+        "name": "Patron's Fury",
+        "summary": "Spend a Favor to infuse attacks with Patron power until you deal Severe damage or the scene ends. While active, damage rolls also roll Patron Dice equal to your tier and add their total.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 15,
+          "pdf": 16,
+          "card": "Pact of the Wrathful Foundation"
+        }
+      },
+      {
+        "id": "deadly-vengeance",
+        "name": "Deadly Vengeance",
+        "summary": "When an attack makes you mark Hit Points, spend a Favor to roll Patron Dice equal to the number marked; for each 4 or higher, the attacker marks a Hit Point.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 15,
+          "pdf": 16,
+          "card": "Pact of the Wrathful Foundation"
+        }
+      }
+    ],
+    "specialization": [
+      {
+        "id": "menacing-reach",
+        "name": "Menacing Reach",
+        "summary": "Spend a Favor to extend your primary weapon's range by one step (up to Very Far); this ends after you land a successful attack with it.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 15,
+          "pdf": 16,
+          "card": "Pact of the Wrathful Specialization"
+        }
+      },
+      {
+        "id": "diminish-my-foes",
+        "name": "Diminish My Foes",
+        "summary": "After succeeding with Hope on an action roll against a target, spend any number of Favor so that it marks the same number of Stress.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 15,
+          "pdf": 16,
+          "card": "Pact of the Wrathful Specialization"
+        }
+      }
+    ],
+    "mastery": [
+      {
+        "id": "fearsome-attack",
+        "name": "Fearsome Attack",
+        "summary": "Spend a Favor to reroll any of your damage dice; you can keep spending Favor to reroll the same damage again.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 15,
+          "pdf": 16,
+          "card": "Pact of the Wrathful Mastery"
+        }
+      },
+      {
+        "id": "otherworldly-ire",
+        "name": "Otherworldly Ire",
+        "summary": "Once per rest, when you take damage, spend any number of Favor to roll that many Patron Dice; target creatures within Close range up to the highest result, and each marks a Hit Point.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 15,
+          "pdf": 16,
+          "card": "Pact of the Wrathful Mastery"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hedge",
+    "classId": "witch",
+    "name": "Hedge",
+    "book": "hope-and-fear",
+    "spellcastTrait": "knowledge",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 16,
+      "pdf": 17
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 202,
+      "card": "Hedge"
+    },
+    "foundation": [
+      {
+        "id": "herbal-remedies",
+        "name": "Herbal Remedies",
+        "summary": "When you or an ally in the scene clears 1 or more Hit Points or Stress by using a consumable, increase the amount cleared by 1.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 16,
+          "pdf": 17,
+          "card": "Hedge Foundation"
+        }
+      },
+      {
+        "id": "enchanted-talisman",
+        "name": "Enchanted Talisman",
+        "summary": "Once per rest, imbue a small item: spend any number of Hope to put that many tokens on this card. When the holder takes damage, spend a token to mark one fewer Hit Point. Tokens clear on a rest.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 16,
+          "pdf": 17,
+          "card": "Hedge Foundation"
+        }
+      }
+    ],
+    "specialization": [
+      {
+        "id": "walk-between-worlds",
+        "name": "Walk Between Worlds",
+        "summary": "In a moment of calm, make a Spellcast Roll (13). Once per rest on a success, mark a Stress to cross the veil of death and talk with nearby spirits. Place tokens equal to your Spellcast trait here, removing one per answered question; you return to the same spot when the last is gone or the scene ends.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 16,
+          "pdf": 17,
+          "card": "Hedge Specialization"
+        }
+      },
+      {
+        "id": "vexing-malison",
+        "name": "Vexing Malison",
+        "summary": "You have advantage on attacks against Hexed creatures.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 16,
+          "pdf": 17,
+          "card": "Hedge Specialization"
+        }
+      }
+    ],
+    "mastery": [
+      {
+        "id": "circle-of-power",
+        "name": "Circle of Power",
+        "summary": "Once per rest, mark out a Very Close circle around you and put tokens equal to your Spellcast trait on this card. You and allies inside get +2 to damage thresholds, attack rolls and Evasion. Each time someone inside makes an action roll or evades an attack, remove a token; the spell ends when the tokens are gone or you step out.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 16,
+          "pdf": 17,
+          "card": "Hedge Mastery"
+        }
+      }
+    ]
+  },
+  {
+    "id": "moon",
+    "classId": "witch",
+    "name": "Moon",
+    "book": "hope-and-fear",
+    "spellcastTrait": "instinct",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 17,
+      "pdf": 18
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 202,
+      "card": "Moon"
+    },
+    "foundation": [
+      {
+        "id": "nights-glamour",
+        "name": "Night's Glamour",
+        "summary": "Make a Spellcast Roll (13) to wrap yourself in a bewitching illusion. While Glamoured you have advantage on rolls that use your illusory look, and adversaries within Close range must mark a Stress to attack you. It ends when you mark a Hit Point or deal damage, unless you mark a Stress to hold it.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 17,
+          "pdf": 18,
+          "card": "Moon Foundation"
+        }
+      }
+    ],
+    "specialization": [
+      {
+        "id": "moonbeam",
+        "name": "Moonbeam",
+        "summary": "Once per session, conjure a column of moonlight lighting the Close-range area until scene end; you and allies in it get +1 to Spellcast Rolls and see through illusions.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 17,
+          "pdf": 18,
+          "card": "Moon Specialization"
+        }
+      },
+      {
+        "id": "ire-of-pale-light",
+        "name": "Ire of Pale Light",
+        "summary": "When a Hexed creature within Very Far range fails an attack, it must mark a Stress.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 17,
+          "pdf": 18,
+          "card": "Moon Specialization"
+        }
+      }
+    ],
+    "mastery": [
+      {
+        "id": "lunar-phases",
+        "name": "Lunar Phases",
+        "summary": "At session start roll a d6 and put it on this card for the matching effect until the session ends. 1 New: a Hope spent negates Minor damage. 2-3 Waxing: +2 on damage rolls. 4 Full: +3 on damage thresholds. 5-6 Waning: +1 Evasion. Once per rest, a Hope spent raises the die by one (6 wraps to 1).",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 17,
+          "pdf": 18,
+          "card": "Moon Mastery"
+        }
+      }
+    ]
   }
 ]

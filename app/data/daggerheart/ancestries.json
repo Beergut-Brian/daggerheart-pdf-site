@@ -763,5 +763,265 @@
         }
       }
     ]
+  },
+  {
+    "id": "aetheris",
+    "name": "Aetheris",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 19,
+      "pdf": 20
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 203,
+      "card": "Aetheris"
+    },
+    "blurb": "Winged, glowing-marked descendants of angels from the Hallows Above.",
+    "features": [
+      {
+        "id": "hallowed-aura",
+        "name": "Hallowed Aura",
+        "position": 1,
+        "summary": "Once per long rest, when an ally within Close range rolls with Fear, you may turn that roll into one with Hope.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 19,
+          "pdf": 20
+        }
+      },
+      {
+        "id": "celestial-wings",
+        "name": "Celestial Wings",
+        "position": 2,
+        "summary": "You have wings and can fly. Once per scene while flying, you may spend a Hope rather than mark an Armor Slot.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 19,
+          "pdf": 20
+        }
+      }
+    ]
+  },
+  {
+    "id": "earthkin",
+    "name": "Earthkin",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 21,
+      "pdf": 22
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 203,
+      "card": "Earthkin"
+    },
+    "blurb": "Humanoids of flesh and stone, crystal or soil, descended from earth elementals.",
+    "features": [
+      {
+        "id": "stoneskin",
+        "name": "Stoneskin",
+        "position": 1,
+        "summary": "At character creation you receive a permanent +1 bonus to your Armor Score and to your damage thresholds.",
+        "effects": [
+          {
+            "stat": "armorScore",
+            "op": "add",
+            "value": 1,
+            "when": "creation"
+          },
+          {
+            "stat": "thrMajor",
+            "op": "add",
+            "value": 1,
+            "when": "creation"
+          },
+          {
+            "stat": "thrSevere",
+            "op": "add",
+            "value": 1,
+            "when": "creation"
+          }
+        ],
+        "src": {
+          "book": "hope-and-fear",
+          "page": 21,
+          "pdf": 22
+        }
+      },
+      {
+        "id": "immovable",
+        "name": "Immovable",
+        "position": 2,
+        "summary": "While in contact with the ground, nothing can lift you or move you against your will.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 21,
+          "pdf": 22
+        }
+      }
+    ]
+  },
+  {
+    "id": "emberkin",
+    "name": "Emberkin",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 22,
+      "pdf": 23
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 203,
+      "card": "Emberkin"
+    },
+    "blurb": "Fiery humanoids with glowing eyes and flaming hair, descended from fire elementals.",
+    "features": [
+      {
+        "id": "fireproof",
+        "name": "Fireproof",
+        "position": 1,
+        "summary": "You take no damage from magical or mundane flame.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 22,
+          "pdf": 23
+        }
+      },
+      {
+        "id": "ignition",
+        "name": "Ignition",
+        "position": 2,
+        "summary": "Mark a Stress to set your primary weapon alight until the scene ends; while ablaze it sheds bright light and gives you a +1d6 bonus to damage rolls with it.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 22,
+          "pdf": 23
+        }
+      }
+    ]
+  },
+  {
+    "id": "skykin",
+    "name": "Skykin",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 23,
+      "pdf": 24
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 203,
+      "card": "Skykin"
+    },
+    "blurb": "Color-shifting, wind-touched humanoids descended from air elementals.",
+    "features": [
+      {
+        "id": "gale-force",
+        "name": "Gale Force",
+        "position": 1,
+        "summary": "Mark a Stress to call up a wind gust that moves you or a Very Close ally as far as Very Far range. You can also always choose how fast you fall.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 23,
+          "pdf": 24
+        }
+      },
+      {
+        "id": "eye-of-the-storm",
+        "name": "Eye of the Storm",
+        "position": 2,
+        "summary": "Spend 2 Hope to give yourself or an ally within Melee range a +1 bonus to Evasion, lasting until you take Severe damage or use this feature again.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 23,
+          "pdf": 24
+        }
+      }
+    ]
+  },
+  {
+    "id": "tidekin",
+    "name": "Tidekin",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 24,
+      "pdf": 25
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 203,
+      "card": "Tidekin"
+    },
+    "blurb": "Water-bodied humanoids with finlike ears and webbed fingers, descended from water elementals.",
+    "features": [
+      {
+        "id": "amphibious",
+        "name": "Amphibious",
+        "position": 1,
+        "summary": "You breathe and move normally while underwater.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 24,
+          "pdf": 25
+        }
+      },
+      {
+        "id": "lifespring",
+        "name": "Lifespring",
+        "position": 2,
+        "summary": "Once per rest, with a small amount of water at hand, mark a Stress to clear a Hit Point on yourself or on an ally within Very Close range.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 24,
+          "pdf": 25
+        }
+      }
+    ]
+  },
+  {
+    "id": "gnome",
+    "name": "Gnome",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 25,
+      "pdf": 26
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 203,
+      "card": "Gnome"
+    },
+    "blurb": "Small, conical-headed folk with big hands who can teleport short distances.",
+    "features": [
+      {
+        "id": "nimble-fingers",
+        "name": "Nimble Fingers",
+        "position": 1,
+        "summary": "On a Finesse Roll, you may spend 2 Hope to reroll your Hope Die.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 25,
+          "pdf": 26
+        }
+      },
+      {
+        "id": "flicker-step",
+        "name": "Flicker Step",
+        "position": 2,
+        "summary": "Once per scene, you can teleport to any spot you can see within Far range.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 25,
+          "pdf": 26
+        }
+      }
+    ]
   }
 ]

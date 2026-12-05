@@ -1,5 +1,5 @@
 {
-  "dataVersion": "1.0.0",
+  "dataVersion": "1.1.0",
   "date": "2026-12-05",
   "books": {
     "core": {
@@ -7,15 +7,32 @@
       "offset": "printed page = pdf page - 1",
       "pdfFile": "Daggerheart_Core_Book_-_Full_Art_Cards_-_9-09-25.pdf",
       "sha256": "60c777aafe1ae4e55b5af2a17e1bf972f507d943eab5bb589db3e0e245fe044e"
+    },
+    "hope-and-fear": {
+      "pages": 204,
+      "offset": "printed page = pdf page - 1",
+      "pdfFile": "Daggerheart-Hope-and-Fear.pdf",
+      "sha256": "e77010b4e90bdd346abc4ea82e9e193c5db6a2c4af215792c99ff04394ac0687"
     }
   },
   "counts": {
-    "classes": 9,
-    "subclasses": 18,
-    "ancestries": 18,
-    "communities": 9,
-    "domainCards": 27,
-    "weapons": 35,
-    "armor": 4
+    "core": {
+      "classes": 9,
+      "subclasses": 18,
+      "ancestries": 18,
+      "communities": 9,
+      "domainCards": 27,
+      "weapons": 35,
+      "armor": 4
+    },
+    "hope-and-fear": {
+      "classes": 4,
+      "subclasses": 8,
+      "ancestries": 6,
+      "communities": 6,
+      "domainCards": 3,
+      "weapons": 18,
+      "armor": 4
+    }
   }
 }

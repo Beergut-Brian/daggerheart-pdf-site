@@ -169,7 +169,8 @@ const version = {
 };
 
 const files = { classes, subclasses, questions, ancestries, communities, 'domain-cards': domainCards, weapons, armor, rules, version };
-for (const [n, v] of Object.entries(files)) noUnparsed(n, v);
+// rules.json carries deliberate `note` fields (R1 level-up table); only the pass A files are checked for unparsed values
+for (const [n, v] of Object.entries(files)) if (n !== 'rules') noUnparsed(n, v);
 // resolutions: generic field overrides decided against the page image
 for (const o of resolutions.overrides) {
   const row = files[o.file]?.find?.((r) => r.id === o.id);
@@ -186,4 +187,6 @@ if (problems.length) {
 for (const [n, v] of Object.entries(files)) writeJson(path.join(OUT, n + '.json'), v);
 writeJson(path.join(WORK, 'exact.json'), exact);
 fs.rmSync(tmp, { recursive: true, force: true });
+// Hope & Fear rows (D3) are added on top of the Core rows just written
+execFileSync(process.execPath, [path.join(ROOT, 'scripts/builder-data/build-hf.mjs')], { stdio: 'inherit' });
 console.log(`built ${Object.keys(files).length} files in ${OUT}; counts ${JSON.stringify(version.counts)}`);

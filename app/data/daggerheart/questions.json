@@ -169,5 +169,81 @@
       "What odd hobby or fascination do we share?",
       "What secret about yourself have you told only me?"
     ]
+  },
+  {
+    "classId": "assassin",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 9,
+      "pdf": 10
+    },
+    "background": [
+      "You once killed someone close to you: what happened and how did it change you?",
+      "Which organization trained you to kill, and how did you join?",
+      "One target has always escaped you: who are they and how did they slip away?"
+    ],
+    "connections": [
+      "I have killed someone on your behalf: who was it?",
+      "How did you save me from the brink of death, and what did I promise in return?",
+      "What secret did I tell you about myself, and how did it change how you see me?"
+    ]
+  },
+  {
+    "classId": "brawler",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 11,
+      "pdf": 12
+    },
+    "background": [
+      "Where did you spend your formative years learning, directly or indirectly, how to fight in your style?",
+      "Which organization has sworn to kill you on sight, and what did you do to earn it?",
+      "Who did you recently lose a fight to and badly want a rematch against?"
+    ],
+    "connections": [
+      "What is one thing we are both afraid of?",
+      "What do I depend on you for while we travel, and how do you feel about it?",
+      "I still have not forgiven something you said to me: what was it and why did you say it?"
+    ]
+  },
+  {
+    "classId": "warlock",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 15,
+      "pdf": 16
+    },
+    "background": [
+      "Who in your community shunned you after you made your pact?",
+      "What desperate situation made you pledge your life to your patron?",
+      "Your patron gave you one task above all others: what is it and why does it worry you?"
+    ],
+    "connections": [
+      "Why do you think I confide in you about what my patron says and does?",
+      "Our relationship changed after you saw me pay tribute to my patron: what did you see and how did it affect you?",
+      "I once did something very foolish that you never let me forget: what was it?"
+    ]
+  },
+  {
+    "classId": "witch",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 17,
+      "pdf": 18
+    },
+    "background": [
+      "Who in your community feared your craft, what rumor did they spread, and what truth was in it?",
+      "You once used your power to help someone in dire need: who were they and why did they come to you?",
+      "Your magic once opened a door better left shut: who or what was behind it?"
+    ],
+    "connections": [
+      "What unique ritual or practice have I taught you that we now do together?",
+      "I once appeared in your dream and showed you a vision of the future: what did I tell you?",
+      "What do you usually come to me for advice about?"
+    ]
   }
 ]

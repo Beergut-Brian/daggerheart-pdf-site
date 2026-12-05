@@ -102,5 +102,121 @@
         "value": -1
       }
     ]
+  },
+  {
+    "id": "mage-robes",
+    "name": "Mage Robes",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 52,
+      "pdf": 53
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Mage Robes"
+    },
+    "tier": 1,
+    "baseThresholds": {
+      "major": 4,
+      "severe": 10
+    },
+    "baseScore": 2,
+    "feature": {
+      "name": "Enchanted",
+      "summary": "Adds your Spellcast trait to your damage thresholds."
+    },
+    "effects": []
+  },
+  {
+    "id": "brigandine-armor",
+    "name": "Brigandine Armor",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 52,
+      "pdf": 53
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Brigandine Armor"
+    },
+    "tier": 1,
+    "baseThresholds": {
+      "major": 6,
+      "severe": 12
+    },
+    "baseScore": 3,
+    "feature": {
+      "name": "Lined",
+      "summary": "Mark a Stress to negate Minor damage."
+    },
+    "effects": []
+  },
+  {
+    "id": "scale-mail-armor",
+    "name": "Scale Mail Armor",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 52,
+      "pdf": 53
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Scale Mail Armor"
+    },
+    "tier": 1,
+    "baseThresholds": {
+      "major": 7,
+      "severe": 14
+    },
+    "baseScore": 3,
+    "feature": {
+      "name": "Cumbersome",
+      "summary": "-1 to Finesse."
+    },
+    "effects": [
+      {
+        "stat": "finesse",
+        "op": "add",
+        "value": -1
+      }
+    ]
+  },
+  {
+    "id": "banded-armor",
+    "name": "Banded Armor",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 52,
+      "pdf": 53
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 183,
+      "card": "Banded Armor"
+    },
+    "tier": 1,
+    "baseThresholds": {
+      "major": 8,
+      "severe": 16
+    },
+    "baseScore": 4,
+    "feature": {
+      "name": "Bulky",
+      "summary": "-1 to Evasion, and whenever you take Severe damage you must mark a Stress."
+    },
+    "effects": [
+      {
+        "stat": "evasion",
+        "op": "add",
+        "value": -1
+      }
+    ]
   }
 ]

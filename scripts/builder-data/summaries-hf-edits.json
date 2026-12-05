@@ -1,0 +1,14 @@
+{
+  "classes/assassin/get-in-and-get-out": "Spend a Hope to ask the GM how you could slip in or out of a place you can see, quickly or unnoticed; your next roll acting on the answer has advantage.",
+  "subclasses/executioners-guild/death-strike": "On Severe damage to a creature, mark a Stress to make it mark one extra Hit Point.",
+  "subclasses/poisoners-guild/poison-compendium": "You learn two more poisons. Midnight Vine: the target has disadvantage on attacks until it marks a Stress to shake it off. Gorgon Root: the target is temporarily Restrained.",
+  "stances/favored": "Add a bonus to your damage rolls equal to one trait you choose.",
+  "subclasses/pact-of-the-wrathful/diminish-my-foes": "After succeeding with Hope on an action roll against a target, spend any number of Favor so that it marks the same number of Stress.",
+  "subclasses/pact-of-the-wrathful/fearsome-attack": "Spend a Favor to reroll any of your damage dice; you can keep spending Favor to reroll the same damage again.",
+  "subclasses/moon/lunar-phases": "At session start roll a d6 and put it on this card for the matching effect until the session ends. 1 New: a Hope spent negates Minor damage. 2-3 Waxing: +2 on damage rolls. 4 Full: +3 on damage thresholds. 5-6 Waning: +1 Evasion. Once per rest, a Hope spent raises the die by one (6 wraps to 1).",
+  "subclasses/moon/nights-glamour": "Make a Spellcast Roll (13) to wrap yourself in a bewitching illusion. While Glamoured you have advantage on rolls that use your illusory look, and adversaries within Close range must mark a Stress to attack you. It ends when you mark a Hit Point or deal damage, unless you mark a Stress to hold it.",
+  "subclasses/hedge/circle-of-power": "Once per rest, mark out a Very Close circle around you and put tokens equal to your Spellcast trait on this card. You and allies inside get +2 to damage thresholds, attack rolls and Evasion. Each time someone inside makes an action roll or evades an attack, remove a token; the spell ends when the tokens are gone or you step out.",
+  "weapons/arcane-rifle": "Your attacks have disadvantage when the target is within Very Close range of you, or in Melee range of one of your allies; mark a Stress to ignore that.",
+  "weapons/enchanted-chakram": "Thrown, it comes back to your hand. When you attack, mark a Stress to also hit a second creature that is within Very Close range of the first target.",
+  "armor/banded-armor": "-1 to Evasion, and whenever you take Severe damage you must mark a Stress."
+}

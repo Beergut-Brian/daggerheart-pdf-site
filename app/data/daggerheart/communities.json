@@ -232,5 +232,146 @@
         "pdf": 82
       }
     }
+  },
+  {
+    "id": "duneborne",
+    "name": "Duneborne",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 27,
+      "pdf": 28
+    },
+    "blurb": "Desert dwellers who thrive among shifting sands, oases and shared effort.",
+    "feature": {
+      "id": "oasis",
+      "name": "Oasis",
+      "summary": "During a short rest, you or an ally may reroll a die used for a downtime move and keep the higher result.",
+      "src": {
+        "book": "hope-and-fear",
+        "page": 27,
+        "pdf": 28
+      }
+    }
+  },
+  {
+    "id": "freeborne",
+    "name": "Freeborne",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 28,
+      "pdf": 29
+    },
+    "blurb": "A once-oppressed people now free, fiercely protective and proud of their culture.",
+    "feature": {
+      "id": "unbound",
+      "name": "Unbound",
+      "summary": "Once per session, when you roll with Fear, you may turn it into a roll with Hope.",
+      "src": {
+        "book": "hope-and-fear",
+        "page": 28,
+        "pdf": 29
+      }
+    }
+  },
+  {
+    "id": "frostborne",
+    "name": "Frostborne",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 29,
+      "pdf": 30
+    },
+    "blurb": "Hardy folk of snow and ice who make every scrap of supply count.",
+    "feature": {
+      "id": "hardy",
+      "name": "Hardy",
+      "summary": "Whenever you take a rest, you clear a Hit Point.",
+      "src": {
+        "book": "hope-and-fear",
+        "page": 29,
+        "pdf": 30
+      }
+    }
+  },
+  {
+    "id": "hearthborne",
+    "name": "Hearthborne",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 30,
+      "pdf": 31
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 204,
+      "card": "Hearthborne"
+    },
+    "blurb": "Villagers from humble, close-knit and welcoming farming or pastoral communities.",
+    "feature": {
+      "id": "close-knit",
+      "name": "Close-Knit",
+      "summary": "Once per long rest, spend any number of Hope to give an ally within Far range that same number of Hope.",
+      "src": {
+        "book": "hope-and-fear",
+        "page": 30,
+        "pdf": 31
+      }
+    }
+  },
+  {
+    "id": "reborne",
+    "name": "Reborne",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 31,
+      "pdf": 32
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 204,
+      "card": "Reborne"
+    },
+    "blurb": "People cut off from the community they once belonged to, building new bonds.",
+    "feature": {
+      "id": "found-family",
+      "name": "Found Family",
+      "summary": "Once per rest, spend a Hope to use an ally's Experience as your own, describing how time with that ally prepared you.",
+      "src": {
+        "book": "hope-and-fear",
+        "page": 31,
+        "pdf": 32
+      }
+    }
+  },
+  {
+    "id": "warborne",
+    "name": "Warborne",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 32,
+      "pdf": 33
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 204,
+      "card": "Warborne"
+    },
+    "blurb": "Survivors of war-torn places, resourceful and skilled at self-defense.",
+    "feature": {
+      "id": "brave-face",
+      "name": "Brave Face",
+      "summary": "Once per session, when you would be forced to mark a Stress, you may spend a Hope in its place.",
+      "src": {
+        "book": "hope-and-fear",
+        "page": 32,
+        "pdf": 33
+      }
+    }
   }
 ]

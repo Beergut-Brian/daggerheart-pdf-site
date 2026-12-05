@@ -430,5 +430,65 @@
       "card": "I Am Your Shield (DH Core 252/270)"
     },
     "summary": "When an ally within Very Close range would take damage, mark a Stress to become the attack's target instead. You may mark any number of Armor Slots against that damage."
+  },
+  {
+    "id": "blighting-strike",
+    "name": "Blighting Strike",
+    "domain": "dread",
+    "level": 1,
+    "type": "spell",
+    "recall": 1,
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 180,
+      "pdf": 181
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 198,
+      "card": "Blighting Strike"
+    },
+    "summary": "Spellcast Roll against a target within Far range. On a success: roll with Hope deals d6+1 magic damage using Proficiency, roll with Fear deals d10+1; the target's next successful attack deals half damage. On a failure, spend a Hope or mark a Stress."
+  },
+  {
+    "id": "umbral-veil",
+    "name": "Umbral Veil",
+    "domain": "dread",
+    "level": 1,
+    "type": "spell",
+    "recall": 1,
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 180,
+      "pdf": 181
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 198,
+      "card": "Umbral Veil"
+    },
+    "summary": "Once per rest, mark a Stress to wrap yourself in shadow, placing tokens on the card equal to the Fear in the GM's pool. After an attack roll against you, spend any tokens for a -1 penalty each to the result. Unspent tokens clear at scene end."
+  },
+  {
+    "id": "voice-of-dread",
+    "name": "Voice of Dread",
+    "domain": "dread",
+    "level": 1,
+    "type": "spell",
+    "recall": 0,
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 180,
+      "pdf": 181
+    },
+    "alsoSrc": {
+      "book": "hope-and-fear",
+      "pdf": 198,
+      "card": "Voice of Dread"
+    },
+    "summary": "Speak into the mind of a creature you can see and make a Spellcast Roll against it. On a success it marks a Stress and is temporarily Restrained."
   }
 ]

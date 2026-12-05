@@ -582,5 +582,312 @@
       "page": 51,
       "pdf": 52
     }
+  },
+  {
+    "id": "assassin",
+    "name": "Assassin",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 8,
+      "pdf": 9
+    },
+    "domains": [
+      "blade",
+      "midnight"
+    ],
+    "evasion": 12,
+    "hp": 5,
+    "classItems": [
+      "a list of names with several marked off",
+      "a rusted blade inscribed with an insignia"
+    ],
+    "hopeFeature": {
+      "id": "deadly-determination",
+      "name": "Deadly Determination",
+      "cost": {
+        "hope": 3
+      },
+      "summary": "Spend 3 Hope to clear 2 Stress.",
+      "src": {
+        "book": "hope-and-fear",
+        "page": 8,
+        "pdf": 9
+      }
+    },
+    "classFeatures": [
+      {
+        "id": "marked-for-death",
+        "name": "Marked for Death",
+        "summary": "After a successful weapon attack, mark a Stress to make the target Marked for Death. Damage you deal to it gains a number of d4s equal to your tier. Only one adversary can be marked at a time; the condition ends on a rest, when that adversary is defeated, or when the GM spends Fear equal to your tier.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 8,
+          "pdf": 9
+        }
+      },
+      {
+        "id": "get-in-and-get-out",
+        "name": "Get In & Get Out",
+        "summary": "Spend a Hope to ask the GM how you could slip in or out of a place you can see, quickly or unnoticed; your next roll acting on the answer has advantage.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 8,
+          "pdf": 9
+        }
+      }
+    ],
+    "subclassIds": [
+      "executioners-guild",
+      "poisoners-guild"
+    ],
+    "backgroundQs": 3,
+    "connectionQs": 3,
+    "qSrc": {
+      "book": "hope-and-fear",
+      "page": 9,
+      "pdf": 10
+    }
+  },
+  {
+    "id": "brawler",
+    "name": "Brawler",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 10,
+      "pdf": 11
+    },
+    "domains": [
+      "valor",
+      "bone"
+    ],
+    "evasion": 10,
+    "hp": 6,
+    "classItems": [
+      "hand wraps from a mentor",
+      "a book about your secret hobby"
+    ],
+    "hopeFeature": {
+      "id": "square-up",
+      "name": "Square Up",
+      "cost": {
+        "hope": 3
+      },
+      "summary": "Spend 3 Hope to intimidate a target within Close range, making it temporarily Vulnerable.",
+      "src": {
+        "book": "hope-and-fear",
+        "page": 10,
+        "pdf": 11
+      }
+    },
+    "classFeatures": [
+      {
+        "id": "i-am-the-weapon",
+        "name": "I Am the Weapon",
+        "summary": "While you have no other Active Weapons you have a primary weapon, Brawler's Strike: a trait of your choice, Melee range, d8+d6 physical damage using your Proficiency (both dice scale with it). While it is active you gain +1 to Evasion.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 10,
+          "pdf": 11
+        }
+      },
+      {
+        "id": "combo-strike",
+        "name": "Combo Strike",
+        "summary": "After rolling damage on a successful Melee weapon attack, mark a Stress to start a combo: roll your Combo Die repeatedly until a roll is lower than the one before it, and add all the rolled results as extra damage (unmodifiable). The Combo Die starts as a d4 and can step up once per tier as a level-up option.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 10,
+          "pdf": 11
+        }
+      }
+    ],
+    "subclassIds": [
+      "juggernaut",
+      "martial-artist"
+    ],
+    "backgroundQs": 3,
+    "connectionQs": 3,
+    "qSrc": {
+      "book": "hope-and-fear",
+      "page": 11,
+      "pdf": 12
+    },
+    "grantedWeapon": {
+      "name": "Brawler's Strike",
+      "trait": "choice",
+      "range": "melee",
+      "damage": "d8+d6 phy",
+      "evasionBonus": 1,
+      "when": "while no other Active Weapons are equipped"
+    },
+    "comboDie": "d4"
+  },
+  {
+    "id": "warlock",
+    "name": "Warlock",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 14,
+      "pdf": 15
+    },
+    "domains": [
+      "dread",
+      "grace"
+    ],
+    "evasion": 11,
+    "hp": 5,
+    "classItems": [
+      "a carving that symbolizes your patron",
+      "a ring you can't remove"
+    ],
+    "hopeFeature": {
+      "id": "patrons-boon",
+      "name": "Patron's Boon",
+      "cost": {
+        "hope": 3
+      },
+      "summary": "When you fail a roll, spend 3 Hope to reroll it with advantage.",
+      "src": {
+        "book": "hope-and-fear",
+        "page": 14,
+        "pdf": 15
+      }
+    },
+    "classFeatures": [
+      {
+        "id": "patrons-pact",
+        "name": "Patron's Pact",
+        "summary": "You are bound to a supernatural patron; write its name down and settle its sphere of influence with the GM. Before an action roll tied to that sphere, spend a Favor to roll your Patron Die and add it to the total. The Patron Die starts as a d6 and becomes a d8 at level 5.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 14,
+          "pdf": 15
+        }
+      },
+      {
+        "id": "favor",
+        "name": "Favor",
+        "summary": "You start with 3 Favor. A downtime move showing tribute to your patron gains Favor equal to your Spellcast trait. When you succeed on an action roll with Hope, you may take a Favor in place of the Hope.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 14,
+          "pdf": 15
+        }
+      }
+    ],
+    "subclassIds": [
+      "pact-of-the-endless",
+      "pact-of-the-wrathful"
+    ],
+    "backgroundQs": 3,
+    "connectionQs": 3,
+    "qSrc": {
+      "book": "hope-and-fear",
+      "page": 15,
+      "pdf": 16
+    },
+    "patron": {
+      "startingFavor": 3,
+      "patronDie": "d6",
+      "patronDieUpgrade": {
+        "level": 5,
+        "die": "d8"
+      },
+      "spheres": [
+        "Ambition",
+        "Artists",
+        "Chaos",
+        "Darkness",
+        "Death",
+        "Gamblers",
+        "Honor",
+        "Justice",
+        "Leaders",
+        "Love",
+        "Mercy",
+        "Mischief",
+        "Nature",
+        "Protectors",
+        "Revenge",
+        "Scholars",
+        "Secrets",
+        "Soldiers",
+        "Strength",
+        "Travelers",
+        "Tricksters",
+        "Truth",
+        "War",
+        "Wisdom"
+      ]
+    }
+  },
+  {
+    "id": "witch",
+    "name": "Witch",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 16,
+      "pdf": 17
+    },
+    "domains": [
+      "sage",
+      "dread"
+    ],
+    "evasion": 10,
+    "hp": 6,
+    "classItems": [
+      "a small, harmless pet",
+      "a scrying stone"
+    ],
+    "hopeFeature": {
+      "id": "witchs-charm",
+      "name": "Witch's Charm",
+      "cost": {
+        "hope": 3
+      },
+      "summary": "When you or an ally within Far range fails an action roll, spend 3 Hope to turn it into a success with Fear.",
+      "src": {
+        "book": "hope-and-fear",
+        "page": 16,
+        "pdf": 17
+      }
+    },
+    "classFeatures": [
+      {
+        "id": "hex",
+        "name": "Hex",
+        "summary": "Mark a Stress to temporarily Hex a target within Far range. A Hexed target takes a penalty to its damage rolls and its Difficulty equal to your tier. You can Hex at most as many creatures at once as your Spellcast trait.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 16,
+          "pdf": 17
+        }
+      },
+      {
+        "id": "commune",
+        "name": "Commune",
+        "summary": "Once per long rest in a moment of calm, ask an ancestor, deity, spirit or otherworldly being a question and roll d6s equal to your Spellcast trait; pick one result. Chart: 1-3 you taste, smell or feel something relevant to the answer; 4-5 you hear sounds or see a vision relevant to it; 6 you psychically experience a relevant scene as if present.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 16,
+          "pdf": 17
+        }
+      }
+    ],
+    "subclassIds": [
+      "hedge",
+      "moon"
+    ],
+    "backgroundQs": 3,
+    "connectionQs": 3,
+    "qSrc": {
+      "book": "hope-and-fear",
+      "page": 17,
+      "pdf": 18
+    }
   }
 ]
