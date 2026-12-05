@@ -1,0 +1,29 @@
+import { expect, test } from "@playwright/test";
+
+const TAG = "noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate";
+
+test("robots.txt disallows everything for * and the AI crawlers; no sitemap", async ({ request }) => {
+  const res = await request.get("/robots.txt");
+  expect(res.status()).toBe(200);
+  const txt = await res.text();
+  for (const agent of ["*", "GPTBot", "ClaudeBot", "Google-Extended", "Googlebot", "CCBot", "Applebot-Extended", "ImagesiftBot"]) {
+    expect(txt).toMatch(new RegExp(`User-Agent: ${agent.replace(/[*-]/g, "\\$&")}\\nDisallow: /\\n`, "i"));
+  }
+  expect(txt).not.toMatch(/sitemap/i);
+  expect((await request.get("/sitemap.xml")).status()).toBe(404);
+});
+
+for (const path of ["/", "/resources", "/resources/core-rulebook", "/table", "/robots.txt", "/brand/"]) {
+  test(`X-Robots-Tag on ${path}`, async ({ request }) => {
+    const res = await request.get(path);
+    expect(res.headers()["x-robots-tag"]).toBe(TAG);
+  });
+}
+
+test("home page meta robots", async ({ page }) => {
+  await page.goto("/");
+  const content = await page.locator('meta[name="robots"]').getAttribute("content");
+  expect(content).toBe("noindex, nofollow, noarchive, nosnippet, noimageindex");
+  const g = await page.locator('meta[name="googlebot"]').getAttribute("content");
+  expect(g).toBe("noindex, nofollow, noarchive, nosnippet, noimageindex");
+});

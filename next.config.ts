@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/table", destination: "/table/index.html" }];
   },
+  // Personal site: keep it out of search and AI crawlers on every route, static assets included.
+  async headers() {
+    return [{
+      source: "/:path*",
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate" }],
+    }];
+  },
 };
 
 export default nextConfig;

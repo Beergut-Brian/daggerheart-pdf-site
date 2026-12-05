@@ -26,7 +26,10 @@ const geistMono = localFont({
   ],
 });
 
+const noIndex = { index: false, follow: false, noarchive: true, nosnippet: true, noimageindex: true };
+
 export const metadata: Metadata = {
+  robots: { ...noIndex, googleBot: noIndex },
   title: "High Sodium Gaming",
   description: "The Daggerheart Core Rulebook and Hope & Fear. Every page, searchable.",
 };
