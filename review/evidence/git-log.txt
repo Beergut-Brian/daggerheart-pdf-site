@@ -1,0 +1,1 @@
+a055d38 Builder data R1: fact-check of D1 against page images; fix Clank Experience effect, Nature's Tongue name, three summaries; add level-up table and starting equipment to rules

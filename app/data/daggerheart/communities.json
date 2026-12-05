@@ -340,7 +340,7 @@
     "feature": {
       "id": "found-family",
       "name": "Found Family",
-      "summary": "Once per rest, spend a Hope to use an ally's Experience as your own, describing how time with that ally prepared you.",
+      "summary": "Once per rest, spend a Hope to use an ally's Experience as your own, describing how time with that ally prepared you. Whenever you take up with a new community or return to your old one, you may swap this card for that community's card for good.",
       "src": {
         "book": "hope-and-fear",
         "page": 31,

@@ -10,5 +10,7 @@
   "subclasses/hedge/circle-of-power": "Once per rest, mark out a Very Close circle around you and put tokens equal to your Spellcast trait on this card. You and allies inside get +2 to damage thresholds, attack rolls and Evasion. Each time someone inside makes an action roll or evades an attack, remove a token; the spell ends when the tokens are gone or you step out.",
   "weapons/arcane-rifle": "Your attacks have disadvantage when the target is within Very Close range of you, or in Melee range of one of your allies; mark a Stress to ignore that.",
   "weapons/enchanted-chakram": "Thrown, it comes back to your hand. When you attack, mark a Stress to also hit a second creature that is within Very Close range of the first target.",
-  "armor/banded-armor": "-1 to Evasion, and whenever you take Severe damage you must mark a Stress."
+  "armor/banded-armor": "-1 to Evasion, and whenever you take Severe damage you must mark a Stress.",
+  "communities/reborne/found-family": "Once per rest, spend a Hope to use an ally's Experience as your own, describing how time with that ally prepared you. Whenever you take up with a new community or return to your old one, you may swap this card for that community's card for good.",
+  "domain-cards/voice-of-dread": "Magically speak to a creature you can see, tormenting them. Make a Spellcast Roll against it. On a success it marks a Stress and, frozen with terror, is temporarily Restrained."
 }
