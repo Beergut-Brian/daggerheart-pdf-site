@@ -237,13 +237,28 @@ test.describe("builder: steps 6-9, review, sheet, saves, sharing", () => {
     expect(bad).toEqual([]);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     expect(wide).toBe(true);
-    const dir = process.env.BUILDER_SHOTS;
-    if (dir) {
-      fs.mkdirSync(dir, { recursive: true });
-      await page.locator("#p1").screenshot({ path: path.join(dir, "print-letter-page1.png") });
-      await page.locator("#p2").screenshot({ path: path.join(dir, "print-letter-page2.png") });
-      await page.pdf({ path: path.join(dir, "print-letter.pdf"), format: "Letter", preferCSSPageSize: false });
-      await page.pdf({ path: path.join(dir, "print-a4.pdf"), format: "A4", preferCSSPageSize: false });
+    // the real print path: a PDF on Letter and on A4 is exactly two pages, one per sheet page
+    const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+    const dir = process.env.BUILDER_SHOTS ?? test.info().outputDir;
+    fs.mkdirSync(dir, { recursive: true });
+    for (const [fmt, file] of [["Letter", "print-letter.pdf"], ["A4", "print-a4.pdf"]] as const) {
+      await page.pdf({ path: path.join(dir, file), format: fmt, preferCSSPageSize: true });
+      const doc = await pdfjs.getDocument({ data: new Uint8Array(fs.readFileSync(path.join(dir, file))) }).promise;
+      expect(doc.numPages, `${fmt} pages`).toBe(2);
+      const text = (await Promise.all([1, 2].map(async (n) => (await (await doc.getPage(n)).getTextContent()).items.map((i) => ("str" in i ? i.str : "")).join(" ")))).map((t) => t.replace(/\s+/g, " "));
+      // nothing runs off the paper: every text run sits inside the page, with the 0.4in margin
+      for (const n of [1, 2]) {
+        const pg = await doc.getPage(n), vw = pg.getViewport({ scale: 1 });
+        const runs = (await pg.getTextContent()).items.filter((i): i is typeof i & { str: string; transform: number[]; width: number } => "str" in i && i.str.trim() !== "");
+        const out = runs.filter((i) => i.transform[4] < 0.35 * 72 || i.transform[4] + i.width > vw.width - 0.35 * 72 || i.transform[5] < 0.35 * 72 || i.transform[5] > vw.height - 0.35 * 72).map((i) => i.str);
+        expect(out, `${fmt} page ${n}: text outside the margins`).toEqual([]);
+      }
+      expect(text[0], `${fmt} page 1`).toContain("Brannoch Vale"); expect(text[0]).toContain("Mace");
+      expect(text[1], `${fmt} page 2`).toContain("Bare Bones"); expect(text[1]).toContain("Ale-stained map");
+    }
+    if (process.env.BUILDER_SHOTS) {
+      await page.addStyleTag({ content: "body{padding:0.4in !important}" });
+      await page.screenshot({ path: path.join(dir, "print-letter-screen.png"), fullPage: true });
     }
     await expect(page.getByText("Ale-stained map (Homebrew)")).toBeVisible(); // the words print, not only the style
     await expect(page.locator("a.cite svg").first()).toBeHidden();

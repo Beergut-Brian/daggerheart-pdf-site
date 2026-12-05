@@ -26,4 +26,11 @@ test("steps 1-5 with Marlowe", async ({ page }) => {
   await bar.getByRole("button", { name: /Why are the thresholds|Why is Thresholds/ }).click();
   await snap("5-summary-why");
   await page.goto("/builder"); await snap("0-start");
+
+  // U3: steps 6-9, review and the sheet
+  for (const [n, s] of [["6-background", "background"], ["7-experiences", "experiences"], ["8-cards", "cards"], ["9-connections", "connections"], ["10-review", "review"]] as const) {
+    await page.goto(base + s); await page.locator("#step-h").waitFor(); await snap(n, true);
+  }
+  await page.goto(base.replace("/builder/edit?c=", "/builder/sheet?c=").replace(/&step=$/, ""));
+  await page.getByTestId("sheet").waitFor(); await snap("11-sheet", true);
 });

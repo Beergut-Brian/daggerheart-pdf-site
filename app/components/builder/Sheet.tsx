@@ -91,11 +91,11 @@ export default function Sheet({ c, d }: { c: Character; d: Derived }) {
             <div className="sh-box">
               <K src={core(18)}>Damage &amp; Health</K>
               <div className="thr" role="group" aria-label={`Damage thresholds: Major ${d.thrMajor}, Severe ${d.thrSevere}`}>
-                <div><span className="lab">Minor</span><span className="mk">Mark 1 HP</span></div>
+                <div><span className="lab">Minor</span><span className="hpmk">Mark 1 HP</span></div>
                 <div className="val" data-sheet="major">{d.thrMajor}</div>
-                <div><span className="lab">Major</span><span className="mk">Mark 2 HP</span></div>
+                <div><span className="lab">Major</span><span className="hpmk">Mark 2 HP</span></div>
                 <div className="val" data-sheet="severe">{d.thrSevere}</div>
-                <div><span className="lab">Severe</span><span className="mk">Mark 3 HP</span></div>
+                <div><span className="lab">Severe</span><span className="hpmk">Mark 3 HP</span></div>
               </div>
               <p className="sh-rule">{arm ? `Your level is already added: ${arm.name} ${arm.baseThresholds.major} / ${arm.baseThresholds.severe}, plus ${d.level}.` : `No armor: Major is your level, Severe is twice your level.`}</p>
               <div className="trk"><span className="l">HP</span><div><Slots n={d.hp} label={`${d.hp} Hit Point slots`} /></div></div>

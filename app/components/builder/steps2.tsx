@@ -130,6 +130,7 @@ export function StepCards({ c, set, d }: StepProps) {
     <>
       <h1 className="b-h1" id="step-h" tabIndex={-1}>Domain cards</h1>
       <p className="b-intro">Pick {want} level 1 cards from your class&rsquo;s two domains, in any split. {want === 3 ? "School of Knowledge gets one extra card. " : ""}You have {c.domainCardIds.length} of {want}. <Cite src={core(21)} /></p>
+      {c.domainCardIds.length >= want ? <p className="sh-note" role="status">You have all {want} cards. Untick one to pick a different card.</p> : null}
       {cls.domains.map((dom) => {
         const list = CARDS.filter((k) => k.domain === dom && k.level === 1);
         return (
@@ -140,7 +141,7 @@ export function StepCards({ c, set, d }: StepProps) {
                 const on = c.domainCardIds.includes(k.id);
                 return (
                   <Check key={k.id} id={k.id} name={k.name} book={k.book} src={k.src} checked={on} onToggle={() => toggle(k.id)}
-                    blocked={!on && c.domainCardIds.length >= want ? `You already have ${want} cards. Remove one first.` : undefined}
+                    blocked={!on && c.domainCardIds.length >= want}
                     facts={<>{cap(k.type)} · Level {k.level} · Recall {k.recall}</>}>
                     <FeatRow text={k.summary} />
                   </Check>

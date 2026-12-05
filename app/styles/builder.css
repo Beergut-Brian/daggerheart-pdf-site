@@ -170,7 +170,7 @@
 .thr { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 0; border: 1px solid var(--color-line-strong); border-radius: var(--radius-md); overflow: hidden; }
 .thr > div { padding: var(--space-2) var(--space-1); text-align: center; display: flex; flex-direction: column; justify-content: center; }
 .thr .lab { font-family: var(--font-mono); font-size: var(--text-tag); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-soft); }
-.thr .mk { font-size: var(--text-micro); color: var(--color-text-dim); }
+.thr .hpmk { font-size: var(--text-micro); color: var(--color-text-dim); }
 .thr .val { background: var(--color-surface-2); font-size: var(--text-h3); font-weight: var(--weight-semibold); padding: var(--space-2) var(--space-3); font-variant-numeric: tabular-nums; }
 .sh-rule { font-size: var(--text-micro); color: var(--color-text-dim); margin: var(--space-2) 0 0; }
 .trk { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--space-2); align-items: center; margin-top: var(--space-3); }
@@ -234,7 +234,7 @@
   body { background: var(--color-page); color: var(--color-page-ink); font-size: 10.5pt; }
   .site-nav, .sh-actions, .b-intro-sheet, .b-mock-label, .noprint { display: none !important; }
   .b-main { padding: 0; max-width: none; }
-  .sh-page { break-after: page; border: 0; border-radius: 0; background: var(--color-page); padding: 0; gap: 0.12in; }
+  .sh-page { zoom: 0.64; break-after: page; break-inside: avoid; border: 0; border-radius: 0; background: var(--color-page); padding: 0; gap: 0.12in; }
   .sh-page + .sh-page { margin-top: 0; }
   .sh-box, .sh-traits li, .dcard { background: var(--color-page); border-color: var(--color-page-ink-soft); }
   .sh-head { grid-template-columns: 2.1in minmax(0, 1fr) 0.8in; align-items: end; display: grid; }
@@ -245,7 +245,7 @@
   .sh-p2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.12in; }
   .sh-p2 .span2 { grid-column: span 2; } .sh-p2 .span3 { grid-column: 1 / -1; }
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .sh-k, .sh-field .l, .sh-traits .t, .sh-traits .verbs, .thr .lab, .thr .mk, .trk .l, .trk .cap, .gold .l, .prof, .wpn .l, .sh-rule, .sh-class p,
+  .sh-k, .sh-field .l, .sh-traits .t, .sh-traits .verbs, .thr .lab, .thr .hpmk, .trk .l, .trk .cap, .gold .l, .prof, .wpn .l, .sh-rule, .sh-class p,
   .ftext, .qa .q, .wpn .slot, .hands, .dcard .kv, .meta, .sh-big .hint, .inv li span.dim, .wpn .v.dim, .qa .a.blank { color: var(--color-page-ink-soft); }
   .ftext b, .sh-field .v, .exp, .inv, .wpn .v, .sh-traits .n, .sh-big .num { color: var(--color-page-ink); }
   .sh-field, .exp li, .inv li, .wpn { border-color: var(--color-page-rule); }
@@ -326,3 +326,13 @@ h2.b-mock-label { font-weight: var(--weight-regular); margin-top: 0; }
 .report summary:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 2px; }
 .b-intro-sheet { margin-bottom: var(--space-6); }
 @media print { .sumbar, .b-steps, .report, .err { display: none !important; } }
+
+@media print {
+  /* the sheet is laid out wide and shrunk so each page of it is one printed page, on Letter and on A4 */
+  .sh-box { padding: 0.07in; break-inside: avoid; }
+  .thr > div { padding: 0.03in 0.02in; min-width: 0; }
+  .thr .lab { letter-spacing: 0; } .thr .hpmk { font-size: 7pt; }
+  .thr .val { padding: 0.03in 0.08in; }
+  .sh-page:last-of-type { break-after: auto; }
+  .wpn .f.full .v, .ftext { overflow-wrap: anywhere; }
+}

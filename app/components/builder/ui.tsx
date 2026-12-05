@@ -85,12 +85,11 @@ export function Group({ label, children, grid }: { label: string; children: Reac
 }
 
 /** One option card in a checkbox group (domain cards). Space or click toggles. */
-export function Check(p: { id: string; name: string; facts: ReactNode; src: Src; book?: string; checked: boolean; blocked?: string; onToggle: () => void; children?: ReactNode }) {
+export function Check(p: { id: string; name: string; facts: ReactNode; src: Src; book?: string; checked: boolean; blocked?: boolean; onToggle: () => void; children?: ReactNode }) {
   const toggle = () => { if (!p.blocked || p.checked) p.onToggle(); };
-  const err = p.blocked && !p.checked ? `e-${p.id}` : undefined;
   return (
     <li className={`opt${p.blocked && !p.checked ? " opt--blocked" : ""}`} role="checkbox" data-opt={p.id} aria-checked={p.checked} aria-disabled={p.blocked && !p.checked ? true : undefined}
-      tabIndex={0} aria-labelledby={`o-${p.id}`} aria-describedby={err}
+      tabIndex={0} aria-labelledby={`o-${p.id}`}
       onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) toggle(); }}
       onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === " " || e.key === "Enter")) { e.preventDefault(); toggle(); } }}>
       <div className="opt-head">
@@ -98,7 +97,6 @@ export function Check(p: { id: string; name: string; facts: ReactNode; src: Src;
         <div><h3 className="opt-name" id={`o-${p.id}`}>{p.name}{p.book === "hope-and-fear" ? <> <BookTag book={p.book} /></> : null}</h3><p className="opt-facts">{p.facts}</p></div>
         <div className="opt-side"><Cite src={p.src} /></div>
       </div>
-      {err ? <div className="opt-body"><div className="err" id={err}><p><b>{p.blocked}</b></p></div></div> : null}
       {p.children ? <div className="opt-body">{p.children}</div> : null}
     </li>
   );
