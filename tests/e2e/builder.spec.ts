@@ -184,7 +184,7 @@ test.describe("builder", () => {
       expect(m, c.label).toBeTruthy();
       expect(c.href).toBe(`/resources/${m[1] === "Core" ? "core-rulebook" : "hope-and-fear"}?p=${Number(m[2]) + 1}`);
     }
-    const [pop] = await Promise.all([context.waitForEvent("page"), page.getByRole("link", { name: /Core p\.36/ }).first().click()]);
+    const [pop] = await Promise.all([context.waitForEvent("page"), page.getByRole("link", { name: /Core rulebook page 36/ }).first().click()]);
     await expect(pop).toHaveURL(/\/resources\/core-rulebook\?p=37/);
   });
 
