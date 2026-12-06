@@ -38,25 +38,15 @@ test("the changelog lists the releases newest first, each linkable", async ({ pa
   }
 });
 
-test("Changelog and Ideas are in the nav on every page, desktop and phone", async ({ page }) => {
-  for (const path of ["/", "/resources", "/builder", "/changelog", "/ideas", "/ideas/roadmap", "/signin"]) {
+test("Changelog and Ideas are not in the nav for now (direct links only, Kaden Dec 6)", async ({ page }) => {
+  for (const path of ["/", "/resources", "/builder", "/changelog", "/ideas"]) {
     await page.goto(path);
     const nav = page.getByRole("navigation", { name: "Main" });
-    await expect(nav.getByRole("link", { name: "Changelog" }), path).toBeVisible();
-    await expect(nav.getByRole("link", { name: "Ideas" }), path).toBeVisible();
-    // every link sits inside the pill (it never spills out on a phone)
-    const pill = (await nav.boundingBox())!;
-    for (const a of await nav.getByRole("link").all()) {
-      const b = await a.boundingBox();
-      if (!b) continue;
-      expect(b.x, path).toBeGreaterThanOrEqual(pill.x - 1);
-      expect(b.x + b.width, path).toBeLessThanOrEqual(pill.x + pill.width + 1);
-    }
+    await expect(nav.getByRole("link", { name: "Changelog" }), path).toHaveCount(0);
+    await expect(nav.getByRole("link", { name: "Ideas" }), path).toHaveCount(0);
   }
-  await page.goto("/changelog");
-  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Changelog" })).toHaveAttribute("aria-current", "page");
-  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Ideas" }).click();
-  await expect(page).toHaveURL(/\/ideas$/);
+  const r1 = await page.goto("/changelog"); expect(r1?.status()).toBe(200);
+  const r2 = await page.goto("/ideas"); expect(r2?.status()).toBe(200);
 });
 
 test("the nav keeps its full link names for screen readers", async ({ page }) => {
