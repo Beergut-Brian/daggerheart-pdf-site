@@ -350,3 +350,11 @@
 .hsg-root .hsg-conn-group { margin: 0 0 10px; break-inside: avoid; }
 .hsg-root .hsg-conn-group__name { margin: 6px 0 2px; overflow-wrap: anywhere; }
 @media print { .hsg-root .hsg-panel.hsg-conns { break-inside: auto; } .hsg-root .hsg-conn-group { margin: 0 0 0.03in; } .hsg-root .hsg-conn-group__name { color: #4a3a8c; margin: 0.02in 0 0; font-size: 8pt; } .hsg-root .hsg-rows--exp li { padding: 0.02in 0; } }
+
+/* Start screen: a quieter Edit beside Open; the sheet's "Not finished" note */
+.hsg-root .hsg-btn--quiet { background: transparent; border-color: transparent; color: var(--hsg-muted); box-shadow: none; }
+.hsg-root .hsg-btn--quiet:hover { color: var(--hsg-text); border-color: var(--hsg-line); }
+.hsg-root [data-testid="unfinished"] { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 8px 0 12px; }
+.hsg-root [data-testid="unfinished"] > div { flex: 1 1 260px; }
+.hsg-root [data-testid="unfinished"] p { margin: 0; }
+@media print { .hsg-root [data-testid="unfinished"] { display: none; } }

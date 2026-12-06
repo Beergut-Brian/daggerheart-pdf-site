@@ -7,11 +7,13 @@ import { derive, ancestryFeatures } from "../../lib/builder/derive";
 import { DATA_VERSION, getTransformation, getArmor, getClass, getCommunity, getSubclass, getWeapon } from "../../lib/builder/data";
 import { newId } from "../../lib/builder/character";
 import { exportText, isStored, loadCharacter, saveCharacter } from "../../lib/builder/storage";
-import { packedFromHash, reportText, shareUrl, unpackCharacter } from "../../lib/builder/share";
+import { SHARE_KEY, packCharacter, packedFromHash, reportText, shareUrl, unpackCharacter } from "../../lib/builder/share";
+import { choicesLeft, firstIncompleteStep, validate } from "../../lib/builder/validate";
 import { citeOf } from "../../lib/builder/cite";
 import type { Character, Src } from "../../lib/builder/types";
 import Sheet from "./Sheet";
 import { Reason } from "./ui";
+import { Sv } from "./BuilderRoot";
 
 type Load = { state: "loading" } | { state: "missing" } | { state: "bad"; error: string } | { state: "ok"; c: Character; shared: boolean };
 
@@ -33,14 +35,15 @@ export default function SheetPage() {
   useEffect(() => {
     let live = true;
     const run = async () => {
+      // a character saved in this browser wins (its address-bar #s= copy is only for other browsers); otherwise the #s= payload is a shared copy
+      const mine = id ? loadCharacter(id) : null;
       const packed = packedFromHash(window.location.hash);
-      if (packed) {
+      if (mine) {
+        if (live) { setLoad({ state: "ok", c: mine, shared: false }); if (!isStored(mine.id)) setBlocked(true); }
+      } else if (packed) {
         const r = await unpackCharacter(packed);
         if (live) setLoad(r.ok ? { state: "ok", c: r.character, shared: true } : { state: "bad", error: r.error });
-      } else {
-        const c = loadCharacter(id);
-        if (live) { setLoad(c ? { state: "ok", c, shared: false } : { state: "missing" }); if (c && !isStored(c.id)) setBlocked(true); }
-      }
+      } else if (live) setLoad({ state: "missing" });
     };
     void run();
     window.addEventListener("hashchange", run);
@@ -50,9 +53,24 @@ export default function SheetPage() {
 
   const c = load.state === "ok" ? load.c : null;
   const d = useMemo(() => (c ? derive(c) : null), [c]);
+  const issues = useMemo(() => (c ? validate(c) : []), [c]);
+
+  // Keep the address bar shareable: a saved character's sheet URL carries its own #s= copy, refreshed when the character changes.
+  // history.replaceState, so no new history entry; copying the address bar then works like the Share link in another browser.
+  const stored = load.state === "ok" && !load.shared;
+  useEffect(() => {
+    if (!c || !stored) return;
+    let live = true;
+    void packCharacter(c).then((p) => {
+      if (!live) return;
+      const url = `${window.location.pathname}?c=${encodeURIComponent(c.id)}#${SHARE_KEY}=${p}`;
+      if (window.location.pathname + window.location.search + window.location.hash !== url) window.history.replaceState(window.history.state, "", url);
+    });
+    return () => { live = false; };
+  }, [c, stored]);
 
   if (load.state === "loading") return <p className="hsg-txt" role="status">Loading…</p>;
-  if (load.state === "missing") return (<div className="hsg-intro"><h1 className="hsg-h1" ref={h1} tabIndex={-1}>Character not found</h1><p>This character is not saved in this browser. <Link className="linkish" href="/builder">Back to the builder</Link></p></div>);
+  if (load.state === "missing") return (<div className="hsg-intro"><h1 className="hsg-h1" ref={h1} tabIndex={-1}>Character not found</h1><p data-testid="not-found">This character lives in someone else&rsquo;s browser. Ask them for the Share link (on their sheet page).</p><p>To share your own: on your sheet, tap Share link and send that.</p><p><Link className="linkish" href="/builder">Back to the builder</Link></p></div>);
   if (load.state === "bad") return (<div className="hsg-intro"><h1 className="hsg-h1" ref={h1} tabIndex={-1}>Share link not readable</h1><div role="alert"><Reason><b>{load.error}</b></Reason></div><p><Link className="linkish" href="/builder">Back to the builder</Link></p></div>);
   if (!c || !d) return null;
 
@@ -69,7 +87,7 @@ export default function SheetPage() {
   };
   const onSaveCopy = () => {
     const copyOf: Character = { ...c, id: loadCharacter(c.id) ? newId() : c.id };
-    if (saveCharacter(copyOf)) { setBlocked(false); router.push(`/builder/sheet?c=${copyOf.id}`); } else setBlocked(true);
+    if (saveCharacter(copyOf)) { setBlocked(false); setLoad({ state: "ok", c: copyOf, shared: false }); router.replace(`/builder/sheet?c=${copyOf.id}`); } else setBlocked(true);
   };
   const where: Src[] = [getClass(c.classId)?.src, getSubclass(c.subclassId)?.src, ...ancestryFeatures(c).map((f) => f.src), getCommunity(c.communityId)?.src, getTransformation(c.transformationId)?.src,
     getWeapon(c.primaryId)?.src, getWeapon(c.secondaryId)?.src, getArmor(c.armorId)?.src].filter((s): s is Src => !!s)
@@ -81,13 +99,19 @@ export default function SheetPage() {
       <div className="b-intro-sheet hsg-toolbar">
         <p className="sh-note hsg-note">Level {c.level} {getClass(c.classId)?.name ?? ""}. {shared ? "A shared copy: it is not saved in this browser unless you save it." : blocked ? "Not saved in this browser." : "Saved in this browser."}</p>
         {c.dataVersion !== DATA_VERSION ? <p className="sh-note hsg-note" role="note">The rules data was updated after you built this character; the numbers below use the new data.</p> : null}
+        {issues.some((i) => i.level === "error") ? (
+          <div className="hsg-reason err" data-testid="unfinished" role="note">
+            <Sv id="i-block" /><div><p><b>Not finished: {choicesLeft(issues)} {choicesLeft(issues) === 1 ? "choice" : "choices"} left.</b> {shared ? "This is a copy of an unfinished character." : "The sheet shows what is filled in so far."}</p></div>
+            {shared ? null : <Link className="bbtn hsg-btn hsg-btn--hope" href={`/builder/edit?c=${c.id}&step=${firstIncompleteStep(issues)}`}>Finish building</Link>}
+          </div>
+        ) : null}
         {blocked ? <div role="alert"><Reason><b>Not saved in this browser: export the file to keep it.</b></Reason></div> : null}
         <div className="sh-actions hsg-actions">
           <button className="bbtn hsg-btn hsg-btn--hope" type="button" onClick={() => window.print()}>Print / Save as PDF</button>
           <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => void onShare()}>Share link</button>
           <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={onExport}>Export file</button>
           {shared ? <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={onSaveCopy}>Save a copy in this browser</button>
-            : <Link className="bbtn hsg-btn hsg-btn--ghost" href={`/builder/edit?c=${c.id}&step=class`}>Edit</Link>}
+            : <Link className="bbtn hsg-btn hsg-btn--ghost" href={`/builder/edit?c=${c.id}&step=${firstIncompleteStep(issues) ?? "class"}`}>Edit</Link>}
         </div>
         <p className="sh-note hsg-note" role="status" data-testid="sheet-status">{msg}</p>
         {manual ? (

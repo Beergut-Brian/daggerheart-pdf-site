@@ -137,6 +137,13 @@ export function homebrewIssues(entries: CustomEntry[]): Issue[] {
   return out;
 }
 
+/** The first step (in step order) that still has an error, or null when the character is complete. */
+export function firstIncompleteStep(issues: Issue[]): StepId | null {
+  const steps = issues.filter((i) => i.level === "error").map((i) => STEPS.indexOf(i.step as StepId)).filter((n) => n >= 0);
+  return steps.length ? STEPS[Math.min(...steps)] : null;
+}
+export const choicesLeft = (issues: Issue[]) => issues.filter((i) => i.level === "error").length;
+
 export const errorsFor = (issues: Issue[], step: StepId) => issues.filter((i) => i.step === step && i.level === "error");
 export const warningsFor = (issues: Issue[], step: StepId) => issues.filter((i) => i.step === step && i.level === "warn");
 export const isComplete = (issues: Issue[]) => !issues.some((i) => i.level === "error");

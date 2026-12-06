@@ -147,8 +147,8 @@ test.describe("builder: steps 6-9, review, sheet, saves, sharing", () => {
     await expect(page).toHaveURL(/\/builder\/edit\?c=.+&step=class/);
     await page.goto("/builder");
     await expect(page.getByTestId("saved").getByRole("heading", { name: "Brannoch Vale" })).toHaveCount(2);
-    const href = await page.getByRole("link", { name: /^Open/ }).first().getAttribute("href");
-    await page.goto(href!.replace("step=class", "step=review"));
+    const href = await page.getByRole("link", { name: /^Edit/ }).first().getAttribute("href"); // Open goes to the sheet; Edit to the steps
+    await page.goto(href!.replace(/step=\w+/, "step=review"));
     await page.getByRole("link", { name: "View sheet" }).click();
     await expect(sheet.locator('[data-sheet="severe"]')).toHaveText("15");
     await expect(sheet.getByText("Ale-stained map (Homebrew)")).toBeVisible();

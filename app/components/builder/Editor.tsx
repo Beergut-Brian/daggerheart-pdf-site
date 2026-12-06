@@ -51,7 +51,7 @@ export default function Editor() {
   const h1 = useRef<HTMLElement | null>(null);
   useEffect(() => { if (c) { const el = document.getElementById("step-h"); el?.focus({ preventScroll: true }); h1.current = el; } }, [step, review, !!c]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (missing) return (<div className="hsg-intro"><h1 className="hsg-h1" id="step-h" tabIndex={-1}>Character not found</h1><p>This character is not saved in this browser. <Link className="linkish" href="/builder">Back to the builder</Link></p></div>);
+  if (missing) return (<div className="hsg-intro"><h1 className="hsg-h1" id="step-h" tabIndex={-1}>Character not found</h1><p>This character lives in someone else&rsquo;s browser. Ask them for the Share link (on their sheet page). <Link className="linkish" href="/builder">Back to the builder</Link></p></div>);
   if (!c || !d) return <p className="hsg-txt" role="status">Loading…</p>;
 
   const go = (s: StepId | "review") => { setMenu(false); router.push(`/builder/edit?c=${c.id}&step=${s}`); window.scrollTo({ top: 0 }); };

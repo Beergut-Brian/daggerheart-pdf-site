@@ -56,6 +56,11 @@ test("axe finds no violations on any builder screen", async ({ page }, info) => 
   await page.goto(base.replace("/builder/edit?c=", "/builder/sheet?c=").replace(/&step=$/, ""));
   await page.getByTestId("sheet").waitFor();
   await scan("sheet");
+  // Open/Edit and sharing: the saved list, an unfinished sheet (Not finished + Finish building), and the two "not in this browser" pages
+  await page.evaluate(() => { const m = JSON.parse(localStorage.getItem("dhb:characters:v1")!); const c = Object.values(m)[0] as { traits: Record<string, null> }; for (const k of Object.keys(c.traits)) c.traits[k] = null; localStorage.setItem("dhb:characters:v1", JSON.stringify(m)); });
+  await page.reload(); await page.getByTestId("unfinished").waitFor(); await scan("sheet: not finished");
+  await page.goto("/builder/sheet?c=nothing"); await page.getByRole("heading", { name: "Character not found" }).waitFor(); await scan("sheet: not found");
+  await page.goto("/builder/edit?c=nothing&step=class"); await page.getByRole("heading", { name: "Character not found" }).waitFor(); await scan("edit: not found");
   if (process.env.AXE_OUT) fs.writeFileSync(`${process.env.AXE_OUT}.${proj}.json`, JSON.stringify({ violations: results, colorContrastNeedsReview: incomplete }, null, 1));
   const bad = Object.entries(results).filter(([, v]) => v.length);
   expect(bad, JSON.stringify(bad, null, 1)).toEqual([]);

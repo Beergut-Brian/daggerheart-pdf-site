@@ -9,6 +9,7 @@ import type { Character } from "../../lib/builder/types";
 import { Cite, GroupLabel, Intro, Reason, Row } from "./ui";
 import { Sv } from "./BuilderRoot";
 import { core } from "../../lib/builder/cite";
+import { firstIncompleteStep, validate } from "../../lib/builder/validate";
 
 const summary = (c: Character) => [getClass(c.classId)?.name, getSubclass(c.subclassId)?.name].filter(Boolean).join(" · ") || "Not started";
 
@@ -24,7 +25,7 @@ export default function Start() {
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { refresh(); }, []);
 
-  const open = (c: Character) => router.push(`/builder/edit?c=${c.id}&step=class`);
+  const open = (c: Character) => router.push(`/builder/edit?c=${c.id}&step=class`); // a new or imported character starts at step 1
   const create = (c: Character) => { if (!saveCharacter(c)) setMsg("This browser would not save the character. You can still build it; export the file to keep it."); open(c); };
   const onFile = async (f: File | undefined) => {
     if (!f) return;
@@ -51,7 +52,8 @@ export default function Start() {
           {list.map((c) => (
             <Row key={c.id} h="h2" name={c.name || "Unnamed character"} meta={summary(c)}>
               <div className="saved-actions hsg-opt__foot">
-                <Link className="bbtn hsg-btn hsg-btn--ghost" href={`/builder/edit?c=${c.id}&step=class`}>Open<span className="sr-only"> {c.name || "unnamed character"}</span></Link>
+                <Link className="bbtn hsg-btn hsg-btn--ghost" href={`/builder/sheet?c=${c.id}`}>Open<span className="sr-only"> {c.name || "unnamed character"}</span></Link>
+                <Link className="bbtn hsg-btn hsg-btn--quiet" href={`/builder/edit?c=${c.id}&step=${firstIncompleteStep(validate(c)) ?? "class"}`}>Edit<span className="sr-only"> {c.name || "unnamed character"}</span></Link>
                 <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => { duplicateCharacter(c.id); refresh(); }}>Duplicate<span className="sr-only"> {c.name || "unnamed character"}</span></button>
                 {confirm === c.id ? (
                   <><button className="bbtn hsg-btn hsg-btn--hope" type="button" onClick={() => { deleteCharacter(c.id); setConfirm(null); refresh(); }}>Delete for good</button>
