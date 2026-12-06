@@ -51,6 +51,9 @@ export interface CustomEntry { id: string; kind: "experience" | "item" | "note";
 /** An Experience: a name (worth +2) and an optional description of what it means for the character. Older saves held one `text`. */
 export interface Experience { name: string; description?: string }
 
+/** A connection: the character you ask, your question, and their answer (plain text). */
+export interface ConnectionEntry { character: string; question: string; answer: string }
+
 export interface Character {
   schema: 1; id: string; created: string; updated: string;
   name: string; pronouns: string; description: string; level: 1;
@@ -64,7 +67,9 @@ export interface Character {
   potion: "health" | "stamina" | null; classItem: 0 | 1 | null; spellFocus: string; gold: string;
   experiences: [Experience, Experience];
   domainCardIds: string[];
-  background: { q: string; a: string }[]; connections: { q: string; a: string }[];
+  background: { q: string; a: string }[];
+  /** One entry per question asked of another character at the table. Older saves held three { q, a } rows. */
+  connections: ConnectionEntry[];
   customEntries: CustomEntry[];
   dataVersion: string;
 }

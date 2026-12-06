@@ -28,7 +28,7 @@ const full = (id: string, f: (n: number, w: string) => string, over: Record<stri
   primaryId: longest(weapons.filter((w) => w.tier === 1 && w.slot === "primary" && w.burden === 1)).id, secondaryId: longest(weapons.filter((w) => w.tier === 1 && w.slot === "secondary")).id, armorId: longest(armors.filter((a) => a.tier === 1)).id,
   potion: "health", classItem: 0, spellFocus: f(R.MAX_LABEL, "tome"), gold: f(R.MAX_SHORT, "gold"),
   experiences: [{ name: f(R.MAX_EXPERIENCE_TEXT, "Royal"), description: f(R.MAX_EXPERIENCE_DESCRIPTION, "meaning") }, { name: f(R.MAX_EXPERIENCE_TEXT, "Mage"), description: f(R.MAX_EXPERIENCE_DESCRIPTION, "story") }], domainCardIds: wizardCards,
-  background: [0, 1, 2].map((i) => ({ q: f(R.MAX_QUESTION, `Question ${i}`), a: f(R.MAX_ANSWER, "answer") })), connections: [0, 1, 2].map((i) => ({ q: f(R.MAX_QUESTION, `Link ${i}`), a: f(R.MAX_ANSWER, "reply") })),
+  background: [0, 1, 2].map((i) => ({ q: f(R.MAX_QUESTION, `Question ${i}`), a: f(R.MAX_ANSWER, "answer") })), connections: [0, 1, 2].map((i) => ({ character: f(R.MAX_CONN_CHARACTER, `Friend${i}`), question: f(R.MAX_QUESTION, `Link ${i}`), answer: f(R.MAX_ANSWER, "reply") })),
   customEntries: [0, 1, 2].map((i) => ({ id: `n${i}`, kind: "note", text: f(R.MAX_HOMEBREW_TEXT, `note${i}`), homebrew: true })).concat([{ id: "i1", kind: "item", text: f(R.MAX_HOMEBREW_TEXT, "item"), homebrew: true }]),
   dataVersion: "1.2.0", ...over,
 });
@@ -48,7 +48,7 @@ test.describe("limits", () => {
     expect(await ml(e("background"), "#description")).toBe(String(R.MAX_DESCRIPTION));
     expect(await ml(e("experiences"), "#exp-0")).toBe(String(R.MAX_EXPERIENCE_TEXT));
     await expect(page.getByText(`Up to ${R.MAX_EXPERIENCE_TEXT} characters.`).first()).toBeVisible();
-    expect(await ml(e("connections"), "[id^='connections-a']")).toBe(String(R.MAX_ANSWER));
+    expect(await ml(e("connections"), "#conn-a-0")).toBe(String(R.MAX_ANSWER));
     expect(await ml(e("equipment"), "#gold")).toBe(String(R.MAX_SHORT));
     expect(await ml(e("equipment"), "#focus")).toBe(String(R.MAX_LABEL));
     expect(await ml(e("heritage"), "input[aria-label='Saying 1']")).toBe(String(R.MAX_SAYING));

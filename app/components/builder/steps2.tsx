@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ancestryFeatures } from "../../lib/builder/derive";
 import { CARDS, getTransformation, getAncestry, getArmor, getCard, getClass, getCommunity, getQuestions, getSubclass, getWeapon } from "../../lib/builder/data";
 import { core } from "../../lib/builder/cite";
-import { BARE_BONES, BARE_BONES_NOTICE, MAX_ANSWER, MAX_DESCRIPTION, MAX_EXPERIENCE_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, MAX_NAME, MAX_PRONOUNS, MAX_QUESTION, READINGS } from "../../lib/builder/rules";
+import { connectionsSummary } from "../../lib/builder/connections";
+import { BARE_BONES, BARE_BONES_NOTICE, MAX_ANSWER, MAX_CONN_CHARACTER, MAX_CONNECTIONS, MAX_DESCRIPTION, MAX_EXPERIENCE_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, MAX_NAME, MAX_PRONOUNS, MAX_QUESTION, READINGS } from "../../lib/builder/rules";
 import { homebrewIssues, isComplete, type StepId } from "../../lib/builder/validate";
-import type { Character, Issue } from "../../lib/builder/types";
+import type { ConnectionEntry, Character, Issue } from "../../lib/builder/types";
 import { Brew, Check, Cite, Errors, FeatRow, GroupLabel, Intro, Reading, Reason, Row, Sub, SubGroup } from "./ui";
 import { STEP_TITLES, type StepProps } from "./steps";
 
@@ -46,7 +47,8 @@ function HomebrewNotes({ c, set }: Pick<StepProps, "c" | "set">) {
 }
 
 /** Class questions with a free-text answer each. A player can swap a question for their own. */
-function QaList({ c, set, kind }: { c: Character; set: StepProps["set"]; kind: "background" | "connections" }) {
+function QaList({ c, set }: { c: Character; set: StepProps["set"] }) {
+  const kind = "background" as const;
   const qs = getQuestions(c.classId);
   const book = qs?.[kind] ?? [];
   const row = (x: Character, i: number) => x[kind][i] ?? { q: book[i], a: "" };
@@ -82,7 +84,7 @@ export function StepBackground({ c, set }: StepProps) {
       <Field id="description" label="Description" area value={c.description} max={MAX_DESCRIPTION} onChange={(v) => set((x) => ({ ...x, description: v }))} />
       <GroupLabel>Background questions {q ? <Cite src={q.src} /> : null}</GroupLabel>
       <p className="sh-note">Your class suggests these. Answer in a few words, or swap a question for your own.</p>
-      <QaList c={c} set={set} kind="background" />
+      <QaList c={c} set={set} />
     </>
   );
 }
@@ -167,10 +169,46 @@ export function StepCards({ c, set, d }: StepProps) {
 /* ---------------- Step 9: Connections ---------------- */
 export function StepConnections({ c, set }: StepProps) {
   const q = getQuestions(c.classId);
+  const book = q?.connections ?? [];
+  const list = c.connections;
+  const full = list.length >= MAX_CONNECTIONS;
+  const focusNext = useRef<string | null>(null);
+  useEffect(() => { // after an add or a remove, focus goes somewhere sensible
+    const id = focusNext.current; focusNext.current = null;
+    if (id) document.getElementById(id)?.focus();
+  }, [list.length]);
+  const patch = (i: number, p: Partial<ConnectionEntry>) => set((x) => ({ ...x, connections: x.connections.map((e, j) => (j === i ? { ...e, ...p } : e)) }));
+  const add = () => { focusNext.current = `conn-char-${list.length}`; set((x) => (x.connections.length >= MAX_CONNECTIONS ? x : { ...x, connections: [...x.connections, { character: "", question: "", answer: "" }] })); };
+  const remove = (i: number) => { focusNext.current = list.length > 1 ? `conn-remove-${Math.min(i, list.length - 2)}` : "conn-add"; set((x) => ({ ...x, connections: x.connections.filter((_, j) => j !== i) })); };
   return (
     <>
-      <Intro eyebrow="Ties at the table" title="Connections">These questions are best answered with your party. Leave them blank and fill them in at the table. <Cite src={q?.src ?? core(21)} /></Intro>
-      <QaList c={c} set={set} kind="connections" />
+      <Intro eyebrow="Ties at the table" title="Connections">Ask each player at the table a question or two. Add one entry per question. {book.length ? <>Pick one of {c.classId ? "your class's" : "the"} book questions or write your own. </> : null}<Cite src={q?.src ?? core(21)} /></Intro>
+      {list.length === 0 ? <p className="sh-note" data-testid="conn-empty">No connections yet. Add one when you have a question for another player, or leave them for the table.</p> : null}
+      <ul className="opts hsg-opts" aria-label="Connections">
+        {list.map((e, i) => {
+          const who = e.character.trim();
+          return (
+            <li key={i} className="hsg-formcard hsg-cut" data-testid="conn-entry"><div className="hsg-opt__stack">
+              <div className="hsg-opt__head hsg-opt__head--row" style={{ alignItems: "center", justifyContent: "space-between" }}>
+                <h2 className="hsg-lbl hsg-lbl--hope">Connection {i + 1}{who ? ` · ${who}` : ""}</h2>
+                <button type="button" id={`conn-remove-${i}`} className="bbtn hsg-btn hsg-btn--ghost" aria-label={who ? `Remove connection with ${who}` : `Remove connection ${i + 1}`} onClick={() => remove(i)}>Remove</button>
+              </div>
+              <Field id={`conn-char-${i}`} label="Character" value={e.character} max={MAX_CONN_CHARACTER} hint="The character you are asking." onChange={(v) => patch(i, { character: v })} />
+              {book.length ? (
+                <label className="fld" htmlFor={`conn-pick-${i}`}><span className="feat-k">Pick a book question (optional)</span>
+                  <select id={`conn-pick-${i}`} className="inp" value={book.includes(e.question) ? String(book.indexOf(e.question)) : ""} onChange={(ev) => { if (ev.target.value !== "") patch(i, { question: book[Number(ev.target.value)] }); }}>
+                    <option value="">Choose a book question…</option>
+                    {book.map((t, k) => <option key={k} value={k}>{t}</option>)}
+                  </select></label>
+              ) : null}
+              <Field id={`conn-q-${i}`} label="Question" area value={e.question} max={MAX_QUESTION} hint="The pick fills this in. You can change it, or write your own." onChange={(v) => patch(i, { question: v })} />
+              <Field id={`conn-a-${i}`} label="Their answer" area value={e.answer} max={MAX_ANSWER} onChange={(v) => patch(i, { answer: v })} />
+            </div></li>
+          );
+        })}
+      </ul>
+      <button type="button" id="conn-add" className="bbtn hsg-btn hsg-btn--hope" onClick={add} disabled={full} aria-describedby={full ? "conn-full" : undefined}>Add a connection</button>
+      {full ? <p className="sh-note" id="conn-full">That is the most connections one character can hold ({MAX_CONNECTIONS}).</p> : null}
       <HomebrewNotes c={c} set={set} />
     </>
   );
@@ -191,7 +229,7 @@ export function Review({ c, d, issues }: StepProps) {
     { step: "background", label: "Background", value: c.name.trim() || "Unnamed" },
     { step: "experiences", label: "Experiences", value: <span className="hsg-review-exp">{d.experiences.map((e, i) => <span key={i} style={{ display: "block" }}>{e.name || "(blank)"} {e.bonus >= 0 ? "+" : ""}{e.bonus}{e.description ? <small className="hsg-note" style={{ display: "block" }}>{e.description}</small> : null}</span>)}</span> },
     { step: "cards", label: "Domain cards", value: c.domainCardIds.map((i) => getCard(i)?.name).filter(Boolean).join(", ") || none },
-    { step: "connections", label: "Connections", value: c.connections.some((r) => r.a.trim()) ? "Answered" : "Left for the table" },
+    { step: "connections", label: "Connections", value: connectionsSummary(c.connections) ?? "Left for the table" },
   ];
   const errs = issues.filter((i) => i.level === "error"), warns = issues.filter((i) => i.level === "warn");
   const ok = isComplete(issues);

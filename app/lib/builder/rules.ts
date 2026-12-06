@@ -24,6 +24,9 @@ export const MAX_SAYING = 120; // Orderborne sayings
 export const MAX_LABEL = 90; // patron, companion, heritage name, spell focus
 export const MAX_SHORT = 60; // element, gold, own sphere of influence
 export const MAX_REPORT_NOTE = 500;
+export const MAX_CONN_CHARACTER = 90; // the character you ask
+/** The most connection entries: a ceiling that only protects the share link (see the L1C handoff for its measured length). */
+export const MAX_CONNECTIONS = 24;
 
 /** Warrior's Combat Training: ignores burden when equipping weapons; physical damage gains the level (Core p.48). */
 export const COMBAT_TRAINING = { classId: "warrior", featureId: "combat-training", src: core(48) } as const;

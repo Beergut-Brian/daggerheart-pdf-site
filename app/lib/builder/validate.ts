@@ -1,7 +1,7 @@
 /** Validation. Pure. Each rule has an id, a message and a page. Hard rules are errors, soft ones are warnings. */
 import { ancestryFeatures, derive } from "./derive";
 import { getTransformation, getArmor, getCard, getClass, getCommunity, getAncestry, getSubclass, getWeapon } from "./data";
-import { BARE_BONES, COMBAT_TRAINING, ELEMENTS, ELEMENT_SRC, MAX_EXPERIENCE_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, TRAITS } from "./rules";
+import { BARE_BONES, COMBAT_TRAINING, MAX_CONNECTIONS, ELEMENTS, ELEMENT_SRC, MAX_EXPERIENCE_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, TRAITS } from "./rules";
 import { core, hf } from "./cite";
 import type { Character, CustomEntry, Derived, Issue, Src } from "./types";
 import rules from "../../data/daggerheart/rules.json";
@@ -94,6 +94,9 @@ export function validate(c: Character): Issue[] {
     else if (new Set(ids).size !== ids.length) out.push(issue("V-CARDS", "error", "cards", "Pick each card once.", core(21)));
     else if (ids.length !== want) out.push(issue("V-CARDS", "error", "cards", `Pick ${want} level 1 domain cards (you have ${ids.length}).`, core(21)));
   }
+
+  // V-CONN: no fixed count, a ceiling only protects the share link
+  if (c.connections.length > MAX_CONNECTIONS) out.push(issue("V-CONN", "error", "connections", `Keep to ${MAX_CONNECTIONS} connections.`));
 
   // V-CHOICES
   const fc = c.featureChoices, str = (k: string) => (typeof fc[k] === "string" ? (fc[k] as string).trim() : "");

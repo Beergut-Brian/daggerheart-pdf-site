@@ -3,6 +3,7 @@ import type { ReactNode, Ref } from "react";
 import { ancestryFeatures } from "../../lib/builder/derive";
 import { getAncestry, getCard, getClass, getCommunity, getTransformation, getQuestions, getSubclass, getArmor } from "../../lib/builder/data";
 import { core } from "../../lib/builder/cite";
+import { groupConnections } from "../../lib/builder/connections";
 import { BARE_BONES, GOLD_SRC, TRAITS, TRAIT_VERBS } from "../../lib/builder/rules";
 import type { Character, Derived, Src } from "../../lib/builder/types";
 import { Sv } from "./BuilderRoot";
@@ -81,7 +82,8 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
   const heritage = [mx ? (mx.label.trim() || `${getAncestry(mx.first)?.name} / ${getAncestry(mx.second)?.name}`) : anc?.name, com?.name].filter(Boolean).join(" · ");
   const feats = ancestryFeatures(c);
   const q = getQuestions(c.classId);
-  const rows = (kind: "background" | "connections") => (q?.[kind] ?? []).map((text, i) => c[kind][i] ?? { q: text, a: "" });
+  const rows = (kind: "background") => (q?.[kind] ?? []).map((text, i) => c[kind][i] ?? { q: text, a: "" });
+  const conns = groupConnections(c.connections);
   const fc = c.featureChoices;
   const choices = Object.entries(CHOICE_LABELS).map(([k, l]) => [l, typeof fc[k] === "string" ? (fc[k] as string).trim() : ""] as const).filter(([, v]) => v);
   const stances = Array.isArray(fc.stances) ? (fc.stances as string[]).map((id) => sub?.stances?.find((s) => s.id === id)?.name ?? id) : [];
@@ -307,8 +309,13 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
           <Panel title={<>Background{q ? " · Short versions" : ""}</>} src={q?.src}>
             <ul className="hsg-qa qa">{rows("background").map((r, i) => <li key={i}><p className="hsg-qa__q q">{r.q}</p><p className={`hsg-qa__a a${r.a.trim() ? " hsg-is-filled" : " blank"}`}>{r.a.trim() || "Not answered yet"}</p></li>)}</ul>
           </Panel>
-          <Panel title="Connections" src={q?.src}>
-            <ul className="hsg-qa qa">{rows("connections").map((r, i) => <li key={i}><p className="hsg-qa__q q">{r.q}</p><p className={`hsg-qa__a a${r.a.trim() ? " hsg-is-filled" : " blank"}`}>{r.a.trim() || "Ask the party"}</p></li>)}</ul>
+          <Panel title="Connections" src={q?.src} className="hsg-conns">
+            {conns.length ? conns.map((g) => (
+              <div key={g.name} className="hsg-conn-group" data-testid="conn-group">
+                <h3 className="hsg-lbl hsg-lbl--hope hsg-conn-group__name">{g.name}</h3>
+                <ul className="hsg-qa qa">{g.entries.map((e, i) => <li key={i}><p className="hsg-qa__q q">{e.question.trim() || "No question written"}</p><p className={`hsg-qa__a a${e.answer.trim() ? " hsg-is-filled" : " blank"}`}>{e.answer.trim() || "Ask them"}</p></li>)}</ul>
+              </div>
+            )) : <ul className="hsg-qa qa">{(q?.connections ?? []).map((text, i) => <li key={i}><p className="hsg-qa__q q">{text}</p><p className="hsg-qa__a a blank">Ask the party</p></li>)}</ul>}
           </Panel>
         </div>
         {trans || c.description.trim() || notes.length ? (

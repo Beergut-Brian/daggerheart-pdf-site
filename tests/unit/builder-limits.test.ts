@@ -31,7 +31,7 @@ export const fullCharacter = (): Character => ({
   gold: fill(R.MAX_SHORT, "gold"), spellFocus: fill(R.MAX_LABEL, "tome"),
   experiences: [{ name: fill(R.MAX_EXPERIENCE_TEXT, "Royal"), description: fill(R.MAX_EXPERIENCE_DESCRIPTION, "meaning") }, { name: fill(R.MAX_EXPERIENCE_TEXT, "Mage"), description: fill(R.MAX_EXPERIENCE_DESCRIPTION, "story") }],
   background: [0, 1, 2].map((i) => ({ q: fill(R.MAX_QUESTION, `Question ${i}`), a: fill(R.MAX_ANSWER, "answer") })),
-  connections: [0, 1, 2].map((i) => ({ q: fill(R.MAX_QUESTION, `Link ${i}`), a: fill(R.MAX_ANSWER, "reply") })),
+  connections: [0, 1, 2].map((i) => ({ character: fill(R.MAX_CONN_CHARACTER, `Friend${i}`), question: fill(R.MAX_QUESTION, `Link ${i}`), answer: fill(R.MAX_ANSWER, "reply") })),
   customEntries: [0, 1, 2].map((i) => ({ id: `n${i}`, kind: "note" as const, text: fill(R.MAX_HOMEBREW_TEXT, `note${i}`), homebrew: true as const })),
 });
 
@@ -55,7 +55,7 @@ describe("old characters still load; a character at the new limits round-trips",
     const words = Array.from({ length: 400 }, () => Array.from({ length: 3 + Math.floor(rnd() * 7) }, () => "abcdefghijklmnopqrstuvwxyz"[Math.floor(rnd() * 26)]).join(""));
     const prose = (n: number) => { let t = ""; while (t.length < n) t += words[Math.floor(rnd() * words.length)] + " "; return t.slice(0, n).trimEnd().padEnd(n, "x"); };
     const letters = (n: number) => Array.from({ length: n }, () => "abcdefghijklmnopqrstuvwxyz"[Math.floor(rnd() * 26)]).join("");
-    const vary = (f: (n: number) => string): Character => { const c = fullCharacter(); return { ...c, name: f(R.MAX_NAME), description: f(R.MAX_DESCRIPTION), background: c.background.map(() => ({ q: f(R.MAX_QUESTION), a: f(R.MAX_ANSWER) })), connections: c.connections.map(() => ({ q: f(R.MAX_QUESTION), a: f(R.MAX_ANSWER) })), customEntries: c.customEntries.map((e) => ({ ...e, text: f(R.MAX_HOMEBREW_TEXT) })) }; };
+    const vary = (f: (n: number) => string): Character => { const c = fullCharacter(); return { ...c, name: f(R.MAX_NAME), description: f(R.MAX_DESCRIPTION), background: c.background.map(() => ({ q: f(R.MAX_QUESTION), a: f(R.MAX_ANSWER) })), connections: c.connections.map(() => ({ character: f(R.MAX_CONN_CHARACTER), question: f(R.MAX_QUESTION), answer: f(R.MAX_ANSWER) })), customEntries: c.customEntries.map((e) => ({ ...e, text: f(R.MAX_HOMEBREW_TEXT) })) }; };
     const len = async (c: Character) => `https://example.com/builder/sheet#s=${await packCharacter(c)}`.length;
     const quarter = (n: number) => prose(Math.round(n / 4));
     const lens = { marlowe: await len(marlowe()), proseAtAQuarterOfTheLimits: await len(vary(quarter)), repetitive: url.length, prose: await len(vary(prose)), randomLetters: await len(vary(letters)) };

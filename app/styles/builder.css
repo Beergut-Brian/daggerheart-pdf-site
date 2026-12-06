@@ -345,3 +345,8 @@
 .hsg-root .hsg-sum__traits .hsg-trait { padding: 7px 2px 6px; text-align: center; min-width: 0; }
 .hsg-root .hsg-sum__traits .hsg-trait .hsg-lbl { display: block; font-size: 9px; letter-spacing: 0.1em; }
 .hsg-root .hsg-sum__traits .hsg-trait b { font-size: 18px; margin: 2px 0 0; }
+
+/* Connections on the sheet: grouped by the character you ask */
+.hsg-root .hsg-conn-group { margin: 0 0 10px; break-inside: avoid; }
+.hsg-root .hsg-conn-group__name { margin: 6px 0 2px; overflow-wrap: anywhere; }
+@media print { .hsg-root .hsg-panel.hsg-conns { break-inside: auto; } .hsg-root .hsg-conn-group__name { color: #4a3a8c; } }

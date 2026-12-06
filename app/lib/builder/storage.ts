@@ -1,6 +1,6 @@
 /** Browser storage. Key dhb:characters:v1 holds a map of id to Character; dhb:last the last one opened. Nothing leaves the browser. */
-import { getTransformation, getAncestry, getArmor, getCard, getClass, getCommunity, getSubclass, getWeapon } from "./data";
-import { BARE_BONES } from "./rules";
+import { getQuestions, getTransformation, getAncestry, getArmor, getCard, getClass, getCommunity, getSubclass, getWeapon } from "./data";
+import { BARE_BONES, MAX_CONNECTIONS } from "./rules";
 import { newCharacter, newId } from "./character";
 import type { Character } from "./types";
 
@@ -23,12 +23,28 @@ function withExperiences(r: Record<string, unknown>): Record<string, unknown> {
   return { ...r, experiences: exps };
 }
 
+/** Older characters held three { q, a } connection rows. Each becomes an entry with no character name; a row with neither a question of the player's own nor an answer is skipped. */
+function withConnections(r: Record<string, unknown>): Record<string, unknown> {
+  if (!Array.isArray(r.connections)) return r;
+  const book = getQuestions(typeof r.classId === "string" ? r.classId : null)?.connections ?? [];
+  const out: unknown[] = [];
+  for (const e of r.connections) {
+    if (!e || typeof e !== "object") { out.push(e); continue; }
+    const x = e as Record<string, unknown>;
+    if (typeof x.question === "string" || typeof x.answer === "string" || typeof x.character === "string") { out.push({ character: typeof x.character === "string" ? x.character : "", question: typeof x.question === "string" ? x.question : "", answer: typeof x.answer === "string" ? x.answer : "" }); continue; } // already the new shape
+    const q = typeof x.q === "string" ? x.q : "", a = typeof x.a === "string" ? x.a : "";
+    if (!a.trim() && (!q.trim() || book.includes(q))) continue;
+    out.push({ character: "", question: q, answer: a });
+  }
+  return { ...r, connections: out };
+}
+
 /** Old schemas are upgraded here. Only schema 1 exists. */
 export function upgrade(raw: unknown): Character | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
   if (r.schema !== 1 || typeof r.id !== "string") return null;
-  return withExperiences(r) as unknown as Character;
+  return withConnections(withExperiences(r)) as unknown as Character;
 }
 
 /** Ids a character refers to that the rules data does not know. Used by import. */
@@ -97,13 +113,15 @@ function shapeOf(raw: Character): Character | null {
   const obj = (v: unknown) => !!v && typeof v === "object" && !Array.isArray(v);
   const strs = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x === "string");
   const qa = (v: unknown) => Array.isArray(v) && v.every((x) => obj(x) && typeof (x as { q: unknown }).q === "string" && typeof (x as { a: unknown }).a === "string");
+  const conn = (v: unknown) => Array.isArray(v) && v.every((x) => obj(x) && ["character", "question", "answer"].every((k) => typeof (x as Record<string, unknown>)[k] === "string"));
   const c = { ...base, ...raw } as Character;
   const str = ["name", "pronouns", "description", "spellFocus", "gold", "created", "updated", "dataVersion"] as const;
   if (str.some((k) => typeof c[k] !== "string")) return null;
   if (!obj(c.featureChoices) || !Object.values(c.featureChoices).every((v) => typeof v === "string" || strs(v))) return null;
   if (!obj(c.traits) || Object.keys(base.traits).some((k) => { const v = (c.traits as Record<string, unknown>)[k]; return v !== null && typeof v !== "number"; })) return null;
   if (c.transformationId !== undefined && c.transformationId !== null && typeof c.transformationId !== "string") return null;
-  if (!strs(c.adjectives) || !strs(c.domainCardIds) || !qa(c.background) || !qa(c.connections)) return null;
+  if (c.connections.length > MAX_CONNECTIONS) return null;
+  if (!strs(c.adjectives) || !strs(c.domainCardIds) || !qa(c.background) || !conn(c.connections)) return null;
   if (!Array.isArray(c.experiences) || c.experiences.length !== 2 || c.experiences.some((e) => !obj(e) || typeof e.name !== "string" || (e.description !== undefined && typeof e.description !== "string"))) return null;
   if (!Array.isArray(c.customEntries) || c.customEntries.some((e) => !obj(e) || typeof e.text !== "string")) return null;
   if (c.ancestry !== null && !(obj(c.ancestry) && ["single", "mixed"].includes((c.ancestry as { kind: string }).kind))) return null;

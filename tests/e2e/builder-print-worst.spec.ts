@@ -49,7 +49,7 @@ for (const limit of [false, true]) test(`print: the longest feature text of ever
       traits: { agility: 2, strength: 1, finesse: 1, instinct: 0, presence: 0, knowledge: -1 },
       primaryId: longPrim.id, secondaryId: longSec.id, armorId: longArm.id, potion: "health", classItem: 0, spellFocus: txt(60, "focus"), gold: "1 handful",
       experiences: [{ name: txt(40, "Experience"), description: txt(300, "what it means") }, { name: txt(40, "Another"), description: txt(300, "more meaning") }], domainCardIds: cs,
-      background: Array.from({ length: 3 }, (_, n) => ({ q: txt(160, `Question ${n}`), a: txt(400, "answer") })), connections: Array.from({ length: 3 }, (_, n) => ({ q: txt(160, `Link ${n}`), a: txt(400, "reply") })),
+      background: Array.from({ length: 3 }, (_, n) => ({ q: txt(160, `Question ${n}`), a: txt(400, "answer") })), connections: Array.from({ length: 3 }, (_, n) => ({ character: txt(90, `Friend${n}`), question: txt(240, `Link ${n}`), answer: txt(900, "reply") })),
       customEntries: Array.from({ length: limit ? 5 : 2 }, (_, n) => ({ id: `n${n}`, kind: "note", text: txt(80, `note${n}`), homebrew: true })).concat([{ id: "i1", kind: "item", text: txt(80, "item"), homebrew: true }]),
       dataVersion: "1.1.0",
     };
