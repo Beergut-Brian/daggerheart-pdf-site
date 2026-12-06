@@ -272,8 +272,12 @@
   .hsg-root .hsg-orb { background: none; border: 1.5px solid #1b1722; color: #1b1722; box-shadow: none; }
   .hsg-root .hsg-orb.hsg-is-on { background: #1b1722; color: #fff; box-shadow: none; }
   .hsg-root .hsg-hope { --hsg-fill: #fff; }
-  .hsg-root .hsg-cite, .hsg-root .hsg-cite--hf, .hsg-root .hsg-cite--ink, .hsg-root .hsg-cite--guide { border: 0; background: none; padding: 0; color: #4b4558; font-size: 8.5pt; }
-  .hsg-root .hsg-cite svg { display: none; }
+  /* print: the page label as plain text, no icon */
+  .hsg-root .hsg-cite, .hsg-root .hsg-cite--hf, .hsg-root .hsg-cite--ink, .hsg-root .hsg-cite--guide { width: auto; height: auto; color: #4b4558; font-size: 8.5pt; }
+  .hsg-root .hsg-cite::after { display: none; }
+  .hsg-root .hsg-cite__pill, .hsg-root .hsg-cite .hsg-cite__pill { position: static !important; max-width: none !important; height: auto; padding: 0; border: 0 !important; background: none !important; overflow: visible; outline: 0 !important; }
+  .hsg-root .hsg-cite__t { opacity: 1 !important; transition: none !important; }
+  .hsg-root .hsg-cite svg, .hsg-root .hsg-cite__mark { display: none; }
   .hsg-root .hsg-brew { color: #1b1722; border-color: #4b4558; }
   .hsg-root .hsg-dom { color: #1b1722; border-color: #8b8497; background: none; }
   .hsg-root .hsg-dom::before { background: #4b4558; }
@@ -298,15 +302,16 @@
 }
 
 /* ---------- 10. Tap targets: 44px without a bigger chip ---------- */
-.hsg-root .hsg-cite:not(.hsg-opt__head > .hsg-cite) { position: relative; }
-.hsg-root .hsg-cite::after { content: ""; position: absolute; inset: -9px -2px; }
+.hsg-root .hsg-cite::after { content: ""; position: absolute; inset: -11px; }
+/* chips at the right edge of a header or card open to the left, so they never leave the card */
+.hsg-root .hsg-opt__head > .hsg-cite .hsg-cite__pill, .hsg-root .hsg-ph .hsg-cite .hsg-cite__pill, .hsg-root .hsg-page__top .hsg-cite .hsg-cite__pill, .hsg-root .hsg-sub__in > .hsg-cite .hsg-cite__pill,
+.hsg-root .hsg-reason > .hsg-cite .hsg-cite__pill, .hsg-root .hsg-dcard__foot .hsg-cite .hsg-cite__pill { left: auto; right: 0; flex-direction: row-reverse; }
 .hsg-root .hsg-sum__toggle { width: 44px; height: 44px; }
 .hsg-root .hsg-whybtn { min-height: 44px; min-width: 44px; justify-content: flex-end; }
 .hsg-root .hsg-opt__toggle { min-height: 44px; }
 
 /* L1C: class guide chip (a label, not a link), suggested trait values, tide token track */
 .hsg-root .hsg-cite--guide { cursor: default; }
-.hsg-root .hsg-cite--guide:hover { background: rgba(242,198,109,.06); border-color: inherit; transform: none; }
 .hsg-root .hsg-sug { list-style: none; display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; border: 1px solid var(--hsg-line, rgba(242,198,109,.35)); border-radius: 6px; min-height: 36px; }
 .hsg-root .hsg-sug b { font-family: var(--hsg-display, inherit); font-size: 1.1em; }
 .hsg-root .tide { flex-wrap: wrap; gap: 8px; align-items: center; }

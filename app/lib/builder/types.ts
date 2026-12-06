@@ -66,7 +66,7 @@ export interface Character {
   dataVersion: string;
 }
 
-export interface Cite { label: string; href: string; aria: string }
+export interface Cite { label: string; href: string; aria: string; title: string }
 export interface WhyRow { label: string; value: string; src?: Src }
 export interface WeaponView { rec: WeaponRec | null; name: string; trait: Trait | null; traitNote?: string; damage: string; range: string; hands: number; src: Src }
 export interface Derived {

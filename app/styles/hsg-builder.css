@@ -111,21 +111,35 @@
 /* --------------------------------------------------------------------------
    4. CITE CHIP, HOMEBREW TAG, DOMAIN CHIP
    -------------------------------------------------------------------------- */
+/* The chip at rest is a small book icon in the muted colour, a 22px box that sits inline with body text. On hover (pointers that hover) and on
+   keyboard focus the pill opens over what is next to it (the box keeps its size, so nothing moves) and shows "Core p.46". */
 .hsg-cite{
-  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;
-  font:500 11.5px/1 var(--hsg-font-body);letter-spacing:.06em;font-variant-numeric:tabular-nums;
-  color:var(--hsg-hope-hi);padding:7px 9px;border:1px solid rgba(242,198,109,.38);border-radius:var(--hsg-radius);
-  background:rgba(242,198,109,.06);transition:background .2s,border-color .2s,transform .2s;
+  position:relative;z-index:1;display:inline-block;flex:none;width:22px;height:22px;vertical-align:middle;white-space:nowrap;text-decoration:none;
+  font:500 11.5px/1 var(--hsg-font-body);letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--hsg-muted);
 }
-.hsg-cite svg{width:11px;height:11px;flex:none}
-.hsg-cite:hover{background:rgba(242,198,109,.16);border-color:var(--hsg-hope);transform:translateY(-1px)}
-.hsg-cite.hsg-is-focus{outline:2px solid var(--hsg-focus);outline-offset:3px}   /* static demo of :focus-visible */
-/* Hope & Fear book: lilac, with a moon */
-.hsg-cite--hf{color:var(--hsg-fear-hi);border-color:rgba(184,166,247,.5);background:rgba(184,166,247,.08)}
-.hsg-cite--hf:hover{background:rgba(184,166,247,.18);border-color:var(--hsg-fear)}
+.hsg-cite__pill{
+  position:absolute;left:0;top:0;height:22px;max-width:22px;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:0 4px;overflow:hidden;
+  border:1px solid transparent;border-radius:var(--hsg-radius);background:transparent;z-index:1;transition:max-width .22s ease,background .2s,border-color .2s,color .2s;
+}
+.hsg-cite svg{width:14px;height:14px;flex:none}
+.hsg-cite__t{opacity:0;transition:opacity .15s ease}
+.hsg-cite__mark{width:5px;height:5px;border-radius:50%;background:var(--hsg-fear);flex:none;margin-left:-3px;align-self:flex-start;margin-top:3px}
+.hsg-cite:focus-visible{outline:2px solid var(--hsg-focus);outline-offset:2px;border-radius:var(--hsg-radius)}
+.hsg-cite:focus-visible .hsg-cite__pill,.hsg-cite--guide:focus-visible .hsg-cite__pill{max-width:160px;background:var(--hsg-surface);border-color:rgba(242,198,109,.5);color:var(--hsg-hope-hi)}
+.hsg-cite:focus-visible .hsg-cite__t{opacity:1}
+@media (hover:hover){
+  .hsg-cite:hover .hsg-cite__pill{max-width:160px;background:var(--hsg-surface);border-color:rgba(242,198,109,.5);color:var(--hsg-hope-hi)}
+  .hsg-cite:hover .hsg-cite__t{opacity:1}
+}
+/* Hope & Fear book: lilac icon with a small dot */
+.hsg-cite--hf{color:var(--hsg-fear)}
+.hsg-cite--hf:focus-visible .hsg-cite__pill{background:var(--hsg-surface);border-color:rgba(184,166,247,.6);color:var(--hsg-fear-hi)}
+@media (hover:hover){ .hsg-cite--hf:hover .hsg-cite__pill{background:var(--hsg-surface);border-color:rgba(184,166,247,.6);color:var(--hsg-fear-hi)} }
 /* on parchment (domain cards) */
-.hsg-cite--ink{color:#3a2a08;border-color:#b98d3a;background:rgba(185,141,58,.12)}
-.hsg-cite--ink:hover{background:rgba(185,141,58,.26);border-color:#8a6520}
+.hsg-cite--ink{color:#5a430f}
+.hsg-cite--ink:focus-visible .hsg-cite__pill{background:#fbf6ea;border-color:#b98d3a;color:#3a2a08}
+@media (hover:hover){ .hsg-cite--ink:hover .hsg-cite__pill{background:#fbf6ea;border-color:#b98d3a;color:#3a2a08} }
+@media (prefers-reduced-motion:reduce){ .hsg-cite__pill,.hsg-cite__t{transition:none} }
 
 .hsg-brew{
   display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:500 10.5px/1 var(--hsg-font-body);letter-spacing:.16em;

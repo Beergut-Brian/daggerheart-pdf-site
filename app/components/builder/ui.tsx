@@ -9,14 +9,20 @@ import { Sv } from "./BuilderRoot";
 export const Ext = () => <Sv id="i-ext" />;
 export const Chevron = ({ up }: { up?: boolean }) => <Sv id="i-chev" className={up ? "hsg-flip" : undefined} />;
 
-/** Cite chip: "Core p.36" links the reader at the pdf page, in a new tab. Hope & Fear chips are lilac with a moon. */
+/** Cite chip: at rest a small book icon; on hover or keyboard focus it opens over the text to "Core p.36". Links the reader at the pdf page, in a new tab. Hope & Fear chips are lilac with a dot. */
 export function Cite({ src, ink }: { src: Src; ink?: boolean }) {
   const c = citeOf(src), hf = src.book === "hope-and-fear";
-  return <a className={`cite hsg-cite${hf ? " hsg-cite--hf" : ""}${ink ? " hsg-cite--ink" : ""}`} href={c.href} target="_blank" rel="noopener" aria-label={c.aria} data-cite={c.href}>{hf ? <Sv id="i-moon" /> : null}{c.label}<Ext /></a>;
+  return (
+    <a className={`cite hsg-cite${hf ? " hsg-cite--hf" : ""}${ink ? " hsg-cite--ink" : ""}`} href={c.href} target="_blank" rel="noopener" aria-label={c.aria} title={c.title} data-cite={c.href}>
+      <span className="hsg-cite__pill"><Sv id="i-book" />{hf ? <i className="hsg-cite__mark" aria-hidden="true" /> : null}<span className="hsg-cite__t">{c.label}</span></span>
+    </a>
+  );
 }
 
 /** "Class guide p.2": the official class guide PDF has no reader page here, so the chip is a label, not a link. */
-export const GuideCite = ({ src }: { src: GuideSrc }) => <span className="cite hsg-cite hsg-cite--guide" data-cite-guide={src.pdf}>{src.guide} p.{src.pdf}</span>;
+export const GuideCite = ({ src }: { src: GuideSrc }) => (
+  <span className="cite hsg-cite hsg-cite--guide" data-cite-guide={src.pdf} title={`${src.guide} page ${src.pdf}`}><span className="hsg-cite__pill"><Sv id="i-book" /><span className="hsg-cite__t">{src.guide} p.{src.pdf}</span></span></span>
+);
 
 export const BookTag = ({ book }: { book?: string }) => (book === "hope-and-fear" ? <span className="book-tag hsg-lbl hsg-lbl--fear">H&amp;F</span> : null);
 export const Flag = () => <span className="hsg-flag" aria-hidden="true"><Sv id="i-check" /> Chosen</span>;
