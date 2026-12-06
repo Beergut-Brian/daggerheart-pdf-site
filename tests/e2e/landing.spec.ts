@@ -24,6 +24,19 @@ test.describe("landing /", () => {
     await expect(page).toHaveURL(/\/resources$/);
   });
 
+  test("without WebGL 2 the Preview button explains instead of opening /table", async ({ page }) => {
+    await page.addInitScript(() => {
+      const get = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+        return type === "webgl2" ? null : (get as (...a: unknown[]) => unknown).call(this, type, ...rest);
+      } as typeof get;
+    });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Preview the new version" }).click();
+    await expect(page.getByRole("dialog")).toContainText("WebGL 2");
+    await expect(page).toHaveURL(/\/$/);
+  });
+
   test("nav shows the salt shaker logo left of the wordmark", async ({ page }) => {
     await page.goto("/");
     const logo = page.locator(".site-nav img.mark");
