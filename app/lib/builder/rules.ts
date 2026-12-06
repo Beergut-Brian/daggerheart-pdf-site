@@ -11,8 +11,18 @@ export const TRAIT_VERBS: Record<Trait, string> = {
 };
 export const GOLD_UNITS = "10 handfuls make a bag, 10 bags make a chest" as const;
 export const GOLD_SRC = core(104);
-export const MAX_EXPERIENCE_TEXT = 40;
-export const MAX_HOMEBREW_TEXT = 80;
+/** Free-text limits (characters), all in one place. Raised by about half after Kaden's feedback (Dec 5); older saves, links and files with shorter text still load. */
+export const MAX_NAME = 90;
+export const MAX_PRONOUNS = 45;
+export const MAX_DESCRIPTION = 900;
+export const MAX_ANSWER = 900; // background answers and connections
+export const MAX_QUESTION = 240; // your own background or connection question
+export const MAX_EXPERIENCE_TEXT = 60;
+export const MAX_HOMEBREW_TEXT = 120; // homebrew notes and items
+export const MAX_SAYING = 120; // Orderborne sayings
+export const MAX_LABEL = 90; // patron, companion, heritage name, spell focus
+export const MAX_SHORT = 60; // element, gold, own sphere of influence
+export const MAX_REPORT_NOTE = 500;
 
 /** Warrior's Combat Training: ignores burden when equipping weapons; physical damage gains the level (Core p.48). */
 export const COMBAT_TRAINING = { classId: "warrior", featureId: "combat-training", src: core(48) } as const;

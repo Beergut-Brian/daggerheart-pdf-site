@@ -1,3 +1,4 @@
+import { MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT } from "../../app/lib/builder/rules";
 import { describe, expect, it } from "vitest";
 import { homebrewIssues, isComplete, mixedPairError, validate } from "../../app/lib/builder/validate";
 import { derive } from "../../app/lib/builder/derive";
@@ -52,7 +53,7 @@ describe("V-EXP", () => {
   it("fail: empty, same, too long", () => {
     expect(ids(m({ experiences: [{ text: "" }, { text: "a" }] }))).toContain("V-EXP");
     expect(ids(m({ experiences: [{ text: "Same" }, { text: "same" }] }))).toContain("V-EXP");
-    expect(ids(m({ experiences: [{ text: "x".repeat(41) }, { text: "a" }] }))).toContain("V-EXP");
+    expect(ids(m({ experiences: [{ text: "x".repeat(MAX_EXPERIENCE_TEXT + 1) }, { text: "a" }] }))).toContain("V-EXP");
   });
   it("fail: Clank without a +1 pick; pass with one", () => {
     const c = m({ ancestry: { kind: "single", id: "clank" } }); expect(ids(c)).toContain("V-EXP");
@@ -99,10 +100,10 @@ describe("V-CAPS", () => {
 describe("V-HB-1 / V-HB-2", () => {
   const e = (text: string, homebrew: unknown = true) => [{ id: "a", kind: "note", text, homebrew } as never];
   it("pass", () => expect(homebrewIssues(e("Mother's star chart"))).toEqual([]));
-  it("fail: over 80 characters, link, markup", () => {
-    expect(homebrewIssues(e("x".repeat(81))).map((i) => i.id)).toEqual(["V-HB-1"]);
+  it("fail: over the homebrew limit, link, markup", () => {
+    expect(homebrewIssues(e("x".repeat(MAX_HOMEBREW_TEXT + 1))).map((i) => i.id)).toEqual(["V-HB-1"]);
     expect(homebrewIssues(e("see https://x.test"))).toHaveLength(1); expect(homebrewIssues(e("<b>hi</b>"))).toHaveLength(1); expect(homebrewIssues(e("**bold**"))).toHaveLength(1);
   });
   it("V-HB-2: an entry without the flag", () => expect(homebrewIssues(e("ok", false)).map((i) => i.id)).toContain("V-HB-2"));
-  it("homebrew never blocks nothing in book steps: validate reports it on its own step only", () => expect(ids(m({ customEntries: e("x".repeat(81)) }))).toContain("V-HB-1"));
+  it("homebrew never blocks nothing in book steps: validate reports it on its own step only", () => expect(ids(m({ customEntries: e("x".repeat(MAX_HOMEBREW_TEXT + 1)) }))).toContain("V-HB-1"));
 });

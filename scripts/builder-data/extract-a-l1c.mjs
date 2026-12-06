@@ -2,10 +2,8 @@
 // Usage: node scripts/builder-data/extract-a-l1c.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { createRequire } from 'node:module';
 import { ROOT, WORK, loadBook, slug, writeJson } from './lib.mjs';
 
-const require = createRequire(path.join(ROOT, 'package.json'));
 const OUT = path.join(WORK, 'a-l1c');
 
 // ---- community adjectives: the "<Name> are often a, b, c, d, e, and f." sentence on each community page
@@ -25,7 +23,6 @@ writeJson(path.join(OUT, 'adjectives.json'), adjectives);
 // ---- class guide: pdf.js text of the class guide PDF
 const { getDocument } = await import(path.join(ROOT, 'node_modules/pdfjs-dist/legacy/build/pdf.mjs'));
 const doc = await getDocument({ data: new Uint8Array(fs.readFileSync(path.join(ROOT, '..', 'sources', 'class-guides-aug2026.pdf'))) }).promise;
-const traitNames = ['agility', 'strength', 'finesse', 'instinct', 'presence', 'knowledge'];
 const rows = [];
 for (let n = 1; n <= doc.numPages; n++) {
   const tc = await (await doc.getPage(n)).getTextContent();

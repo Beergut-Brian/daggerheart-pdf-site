@@ -318,3 +318,19 @@
 .hsg-root .hsg-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; align-items: start; }
 .hsg-root .hsg-extras > * { margin: 0; }
 @media print { .hsg-root .tide small { display: none; } .hsg-root .hsg-extras { grid-template-columns: 1.15fr 1fr; gap: 0.08in; margin-top: 0.04in; } .hsg-root .hsg-extras > .hsg-panel { padding: 0.05in 0.07in; } .hsg-root .hsg-extras .hsg-txt { font-size: 9pt; line-height: 1.25; } .hsg-root .hsg-extras > :only-child { grid-column: 1 / -1; } }
+
+/* Limits (Dec 5): long text wraps everywhere on the sheet and in the editor, on screen and in print */
+.hsg-root .hsg-sheet, .hsg-root .hsg-layout__main { overflow-wrap: anywhere; }
+.hsg-root .hsg-sheet :is(.hsg-panel, .hsg-col, .hsg-qa li, .hsg-qa__q, .hsg-qa__a, dd, dt, .hsg-rows li, .hsg-rows__nm, .hsg-title__name, .hsg-title__fields > div, .hsg-trans, .hsg-extras > *) { min-width: 0; overflow-wrap: anywhere; }
+.hsg-root .hsg-title__name { max-width: 100%; word-break: break-word; }
+.hsg-root .hsg-qa__a, .hsg-root .hsg-qa__q { white-space: pre-wrap; }
+.hsg-root .hsg-opt__txt, .hsg-root .hsg-opt__name, .hsg-root .hsg-opt__meta { min-width: 0; overflow-wrap: anywhere; }
+@media print { .hsg-root .hsg-title__name { font-size: 24pt; } .hsg-root .hsg-qa li { break-inside: avoid; } }
+/* five open loadout slots wrap on a narrow screen instead of pushing the sheet sideways */
+.hsg-root .hsg-ghosts__row { flex-wrap: wrap; justify-content: center; }
+.hsg-root .hsg-ghosts, .hsg-root .hsg-deck { min-width: 0; max-width: 100%; }
+@media (max-width: 480px) { .hsg-root .hsg-ghost { width: 52px; min-height: 76px; } }
+/* a long name steps down so ninety characters stay a title, not a wall */
+.hsg-root .hsg-title__name--long { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; }
+.hsg-root .hsg-title__name--xlong { font-size: clamp(22px, 3.6vw, 32px); line-height: 1.15; }
+@media print { .hsg-root .hsg-title__name--long, .hsg-root .hsg-title__name--xlong { font-size: 18pt; } }

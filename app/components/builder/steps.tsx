@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ancestryFeatures } from "../../lib/builder/derive";
 import { ANCESTRIES, CLASSES, COMMUNITIES, ARMORS, TRANSFORMATIONS, adjectiveForRoll, adjectivesOf, getSuggested, getAncestry, getClass, getCommunity, getSubclass, subclassesOf, tier1Weapons, WEAPONS } from "../../lib/builder/data";
 import { core, hf } from "../../lib/builder/cite";
-import { COMBAT_TRAINING, ELEMENTS, ELEMENT_SRC, GOLD_SRC, GOLD_UNITS, MAX_HOMEBREW_TEXT, TRAITS, TRAIT_VERBS } from "../../lib/builder/rules";
+import { COMBAT_TRAINING, ELEMENTS, ELEMENT_SRC, GOLD_SRC, GOLD_UNITS, MAX_HOMEBREW_TEXT, MAX_LABEL, MAX_SAYING, MAX_SHORT, TRAITS, TRAIT_VERBS } from "../../lib/builder/rules";
 import { homebrewIssues, type StepId } from "../../lib/builder/validate";
 import type { AncestryRec, Character, Derived, Issue, Trait, WeaponRec } from "../../lib/builder/types";
 import { Brew, Cite, GuideCite, Flag, Row, Errors, Feat, FeatRow, Group, GroupLabel, Intro, Opt, Reading, SIGILS, Sub, SubGroup, tabFor, BookTag } from "./ui";
@@ -90,11 +90,11 @@ function SubDetails({ sub, c, setFc, str }: { sub: NonNullable<ReturnType<typeof
       {cls.id === "warlock" ? (
         <>
           <Feat k="Your patron"><FeatRow text={`Name your patron and settle its sphere of influence. You start with ${cls.patron?.startingFavor ?? 3} Favor and a ${cls.patron?.patronDie ?? "d6"} Patron Die.`} src={cls.classFeatures[0].src} /></Feat>
-          <Field id="patron-name" label="Patron's name" value={str("patron-name")} onChange={(v) => setFc("patron-name", v)} max={60} />
+          <Field id="patron-name" label="Patron's name" value={str("patron-name")} onChange={(v) => setFc("patron-name", v)} max={MAX_LABEL} />
           <label className="fld" htmlFor="patron-sphere"><span className="feat-k">Sphere of influence</span>
             <select id="patron-sphere" className="inp" value={(cls.patron?.spheres ?? []).includes(str("patron-sphere")) ? str("patron-sphere") : str("patron-sphere") ? "__custom" : ""} onChange={(e) => setFc("patron-sphere", e.target.value === "__custom" ? " " : e.target.value)}>
               <option value="">Choose…</option>{(cls.patron?.spheres ?? []).map((s) => <option key={s} value={s}>{s}</option>)}<option value="__custom">Write my own</option></select></label>
-          {str("patron-sphere") && !(cls.patron?.spheres ?? []).includes(str("patron-sphere")) ? <Field id="patron-sphere-own" label="Your own sphere" value={str("patron-sphere").trim()} onChange={(v) => setFc("patron-sphere", v || " ")} max={40} /> : null}
+          {str("patron-sphere") && !(cls.patron?.spheres ?? []).includes(str("patron-sphere")) ? <Field id="patron-sphere-own" label="Your own sphere" value={str("patron-sphere").trim()} onChange={(v) => setFc("patron-sphere", v || " ")} max={MAX_SHORT} /> : null}
         </>
       ) : null}
       {sub.stanceChoice && sub.stances ? (
@@ -108,8 +108,8 @@ function SubDetails({ sub, c, setFc, str }: { sub: NonNullable<ReturnType<typeof
       {sub.id === "beastbound" ? (
         <>
           <Feat k="Your companion"><FeatRow text="Note your companion's name and kind. The full companion sheet comes with level-up." src={sub.src} /></Feat>
-          <Field id="comp-name" label="Companion's name" value={str("companion-name")} onChange={(v) => setFc("companion-name", v)} max={60} />
-          <Field id="comp-kind" label="Companion's kind" value={str("companion-kind")} onChange={(v) => setFc("companion-kind", v)} max={60} />
+          <Field id="comp-name" label="Companion's name" value={str("companion-name")} onChange={(v) => setFc("companion-name", v)} max={MAX_LABEL} />
+          <Field id="comp-kind" label="Companion's kind" value={str("companion-kind")} onChange={(v) => setFc("companion-kind", v)} max={MAX_LABEL} />
           <Reading id="DHB15" />
         </>
       ) : null}
@@ -154,7 +154,7 @@ export function StepHeritage({ c, set }: StepProps) {
           </Group></div>
       )) : (
         <div className="hsg-formcard hsg-cut">
-          <Field id="mix-label" label="Your heritage's name" value={mx?.label ?? ""} max={60} hint="For example a hyphenated pair, or a name of your own."
+          <Field id="mix-label" label="Your heritage's name" value={mx?.label ?? ""} max={MAX_LABEL} hint="For example a hyphenated pair, or a name of your own."
             onChange={(v) => set((x) => ({ ...x, ancestry: { kind: "mixed", label: v, first: mx?.first ?? "", second: mx?.second ?? "" } }))} />
           {(["first", "second"] as const).map((slot, i) => {
             const rec = getAncestry(mx?.[slot]);
@@ -172,7 +172,7 @@ export function StepHeritage({ c, set }: StepProps) {
           <Reading id="DHB14" />
         </div>
       )}
-      {hasBreath ? <Field id="drakona-el" label="Elemental Breath: your element" value={str("drakona-element")} onChange={(v) => setFc("drakona-element", v)} max={30} /> : null}
+      {hasBreath ? <Field id="drakona-el" label="Elemental Breath: your element" value={str("drakona-element")} onChange={(v) => setFc("drakona-element", v)} max={MAX_SHORT} /> : null}
       {feats.some((f) => f.id === "purposeful-design") ? <p className="sh-note">Clank: you choose which Experience gets the extra +1 in the Experiences step.</p> : null}
 
       <GroupLabel>Community</GroupLabel>
@@ -183,7 +183,7 @@ export function StepHeritage({ c, set }: StepProps) {
             {k.id === "orderborne" ? (
               <div className="feat"><span className="feat-k">Your three sayings</span>
                 {[0, 1, 2].map((i) => (
-                  <input key={i} className="inp" aria-label={`Saying ${i + 1}`} type="text" maxLength={80} value={sayings[i] ?? ""} onChange={(e) => { const n = [...sayings, "", "", ""].slice(0, 3); n[i] = e.target.value; setFc("orderborne-sayings", n); }} />))}</div>
+                  <input key={i} className="inp" aria-label={`Saying ${i + 1}`} type="text" maxLength={MAX_SAYING} value={sayings[i] ?? ""} onChange={(e) => { const n = [...sayings, "", "", ""].slice(0, 3); n[i] = e.target.value; setFc("orderborne-sayings", n); }} />))}</div>
             ) : null}
             {k.id === "wanderborne" ? <p className="sh-note">A Nomadic Pack is added to your inventory.</p> : null}
           </Opt>
@@ -433,10 +433,10 @@ export function StepEquipment({ c, set, d }: StepProps) {
       <div className="hsg-formcard hsg-cut">
         <FeatRow text="A torch, 50 feet of rope, basic supplies and a handful of gold." src={core(19)} />
         {c.communityId === "wanderborne" ? <FeatRow name="Nomadic Pack" text="From your community." src={getCommunity("wanderborne")!.feature.src} /> : null}
-        <Field id="gold" label="Gold" value={c.gold} max={40} onChange={(v) => set((x) => ({ ...x, gold: v }))} hint={`The book gives no number for the handful, so write what you have. ${GOLD_UNITS}.`} />
+        <Field id="gold" label="Gold" value={c.gold} max={MAX_SHORT} onChange={(v) => set((x) => ({ ...x, gold: v }))} hint={`The book gives no number for the handful, so write what you have. ${GOLD_UNITS}.`} />
         <Reading id="DHB17" />
         <p className="sh-note">Gold units: <Cite src={GOLD_SRC} /></p>
-        <Field id="focus" label="What you carry your spells in (optional)" value={c.spellFocus} max={60} onChange={(v) => set((x) => ({ ...x, spellFocus: v }))} />
+        <Field id="focus" label="What you carry your spells in (optional)" value={c.spellFocus} max={MAX_LABEL} onChange={(v) => set((x) => ({ ...x, spellFocus: v }))} />
       </div>
 
       <GroupLabel>Homebrew item (optional)</GroupLabel>

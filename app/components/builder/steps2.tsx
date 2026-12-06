@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ancestryFeatures } from "../../lib/builder/derive";
 import { CARDS, getTransformation, getAncestry, getArmor, getCard, getClass, getCommunity, getQuestions, getSubclass, getWeapon } from "../../lib/builder/data";
 import { core } from "../../lib/builder/cite";
-import { MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, READINGS } from "../../lib/builder/rules";
+import { MAX_ANSWER, MAX_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, MAX_NAME, MAX_PRONOUNS, MAX_QUESTION, READINGS } from "../../lib/builder/rules";
 import { homebrewIssues, isComplete, type StepId } from "../../lib/builder/validate";
 import type { Character, Issue } from "../../lib/builder/types";
 import { Brew, Check, Cite, Errors, FeatRow, GroupLabel, Intro, Reading, Reason, Row, Sub, SubGroup } from "./ui";
@@ -59,9 +59,9 @@ function QaList({ c, set, kind }: { c: Character; set: StepProps["set"]; kind: "
         const r = row(c, i), mine = own.includes(i);
         return (
           <li key={i} className="hsg-formcard hsg-cut"><div className="hsg-opt__stack">
-            {mine ? <Field id={`${kind}-q${i}`} label={`Your own question ${i + 1}`} value={r.q} max={160} onChange={(v) => patch(i, { q: v })} />
+            {mine ? <Field id={`${kind}-q${i}`} label={`Your own question ${i + 1}`} value={r.q} max={MAX_QUESTION} onChange={(v) => patch(i, { q: v })} />
               : <p className="ftext" id={`${kind}-ql${i}`}>{q}</p>}
-            <Field id={`${kind}-a${i}`} label={mine ? "Your answer" : `Your answer to question ${i + 1}`} area value={r.a} max={400} onChange={(v) => patch(i, { a: v })} />
+            <Field id={`${kind}-a${i}`} label={mine ? "Your answer" : `Your answer to question ${i + 1}`} area value={r.a} max={MAX_ANSWER} onChange={(v) => patch(i, { a: v })} />
             <button type="button" className="linkish" onClick={() => { if (mine) { patch(i, { q }); setOwn(own.filter((n) => n !== i)); } else setOwn([...own, i]); }}>
               {mine ? `Use the book's question ${i + 1}` : `Write my own question ${i + 1}`}</button>
           </div></li>
@@ -77,9 +77,9 @@ export function StepBackground({ c, set }: StepProps) {
   return (
     <>
       <Intro eyebrow="Who you are" title="Background">Say who your character is. Everything here is optional, and you can come back to it. <Cite src={core(19)} /></Intro>
-      <Field id="name" label="Name" value={c.name} max={60} onChange={(v) => set((x) => ({ ...x, name: v }))} />
-      <Field id="pronouns" label="Pronouns" value={c.pronouns} max={30} onChange={(v) => set((x) => ({ ...x, pronouns: v }))} />
-      <Field id="description" label="Description" area value={c.description} max={300} onChange={(v) => set((x) => ({ ...x, description: v }))} />
+      <Field id="name" label="Name" value={c.name} max={MAX_NAME} onChange={(v) => set((x) => ({ ...x, name: v }))} />
+      <Field id="pronouns" label="Pronouns" value={c.pronouns} max={MAX_PRONOUNS} onChange={(v) => set((x) => ({ ...x, pronouns: v }))} />
+      <Field id="description" label="Description" area value={c.description} max={MAX_DESCRIPTION} onChange={(v) => set((x) => ({ ...x, description: v }))} />
       <GroupLabel>Background questions {q ? <Cite src={q.src} /> : null}</GroupLabel>
       <p className="sh-note">Your class suggests these. Answer in a few words, or swap a question for your own.</p>
       <QaList c={c} set={set} kind="background" />

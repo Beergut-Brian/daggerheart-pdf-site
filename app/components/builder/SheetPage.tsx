@@ -1,4 +1,5 @@
 "use client";
+import { MAX_REPORT_NOTE } from "../../lib/builder/rules";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -96,7 +97,7 @@ export default function SheetPage() {
         <details className="report">
           <summary className="linkish">Something wrong? Copy a report</summary>
           <label className="fld" htmlFor="report-note"><span className="feat-k hsg-lbl">What looks wrong (optional)</span>
-            <textarea id="report-note" className="inp ta" rows={3} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} /></label>
+            <textarea id="report-note" className="inp ta" rows={3} maxLength={MAX_REPORT_NOTE} value={note} onChange={(e) => setNote(e.target.value)} /></label>
           <p className="sh-note hsg-note">The report has the rules data version, the numbers shown and the book pages to check. It leaves out your homebrew text, your name and your answers.</p>
           <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => void onReport()}>Copy report</button>
         </details>

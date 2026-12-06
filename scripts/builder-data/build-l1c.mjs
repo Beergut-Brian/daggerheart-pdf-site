@@ -11,7 +11,7 @@ const B = (f) => readJson(path.join(WORK, 'b-l1c', f));
 const res = readJson(path.join(ROOT, 'scripts/builder-data/resolutions-l1c.json')); // { "<key>": { value, why } }
 const diffs = [];
 const unresolved = [];
-const cmp = (key, a, b, store) => {
+const cmp = (key, a, b) => {
   const same = JSON.stringify(a) === JSON.stringify(b);
   if (same) return b;
   const r = res[key];

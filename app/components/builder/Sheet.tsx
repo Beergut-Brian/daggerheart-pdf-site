@@ -140,7 +140,7 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
             <path d="M70 30a40 40 0 0 1 0 80z" fill="rgba(109,84,216,.22)" />
             <g fill="none" stroke="#ffe6ac" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"><path d="M70 40l6 24 24 6-24 6-6 24-6-24-24-6 24-6z" /><circle cx="70" cy="70" r="4.5" /></g>
           </svg>
-          <h1 className="hsg-title__name" ref={h1Ref} tabIndex={-1} data-f="name">{title}</h1>
+          <h1 className={`hsg-title__name${title.length > 56 ? " hsg-title__name--xlong" : title.length > 28 ? " hsg-title__name--long" : ""}`} ref={h1Ref} tabIndex={-1} data-f="name">{title}</h1>
           <p className="hsg-title__class"><b>{cls?.name ?? "No class"}</b> {cls ? cls.domains.map((dm) => <Dom key={dm} d={dm} sm={false} />) : null}</p>
           <div className="hsg-orn" aria-hidden="true"><Sv id="duo" /></div>
           <dl className="hsg-title__fields">
