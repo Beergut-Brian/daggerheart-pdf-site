@@ -20,7 +20,7 @@ function lastSent(): number | null { try { const n = Number(sessionStorage.getIt
 /** One page for everyone: a new email gets an account with its first code. */
 export default function SignInForm({ next, reason }: { next: string; reason?: string }) {
   const router = useRouter();
-  const target = safeNext(next);
+  const target = safeNext(next, "/");
   const siteKey = turnstileSiteKey();
   // undefined on the server and during hydration, then the real client (or null when accounts are off)
   const client = useSyncExternalStore(noSubscribe, browserClient, () => undefined);
@@ -57,7 +57,7 @@ export default function SignInForm({ next, reason }: { next: string; reason?: st
       <div className="acct-box">
         <p className="hsg-txt" role="status">You are signed in as <b>{who}</b>.</p>
         <p className="acct-row">
-          <Link className="bbtn hsg-btn hsg-btn--hope" href={target}>Back to the builder</Link>
+          <Link className="bbtn hsg-btn hsg-btn--hope" href={target}>Continue</Link>
           <button type="button" className="bbtn hsg-btn hsg-btn--quiet" onClick={async () => { await client.auth.signOut(); setWho(null); router.refresh(); }}>Sign out</button>
         </p>
       </div>
@@ -111,7 +111,7 @@ export default function SignInForm({ next, reason }: { next: string; reason?: st
           </p>
         </form>
       )}
-      <p className="sh-note">Signing in is optional. Without it the builder keeps your characters in this browser, as before.</p>
+      <p className="sh-note">Signing in is optional: you can read everything without it. The builder keeps your characters in this browser, as before.</p>
     </div>
   );
 }

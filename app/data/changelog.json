@@ -1,0 +1,219 @@
+[
+  {
+    "slug": "2026-12-06-a-new-look-for-the-builder",
+    "date": "2026-12-06",
+    "title": "A new look for the builder, and a lot more in it",
+    "version": "Builder 1.1",
+    "summary": "The builder gets its final design, new options for armor, traits and connections, longer text fields, and links that share your character from the address bar.",
+    "sections": [
+      {
+        "kind": "New",
+        "items": [
+          {
+            "text": "A fresh look: gold and violet, cut-corner cards, a \"Sheet so far\" panel that updates as you choose, and a sheet with a proper title page.",
+            "ideas": []
+          },
+          {
+            "text": "Transformations, suggested traits for each class and community adjectives to start from.",
+            "ideas": []
+          },
+          {
+            "text": "Bare Bones armor for Valor classes.",
+            "ideas": []
+          },
+          {
+            "text": "Connections are now entries you add and remove yourself (up to 24), each with a character, a question and an answer.",
+            "ideas": []
+          },
+          {
+            "text": "Experiences take a name and an optional description.",
+            "ideas": []
+          },
+          {
+            "text": "A small book icon next to a choice opens the rulebook page it comes from.",
+            "ideas": []
+          },
+          {
+            "text": "Open takes you to the sheet. If a character is not finished, the sheet says how many choices are left and offers Finish building.",
+            "ideas": []
+          },
+          {
+            "text": "Copy the sheet's address and you share a copy of the character.",
+            "ideas": []
+          }
+        ]
+      },
+      {
+        "kind": "Improved",
+        "items": [
+          {
+            "text": "Longer names, descriptions and answers fit, on the sheet and in print.",
+            "ideas": []
+          },
+          {
+            "text": "Printing keeps connections and Experience descriptions on the two-page sheet.",
+            "ideas": []
+          },
+          {
+            "text": "The Preview button on the home page works in more browsers, including Opera GX.",
+            "ideas": []
+          }
+        ]
+      },
+      {
+        "kind": "Fixed",
+        "items": [
+          {
+            "text": "Old links and saved characters with a single-line Experience or the old three connections open correctly.",
+            "ideas": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-05-character-builder",
+    "date": "2026-12-05",
+    "title": "The Daggerheart character builder",
+    "version": "Builder 1.0",
+    "summary": "Build a Daggerheart character step by step, with every choice linked to its page in the rulebook, then open it as a printable sheet.",
+    "sections": [
+      {
+        "kind": "New",
+        "items": [
+          {
+            "text": "The Character Builder, in the menu at the top of every page. Pick an ancestry, community, class and domain cards and the sheet fills in as you go.",
+            "ideas": []
+          },
+          {
+            "text": "Every choice links to the page in the book that explains it.",
+            "ideas": []
+          },
+          {
+            "text": "Your characters stay in your browser. No account needed.",
+            "ideas": []
+          },
+          {
+            "text": "Share a character with a link, or print the sheet.",
+            "ideas": []
+          }
+        ]
+      },
+      {
+        "kind": "Improved",
+        "items": [
+          {
+            "text": "Behind-the-scenes updates to keep the site secure and fast.",
+            "ideas": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-04-smoother-reading",
+    "date": "2026-12-04",
+    "title": "Smoother reading in the books",
+    "summary": "Pages in the book reader now scroll one after another, like a long document.",
+    "sections": [
+      {
+        "kind": "Improved",
+        "items": [
+          {
+            "text": "Scroll down through a book continuously instead of flipping page by page. Arrow keys still step to the next page.",
+            "ideas": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "2026-11-21-skeletal-harvester",
+    "date": "2026-11-21",
+    "title": "The Skeletal Harvester arrives",
+    "summary": "A new monster, the Skeletal Harvester, takes a seat at the table.",
+    "sections": [
+      {
+        "kind": "New",
+        "items": [
+          {
+            "text": "The Skeletal Harvester (Difficulty 18) is on the table, with its own attack card.",
+            "ideas": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "2026-11-20-table-pieces",
+    "date": "2026-11-20",
+    "title": "Pieces on the table, and a sharper picture",
+    "summary": "Character pieces join the table scene, and everything on it is drawn more crisply.",
+    "sections": [
+      {
+        "kind": "New",
+        "items": [
+          {
+            "text": "Character pieces now stand on the table.",
+            "ideas": []
+          }
+        ]
+      },
+      {
+        "kind": "Improved",
+        "items": [
+          {
+            "text": "The table scene looks sharper, especially on large and high-resolution screens.",
+            "ideas": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "2026-11-18-table-dice-and-attacks",
+    "date": "2026-11-18",
+    "title": "The table gets dice and an attack card",
+    "summary": "The /table scene now has dice you can roll and an attack card for the monster on the table.",
+    "sections": [
+      {
+        "kind": "New",
+        "items": [
+          {
+            "text": "Roll Hope and Fear dice on the table.",
+            "ideas": []
+          },
+          {
+            "text": "An attack card sits beside the monster so you can see what it does at a glance.",
+            "ideas": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "2026-11-15-the-books-go-live",
+    "date": "2026-11-15",
+    "title": "Both books, every page, searchable",
+    "summary": "The site opens with the Daggerheart Core Rulebook and Hope & Fear, readable in the browser, with search across every page.",
+    "sections": [
+      {
+        "kind": "New",
+        "items": [
+          {
+            "text": "Read the Daggerheart Core Rulebook and the Hope & Fear book page by page in your browser.",
+            "ideas": []
+          },
+          {
+            "text": "Search either book and jump straight to the page that matches.",
+            "ideas": []
+          },
+          {
+            "text": "Page thumbnails on the side so you can find your place quickly.",
+            "ideas": []
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -10,6 +10,7 @@ export const MOCK_ENV = {
   NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${mockPort}`,
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_mock",
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: "1x00000000000000000000AA",
+  NEXT_PUBLIC_BUILDER_ACCOUNTS: "1",
 };
 export default defineConfig({
   testDir: "tests/e2e-mock",

@@ -28,7 +28,7 @@ describe("/auth/confirm", () => {
   });
   it("sends a used or expired link back to sign-in with a reason", async () => {
     const r = await confirm(req("?token_hash=abc&type=email"), client({ message: "expired" }));
-    expect(where(r).pathname).toBe("/builder/signin");
+    expect(where(r).pathname).toBe("/signin");
     expect(where(r).searchParams.get("error")).toBe("expired");
   });
   it("rejects missing, unknown-type and recovery tokens without calling Supabase", async () => {

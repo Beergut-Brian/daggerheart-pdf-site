@@ -6,6 +6,7 @@ import "./styles/base.css";
 import "./styles/home.css";
 import "./styles/resources.css";
 import "./styles/viewer.css";
+import "./styles/feedback.css";
 
 const interTight = localFont({
   variable: "--font-inter-tight",

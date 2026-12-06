@@ -60,7 +60,7 @@ test("the crumb row offers Sign in, then shows the email and Sign out", async ({
   const entry = page.locator(".hsg-crumb .acct-entry");
   await expect(entry).toHaveText("Sign in");
   await entry.click();
-  await expect(page).toHaveURL(/\/builder\/signin\?next=%2Fbuilder%2Fedit/);
+  await expect(page).toHaveURL(/\/signin\?next=%2Fbuilder%2Fedit/);
 
   await page.goto(`/auth/confirm?token_hash=goodhash&type=email&next=/builder`);
   await expect(page).toHaveURL(/\/builder$/);
@@ -76,7 +76,7 @@ test("/auth/confirm signs in with a good link, and says why a bad one failed", a
   await expect(page).toHaveURL(/localhost:3101\/builder$/);
   await page.context().clearCookies();
   await page.goto("/auth/confirm?token_hash=oldhash&type=email");
-  await expect(page).toHaveURL(/\/builder\/signin\?error=expired/);
+  await expect(page).toHaveURL(/\/signin\?error=expired/);
   await expect(page.locator(".acct-msg")).toContainText("already used or has expired");
 });
 
@@ -84,5 +84,5 @@ test("a signed-in visitor on the sign-in page sees who they are", async ({ page 
   await page.goto("/auth/confirm?token_hash=goodhash&type=email");
   await page.goto("/builder/signin");
   await expect(page.getByText("You are signed in as")).toContainText("player@example.com");
-  await expect(page.getByRole("link", { name: "Back to the builder" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Continue" }).first()).toBeVisible();
 });

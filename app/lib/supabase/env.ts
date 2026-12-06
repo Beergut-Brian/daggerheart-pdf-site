@@ -13,3 +13,8 @@ export function supabaseSettings(): { url: string; key: string } | null {
 export function turnstileSiteKey(): string | null {
   return process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || null;
 }
+
+/** The builder's own account entry (crumb row) stays hidden until character sync ships. Off unless set to "1". */
+export function builderAccountsOn(): boolean {
+  return process.env.NEXT_PUBLIC_BUILDER_ACCOUNTS === "1";
+}

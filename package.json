@@ -10,10 +10,11 @@
     "build:search": "node scripts/build-search-index.mjs",
     "build:builder-data": "node scripts/builder-data/build.mjs",
     "test": "vitest run",
-    "predev": "node scripts/copy-pdfjs-assets.mjs",
-    "prebuild": "node scripts/copy-pdfjs-assets.mjs",
+    "predev": "node scripts/copy-pdfjs-assets.mjs && node scripts/build-changelog.mjs",
+    "prebuild": "node scripts/copy-pdfjs-assets.mjs && node scripts/build-changelog.mjs",
     "test:e2e": "playwright test",
-    "test:e2e:mock": "NEXT_DIST_DIR=.next-mock NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54399 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_mock NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA npm run build && playwright test -c playwright.mock.config.ts"
+    "test:e2e:mock": "NEXT_DIST_DIR=.next-mock NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54399 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_mock NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA NEXT_PUBLIC_BUILDER_ACCOUNTS=1 npm run build && playwright test -c playwright.mock.config.ts",
+    "build:changelog": "node scripts/build-changelog.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

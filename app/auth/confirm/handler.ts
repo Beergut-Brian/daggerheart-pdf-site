@@ -12,7 +12,7 @@ const TYPES = ["email", "signup", "magiclink"] as const;
 export async function confirm(request: NextRequest, client: Verifier | null): Promise<NextResponse> {
   const q = request.nextUrl.searchParams;
   const next = safeNext(q.get("next"));
-  const back = (reason: string) => NextResponse.redirect(new URL(`/builder/signin?${new URLSearchParams({ error: reason, next })}`, request.url));
+  const back = (reason: string) => NextResponse.redirect(new URL(`/signin?${new URLSearchParams({ error: reason, next })}`, request.url));
   const tokenHash = q.get("token_hash");
   const type = TYPES.find((t) => t === q.get("type"));
   if (!client) return back("off");
