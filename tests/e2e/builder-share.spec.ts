@@ -115,6 +115,7 @@ test.describe("open, edit and the address bar", () => {
     const bar = await hashOf(page);
     await page.getByRole("button", { name: "Share link" }).click();
     const manual = page.locator("#manual-copy");
+    await expect(manual.or(page.getByTestId("sheet-status").filter({ hasText: "copied" }))).toBeVisible();
     const shared = (await manual.count()) ? await manual.inputValue() : await page.evaluate(() => navigator.clipboard.readText());
     expect(shared.split("#")[1]).toBe(bar.slice(1)); // the same kind of link, the same payload
     const url = page.url();
