@@ -1,14 +1,14 @@
-// RLS and grants check for the accounts base. RobBot runs this against the REAL project AFTER applying
-// 0001_builder_accounts.sql and 0002_storage.sql. It is never run from CI or from a build run.
+// RLS and grants check for the accounts base and the feedback board. RobBot runs this against the REAL project AFTER applying
+// 0001_builder_accounts.sql, 0002_storage.sql and 0003_feedback.sql. It is never run from CI or from a build run.
 //
 //   SUPABASE_URL=https://<ref>.supabase.co \
 //   SUPABASE_PUBLISHABLE_KEY=sb_publishable_... \
-//   SUPABASE_SECRET_KEY=sb_secret_...            (only to create and delete the two throwaway users)
+//   SUPABASE_SECRET_KEY=sb_secret_...            (only to create and delete the throwaway users, and to make one of them a GM)
 //   node supabase/tests/rls.mjs
 //
-// It creates two users (rls-a-<stamp>@example.invalid, rls-b-...), signs them in with a password (admin-created users
+// It creates four users (A, B, a GM and a cap-test player; rls-a-<stamp>@example.invalid, ...; the GM is promoted with the secret key), signs them in with a password (admin-created users
 // only; this does not need the email provider's password sign-in to be advertised anywhere), exercises every table,
-// function and the storage bucket as anon, A and B, then deletes both users (rows and portraits cascade/are removed).
+// function and the storage bucket as anon, A and B, then deletes them all (rows and portraits cascade/are removed).
 // Exit code 0 = every check passed. No key is printed.
 import { createClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
@@ -110,6 +110,131 @@ try {
   check("B cannot list A's folder", ((await B.client.storage.from("portraits").list(A.id)).data ?? []).length === 0);
   check("B cannot delete A's portrait", ((await B.client.storage.from("portraits").remove([pathA])).data ?? []).length === 0);
   check("A deletes their portrait", ((await A.client.storage.from("portraits").remove([pathA])).data ?? []).length === 1);
+
+  // --- feedback board (0003_feedback.sql)
+  const G = await makeUser("g"); users.push(G);
+  check("service key can make a GM", !(await admin.from("profiles").update({ role: "gm", display_name: "Gamemaster" }).eq("id", G.id)).error);
+  await A.client.from("profiles").update({ display_name: "Ada" }).eq("id", A.id);
+  const ins = (c, extra = {}) => c.from("ideas").insert({ title: "Dark mode for the sheet", body: "Please.", ...extra }).select("id").single();
+
+  const nameless = await B.client.from("ideas").insert({ title: "No name yet", body: "x" });
+  check("posting needs a display name first", !!nameless.error);
+  await B.client.from("profiles").update({ display_name: "Bea" }).eq("id", B.id);
+
+  const ia = await ins(A.client);
+  check("A posts an idea", !ia.error && !!ia.data?.id);
+  const ideaA = ia.data?.id;
+  check("A cannot post as someone else", !!(await A.client.from("ideas").insert({ title: "x", body: "x", user_id: B.id })).error);
+  check("A cannot post with status shipped", !!(await A.client.from("ideas").insert({ title: "x", body: "x", status: "shipped" })).error);
+  check("A cannot post already hidden", !!(await A.client.from("ideas").insert({ title: "x", body: "x", hidden: true })).error);
+  check("title over 120 is refused", !!(await ins(A.client, { title: "t".repeat(121) })).error);
+  check("body over 4000 is refused", !!(await ins(A.client, { body: "b".repeat(4001) })).error);
+  check("empty title is refused", !!(await ins(A.client, { title: "   " })).error);
+  const ev0 = await anon.rpc("list_idea_events", { p_idea: ideaA });
+  check("a new idea starts its history with New", ev0.data?.length === 1 && ev0.data[0].status === "new");
+
+  check("A edits own text while New", !(await A.client.from("ideas").update({ body: "Please, soon." }).eq("id", ideaA)).error);
+  check("A cannot set own status", denied(await A.client.from("ideas").update({ status: "shipped" }).eq("id", ideaA)));
+  check("A cannot hide own idea", denied(await A.client.from("ideas").update({ hidden: true }).eq("id", ideaA)));
+  check("A cannot set own changelog link", denied(await A.client.from("ideas").update({ changelog_slug: "2026-12-06-x" }).eq("id", ideaA)));
+  check("B cannot edit A's idea (no row changes)", ((await B.client.from("ideas").update({ title: "hax" }).eq("id", ideaA).select()).data ?? []).length === 0);
+  check("nobody deletes an idea through the API", denied(await A.client.from("ideas").delete().eq("id", ideaA)));
+
+  // anon: no table reads, functions only
+  for (const t of ["ideas", "idea_votes", "idea_comments", "idea_status_events"]) {
+    check(`anon cannot select ${t}`, denied(await anon.from(t).select("*")));
+    check(`anon cannot insert into ${t}`, denied(await anon.from(t).insert({})));
+    check(`anon cannot update ${t}`, denied(await anon.from(t).update({ created_at: new Date().toISOString() }).neq("created_at", "1970-01-01")));
+    check(`anon cannot delete from ${t}`, denied(await anon.from(t).delete().neq("created_at", "1970-01-01")));
+    check(`signed-in players cannot read ${t} beyond their own`, !(await B.client.from(t).select("*")).data?.some?.((r) => r.user_id === A.id));
+  }
+  check("players cannot read the status events table", denied(await B.client.from("idea_status_events").select("*")) || ((await B.client.from("idea_status_events").select("*")).data ?? []).length === 0);
+  const listed = await anon.rpc("list_ideas", {});
+  const row = listed.data?.find((r) => r.id === ideaA);
+  check("anon lists visible ideas with a display name", !!row && row.author_name === "Ada" && row.vote_count === 0 && row.i_voted === false && row.mine === false);
+  check("list_ideas returns no email or user id", !!row && !("user_id" in row) && !JSON.stringify(row).includes("@") && !JSON.stringify(row).includes(A.id));
+  check("signed-in A sees mine = true", (await A.client.rpc("list_ideas", {})).data?.find((r) => r.id === ideaA)?.mine === true);
+  check("anon reads one idea", (await anon.rpc("get_idea", { p_id: ideaA })).data?.[0]?.title === "Dark mode for the sheet");
+  check("search finds it", (await anon.rpc("list_ideas", { p_search: "dark mode" })).data?.some((r) => r.id === ideaA));
+  check("search with wildcards matches literally", (await anon.rpc("list_ideas", { p_search: "100%_" })).data?.length === 0);
+  check("status filter keeps it out of Shipped", !(await anon.rpc("list_ideas", { p_statuses: ["shipped"] })).data?.some((r) => r.id === ideaA));
+
+  // votes
+  check("B votes", !(await B.client.from("idea_votes").insert({ idea_id: ideaA })).error);
+  check("a second vote by B is refused", !!(await B.client.from("idea_votes").insert({ idea_id: ideaA })).error);
+  check("B cannot vote as A", !!(await B.client.from("idea_votes").insert({ idea_id: ideaA, user_id: A.id })).error);
+  check("anon cannot vote", denied(await anon.from("idea_votes").insert({ idea_id: ideaA })));
+  const vc = (await anon.rpc("get_idea", { p_id: ideaA })).data?.[0];
+  check("vote count is 1 and B's i_voted shows", Number(vc?.vote_count) === 1 && (await B.client.rpc("get_idea", { p_id: ideaA })).data?.[0]?.i_voted === true);
+  check("A cannot remove B's vote", ((await A.client.from("idea_votes").delete().eq("idea_id", ideaA).eq("user_id", B.id).select()).data ?? []).length === 0);
+  check("B removes own vote", ((await B.client.from("idea_votes").delete().eq("idea_id", ideaA).select()).data ?? []).length === 1);
+  await B.client.from("idea_votes").insert({ idea_id: ideaA });
+
+  // comments
+  const cm = await B.client.from("idea_comments").insert({ idea_id: ideaA, body: "+1 from Bea" }).select("id").single();
+  check("B comments", !cm.error);
+  const commentB = cm.data?.id;
+  check("anon cannot comment", denied(await anon.from("idea_comments").insert({ idea_id: ideaA, body: "x" })));
+  check("B cannot comment as A", !!(await B.client.from("idea_comments").insert({ idea_id: ideaA, body: "x", user_id: A.id })).error);
+  check("comment over 2000 is refused", !!(await B.client.from("idea_comments").insert({ idea_id: ideaA, body: "c".repeat(2001) })).error);
+  check("B cannot post a comment already hidden", !!(await B.client.from("idea_comments").insert({ idea_id: ideaA, body: "x", hidden: true })).error);
+  const cl = await anon.rpc("list_idea_comments", { p_idea: ideaA });
+  check("anon reads comments with display names only", cl.data?.length === 1 && cl.data[0].author_name === "Bea" && !("user_id" in cl.data[0]));
+  check("comment count shows on the list", Number((await anon.rpc("get_idea", { p_id: ideaA })).data?.[0]?.comment_count) === 1);
+  check("A cannot delete B's comment", ((await A.client.from("idea_comments").delete().eq("id", commentB).select()).data ?? []).length === 0);
+  check("A cannot edit B's comment", denied(await A.client.from("idea_comments").update({ body: "hax" }).eq("id", commentB)));
+
+  // GM powers
+  for (const [name, call] of [
+    ["status", (c) => c.rpc("gm_set_status", { p_idea: ideaA, p_status: "planned", p_note: "x" })],
+    ["hide idea", (c) => c.rpc("gm_set_idea_hidden", { p_idea: ideaA, p_hidden: true })],
+    ["hide comment", (c) => c.rpc("gm_set_comment_hidden", { p_comment: commentB, p_hidden: true })],
+    ["changelog link", (c) => c.rpc("gm_link_changelog", { p_idea: ideaA, p_slug: "2026-12-06-x" })],
+  ]) {
+    check(`a player cannot ${name}`, !!(await call(A.client)).error);
+    check(`anon cannot ${name}`, !!(await call(anon)).error);
+  }
+  check("still New after the refused tries", (await anon.rpc("get_idea", { p_id: ideaA })).data?.[0]?.status === "new");
+  check("GM sets Planned with a note", !(await G.client.rpc("gm_set_status", { p_idea: ideaA, p_status: "planned", p_note: "Next up" })).error);
+  check("an unknown status is refused", !!(await G.client.rpc("gm_set_status", { p_idea: ideaA, p_status: "done" })).error);
+  const ev1 = (await anon.rpc("list_idea_events", { p_idea: ideaA })).data ?? [];
+  check("history has New then Planned with the note", ev1.map((e) => e.status).join() === "new,planned" && ev1[1].note === "Next up");
+  check("A can no longer edit text once Planned", ((await A.client.from("ideas").update({ body: "late edit" }).eq("id", ideaA).select()).data ?? []).length === 0);
+  check("GM links a changelog entry", !(await G.client.rpc("gm_link_changelog", { p_idea: ideaA, p_slug: "2026-12-06-a-new-look-for-the-builder" })).error);
+  check("a bad changelog slug is refused", !!(await G.client.rpc("gm_link_changelog", { p_idea: ideaA, p_slug: "../x" })).error);
+  check("the link shows for anon", (await anon.rpc("get_idea", { p_id: ideaA })).data?.[0]?.changelog_slug === "2026-12-06-a-new-look-for-the-builder");
+
+  check("GM hides the comment", !(await G.client.rpc("gm_set_comment_hidden", { p_comment: commentB, p_hidden: true })).error);
+  check("anon no longer sees the hidden comment, count drops", (await anon.rpc("list_idea_comments", { p_idea: ideaA })).data?.length === 0 && Number((await anon.rpc("get_idea", { p_id: ideaA })).data?.[0]?.comment_count) === 0);
+  check("GM still sees the hidden comment", (await G.client.rpc("list_idea_comments", { p_idea: ideaA })).data?.[0]?.hidden === true);
+  check("GM unhides it", !(await G.client.rpc("gm_set_comment_hidden", { p_comment: commentB, p_hidden: false })).error);
+
+  check("GM hides the idea", !(await G.client.rpc("gm_set_idea_hidden", { p_idea: ideaA, p_hidden: true })).error);
+  check("anon no longer lists or reads the hidden idea", !(await anon.rpc("list_ideas", {})).data?.some((r) => r.id === ideaA) && (await anon.rpc("get_idea", { p_id: ideaA })).data?.length === 0);
+  check("anon cannot read its comments or history", (await anon.rpc("list_idea_comments", { p_idea: ideaA })).data?.length === 0 && (await anon.rpc("list_idea_events", { p_idea: ideaA })).data?.length === 0);
+  check("anon cannot ask for hidden ones", !(await anon.rpc("list_ideas", { p_include_hidden: true })).data?.some((r) => r.id === ideaA));
+  check("a player cannot ask for hidden ones", !(await B.client.rpc("list_ideas", { p_include_hidden: true })).data?.some((r) => r.id === ideaA));
+  check("GM lists hidden on request", (await G.client.rpc("list_ideas", { p_include_hidden: true })).data?.some((r) => r.id === ideaA && r.hidden));
+  check("nobody can vote or comment on a hidden idea", !!(await B.client.from("idea_comments").insert({ idea_id: ideaA, body: "x" })).error && !!(await G.client.from("idea_votes").insert({ idea_id: ideaA })).error);
+  check("GM unhides the idea", !(await G.client.rpc("gm_set_idea_hidden", { p_idea: ideaA, p_hidden: false })).error);
+
+  // B deletes own comment
+  check("B deletes own comment", ((await B.client.from("idea_comments").delete().eq("id", commentB).select()).data ?? []).length === 1);
+
+  // daily caps (fresh user so the other checks are unaffected)
+  const C = await makeUser("c"); users.push(C);
+  await C.client.from("profiles").update({ display_name: "Cy" }).eq("id", C.id);
+  let made = 0, capHit = null;
+  for (let i = 0; i < 11; i++) { const r = await ins(C.client, { title: `cap ${i}` }); if (r.error) { capHit = i; break; } made++; }
+  check("the 11th idea in a day is refused (cap 10)", made === 10 && capHit === 10);
+  const cid = (await C.client.from("ideas").select("id").limit(1)).data?.[0]?.id;
+  let cmade = 0, ccap = null;
+  for (let i = 0; i < 51; i++) { const r = await C.client.from("idea_comments").insert({ idea_id: cid, body: `c${i}` }); if (r.error) { ccap = i; break; } cmade++; }
+  check("the 51st comment in a day is refused (cap 50)", cmade === 50 && ccap === 50);
+
+  // the private door stays shut
+  check("players cannot call is_gm or the trigger functions", !!(await A.client.rpc("is_gm")).error && !!(await A.client.rpc("limit_feedback")).error && !!(await A.client.rpc("require_display_name")).error);
+  check("players cannot reach the private schema", !!(await A.client.schema("private").from("keepalive").select("*")).error);
 } catch (e) {
   fail++; console.log(`FAIL  setup or run stopped: ${e.message}`);
 } finally {
@@ -121,6 +246,8 @@ try {
   if (users.length) {
     const left = await admin.from("characters").select("id", { count: "exact", head: true }).in("user_id", users.map((u) => u.id));
     check("deleting the users cascaded their characters", left.count === 0);
+    const ideasLeft = await admin.from("ideas").select("id", { count: "exact", head: true }).in("user_id", users.map((u) => u.id));
+    check("deleting the users cascaded their ideas", ideasLeft.count === 0);
   }
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
