@@ -4,22 +4,22 @@ import { useRef, useSyncExternalStore } from "react";
 
 const noSubscribe = () => () => {};
 
-/** True when this browser can draw live HTML into a canvas (the /table preview needs it). */
+/**
+ * True when this browser can run the /table scene: it only needs WebGL 2.
+ * HTML-in-Canvas (Chrome 157+) makes the table's surfaces live HTML, but /table falls back to
+ * painted surfaces without it (surfaces.js detect()), so that is never a reason to keep anyone out.
+ * Opera GX and other Chromium builds without the flag were wrongly turned away by the old check.
+ */
 export function canDrawHtmlInCanvas(): boolean {
   if (typeof document === "undefined") return false;
-  const proto = HTMLCanvasElement.prototype as unknown as Record<string, unknown>;
-  const markup = "layoutSubtree" in proto || "content" in proto;
-  if (!markup) return false;
   try {
-    const gl = document.createElement("canvas").getContext("webgl2") as unknown as Record<string, unknown> | null;
-    if (!gl) return false;
-    return "texElementImage2D" in gl || "texElementSubImage2D" in gl;
+    return !!document.createElement("canvas").getContext("webgl2");
   } catch {
     return false;
   }
 }
 
-/** Hero tag: opens the HTML-in-Canvas table where the browser supports it, otherwise explains why not. */
+/** Hero tag: opens the /table scene where the browser has WebGL 2, otherwise explains why not. */
 export default function PreviewTag({ href = "/table" }: { href?: string }) {
   // null on the server and during hydration, the real answer in the browser
   const supported = useSyncExternalStore<boolean | null>(noSubscribe, canDrawHtmlInCanvas, () => null);
@@ -40,8 +40,8 @@ export default function PreviewTag({ href = "/table" }: { href?: string }) {
       </button>
       <dialog ref={dialog} className="preview-dialog" aria-labelledby="preview-dialog-title">
         <h2 id="preview-dialog-title">Not in this browser yet</h2>
-        <p>The new version draws the page inside a 3D scene with HTML-in-Canvas. You need Chrome 157 or later to see it.</p>
-        <p>Firefox and Safari have not shipped support yet. Please try again later.</p>
+        <p>The new version is a 3D scene and needs WebGL 2, which this browser has turned off or doesn&rsquo;t have.</p>
+        <p>Try an up-to-date Chrome, Edge, Firefox, Safari or Opera, or check that hardware acceleration is on.</p>
         <form method="dialog">
           <button type="submit" className="preview-dialog-close" autoFocus>Got it</button>
         </form>

@@ -19,18 +19,18 @@ function fakeDom(protoKeys: string[], glKeys: string[] | null) {
 
 afterEach(() => vi.unstubAllGlobals());
 
-describe("canDrawHtmlInCanvas", () => {
-  it("is true with the canvas markup and the texElement upload", () => {
+describe("canDrawHtmlInCanvas (can the /table scene run here)", () => {
+  it("is true with HTML-in-Canvas", () => {
     fakeDom(["layoutSubtree"], ["texElementImage2D"]);
     expect(canDrawHtmlInCanvas()).toBe(true);
-    fakeDom(["content"], ["texElementSubImage2D"]);
+  });
+  it("is true with WebGL 2 alone: /table falls back to painted surfaces (Opera GX, Firefox, Safari)", () => {
+    fakeDom([], ["texImage2D"]);
+    expect(canDrawHtmlInCanvas()).toBe(true);
+    fakeDom(["layoutSubtree"], ["texImage2D"]);
     expect(canDrawHtmlInCanvas()).toBe(true);
   });
-  it("is false in today's Firefox and Safari (no markup, no upload)", () => {
-    fakeDom([], ["texImage2D"]);
-    expect(canDrawHtmlInCanvas()).toBe(false);
-    fakeDom(["layoutSubtree"], ["texImage2D"]);
-    expect(canDrawHtmlInCanvas()).toBe(false);
+  it("is false without WebGL 2", () => {
     fakeDom(["layoutSubtree"], null);
     expect(canDrawHtmlInCanvas()).toBe(false);
   });
