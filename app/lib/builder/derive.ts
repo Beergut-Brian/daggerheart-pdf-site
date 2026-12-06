@@ -119,7 +119,7 @@ export function derive(c: Character, opts: DeriveOptions = {}): Derived {
   const domainCardCount = rules.startingDomainCards.count + total("domainCards");
   return {
     proficiency: prof, level, traits, evasion, hp, stress, hope: rules.startingHope.value, hopeMax: rules.startingHope.max,
-    raw: { hp: rawHp, stress: rawStress, armorScore: rawArmor }, armorScore, thrMajor: major, thrSevere: severe, hasArmor: !!armor, spellcastTrait: spellcast, weapons, domainCardCount, experiences,
+    raw: { hp: rawHp, stress: rawStress, armorScore: rawArmor }, armorScore, thrMajor: major, thrSevere: severe, hasArmor: !!armor, spellcastTrait: spellcast, weapons, domainCardCount, tideTokenMax: c.communityId === "seaborne" ? level : 0, experiences,
     why: {
       evasion: evWhy, hp: hpWhy, stress: stWhy,
       hope: [{ label: "You start with 2 Hope, up to 6", value: "2", src: rules.startingHope.src as Src }],

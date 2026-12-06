@@ -22,7 +22,7 @@ The reader specs that failed in U2 and U3 (reader-scroll, reader-shots, site vie
 | 0 Scope: v1 core book, 9 classes, 18 subclasses, 18 ancestries + mixed, 9 communities, Tier 1 gear, 27 level-1 cards | ✓ | counts from data: 9/18/18/9, 35 core weapons (15 physical primary, 10 magic primary, 7 secondary, 3 wheelchair), 4 armors, 27 cards |
 | 0 Scope: on-screen sheet, print, local saves, export/import, homebrew | ✓ | builder-sheet.spec |
 | 0/3 H&F: 4 classes, 8 subclasses, Dread level-1 cards, 6 ancestries, 6 communities, 6/6/6 weapons, 4 armors | ✓ | data counts match |
-| 3/7 "Books: Core / Core + H&F" switch on the start screen, stored per character; `books` on Character; V-BOOKS | ✗ | no switch, no `books` field, no V-BOOKS. H&F options are always listed with an H&F tag. **Not fixed**: needs a field, a filter, a rule and the share/import shape. Recommendation below |
+| 3/7 "Books: Core / Core + H&F" switch (dropped: Kaden does not want it; no V-BOOKS rule) | n/a | no switch, no `books` field, no V-BOOKS. H&F options are always listed with an H&F tag. **Not fixed**: needs a field, a filter, a rule and the share/import shape. Recommendation below |
 | 8 Share links "not in v1 [DHB3]" | note | share link is built (U3 packet asked for it). Works for both books: unit round trip over every class, ancestry (single and mixed), community and card; e2e Warlock link in a fresh context. Fine if Kaden wants it |
 | 1 Step order 1 to 9, intro not a step | ✓ | builder.spec |
 | 1 Class table (domains, Evasion, HP, spellcast trait for 9 classes, pages) | ✓ | compared with classes.json and subclasses.json, all 9 rows and 18 traits equal; H&F rows equal §3 |
@@ -45,7 +45,7 @@ The reader specs that failed in U2 and U3 (reader-scroll, reader-shots, site vie
 | 2 Derived numbers table (thresholds, armor score, no-armor rule, damage = Proficiency x die + flat, Warrior +L physical, spellcast trait) | ✓ | derive tests; Marlowe golden (10, 6, 6, 2, 7/14, 3, 1d6+3 magic) |
 | 2 Situational features not folded into numbers | ✓ | listed as features |
 | 5 Validation V-CLASS, V-ANC, V-COMM, V-TRAITS, V-WEAP, V-MAGIC, V-ARMOR, V-ITEMS, V-EXP, V-CARDS, V-CHOICES, V-CAPS: one pass and one fail each | ✓ | builder-validate |
-| 5 V-BOOKS | ✗ | see books switch |
+| 5 V-BOOKS | n/a | dropped with the books switch (Kaden, Dec 5) |
 | 5 Next blocks only on hard rules; import runs the same rules | ✓ | e2e, storage tests |
 | 6 Data model, ids kebab-case and stable, derived numbers never stored, dataVersion note | ✓ | types, storage tests, sheet note |
 | 6a Homebrew: notes and inventory item, marked in words, (Homebrew) on sheet and print, never a number, no report link row, ≤ 80 chars, no links or markup, flag set by code, import refuses unflagged | ✓ | V-HB-1, V-HB-2, derive test; new e2e: an item and a note leave page 1 of the sheet unchanged |
@@ -104,7 +104,7 @@ Test builder-cites.spec, output evidence/cite-sweep.json.
 
 ## 7. For Kaden
 
-1. **Books switch (SPEC 3, V-BOOKS)**: not built. Recommend shipping v1 as is (both books visible, H&F tagged) and changing the SPEC, because the switch only hides options. If he wants it, it is its own small run.
+1. **Books switch (SPEC 3, V-BOOKS)**: dropped. Kaden does not want it; both books stay visible with the H&F tag.
 2. **Community adjectives (tick or d6 roll)**: not built, and the adjective words are not in the data. Recommend after release: one data run (15 communities), then a tick list and a roll button.
 3. **Homebrew experience name**: recommend dropping from the SPEC.
 4. **Print**: ship as is. The extreme case on Letter (every field full) gets a third page; the text is about 6.7pt. Recommend a printed test on a real Letter printer and an A4 printer before telling people to print, and a later fit-to-page script if the small text bothers him.

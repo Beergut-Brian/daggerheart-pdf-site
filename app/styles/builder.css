@@ -272,7 +272,7 @@
   .hsg-root .hsg-orb { background: none; border: 1.5px solid #1b1722; color: #1b1722; box-shadow: none; }
   .hsg-root .hsg-orb.hsg-is-on { background: #1b1722; color: #fff; box-shadow: none; }
   .hsg-root .hsg-hope { --hsg-fill: #fff; }
-  .hsg-root .hsg-cite, .hsg-root .hsg-cite--hf, .hsg-root .hsg-cite--ink { border: 0; background: none; padding: 0; color: #4b4558; font-size: 8.5pt; }
+  .hsg-root .hsg-cite, .hsg-root .hsg-cite--hf, .hsg-root .hsg-cite--ink, .hsg-root .hsg-cite--guide { border: 0; background: none; padding: 0; color: #4b4558; font-size: 8.5pt; }
   .hsg-root .hsg-cite svg { display: none; }
   .hsg-root .hsg-brew { color: #1b1722; border-color: #4b4558; }
   .hsg-root .hsg-dom { color: #1b1722; border-color: #8b8497; background: none; }
@@ -303,3 +303,10 @@
 .hsg-root .hsg-sum__toggle { width: 44px; height: 44px; }
 .hsg-root .hsg-whybtn { min-height: 44px; min-width: 44px; justify-content: flex-end; }
 .hsg-root .hsg-opt__toggle { min-height: 44px; }
+
+/* L1C: class guide chip (a label, not a link), suggested trait values, tide token track */
+.hsg-root .hsg-cite--guide { cursor: default; }
+.hsg-root .hsg-cite--guide:hover { background: rgba(242,198,109,.06); border-color: inherit; transform: none; }
+.hsg-root .hsg-sug { list-style: none; display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; border: 1px solid var(--hsg-line, rgba(242,198,109,.35)); border-radius: 6px; min-height: 36px; }
+.hsg-root .hsg-sug b { font-family: var(--hsg-display, inherit); font-size: 1.1em; }
+.hsg-root .tide { flex-wrap: wrap; gap: 8px; align-items: center; }

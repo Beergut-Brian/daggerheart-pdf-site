@@ -1,6 +1,6 @@
 /** Validation. Pure. Each rule has an id, a message and a page. Hard rules are errors, soft ones are warnings. */
 import { ancestryFeatures, derive } from "./derive";
-import { getArmor, getCard, getClass, getCommunity, getAncestry, getSubclass, getWeapon } from "./data";
+import { getTransformation, getArmor, getCard, getClass, getCommunity, getAncestry, getSubclass, getWeapon } from "./data";
 import { COMBAT_TRAINING, ELEMENTS, ELEMENT_SRC, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, TRAITS } from "./rules";
 import { core, hf } from "./cite";
 import type { Character, CustomEntry, Derived, Issue, Src } from "./types";
@@ -37,6 +37,12 @@ export function validate(c: Character): Issue[] {
     if (e) out.push(issue("V-ANC", "error", "heritage", e, core(71)));
   }
   if (!getCommunity(c.communityId)) out.push(issue("V-COMM", "error", "heritage", "Choose a community.", core(16)));
+
+  // V-TRANS: optional, one only, never counted against the domain card limit (H&F p.34)
+  if (c.transformationId) {
+    if (!getTransformation(c.transformationId)) out.push(issue("V-TRANS", "error", "heritage", "That transformation is not in the book data.", hf(34)));
+    else out.push(issue("V-TRANS-GM", "warn", "heritage", "A transformation needs your GM's permission. Check with them before you keep it.", hf(34)));
+  }
 
   // V-TRAITS
   const vals = TRAITS.map((t) => c.traits[t]);

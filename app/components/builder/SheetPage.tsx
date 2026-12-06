@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { derive, ancestryFeatures } from "../../lib/builder/derive";
-import { DATA_VERSION, getArmor, getClass, getCommunity, getSubclass, getWeapon } from "../../lib/builder/data";
+import { DATA_VERSION, getTransformation, getArmor, getClass, getCommunity, getSubclass, getWeapon } from "../../lib/builder/data";
 import { newId } from "../../lib/builder/character";
 import { exportText, isStored, loadCharacter, saveCharacter } from "../../lib/builder/storage";
 import { packedFromHash, reportText, shareUrl, unpackCharacter } from "../../lib/builder/share";
@@ -70,7 +70,7 @@ export default function SheetPage() {
     const copyOf: Character = { ...c, id: loadCharacter(c.id) ? newId() : c.id };
     if (saveCharacter(copyOf)) { setBlocked(false); router.push(`/builder/sheet?c=${copyOf.id}`); } else setBlocked(true);
   };
-  const where: Src[] = [getClass(c.classId)?.src, getSubclass(c.subclassId)?.src, ...ancestryFeatures(c).map((f) => f.src), getCommunity(c.communityId)?.src,
+  const where: Src[] = [getClass(c.classId)?.src, getSubclass(c.subclassId)?.src, ...ancestryFeatures(c).map((f) => f.src), getCommunity(c.communityId)?.src, getTransformation(c.transformationId)?.src,
     getWeapon(c.primaryId)?.src, getWeapon(c.secondaryId)?.src, getArmor(c.armorId)?.src].filter((s): s is Src => !!s)
     .filter((s, i, a) => a.findIndex((t) => citeOf(t).href === citeOf(s).href && t.book === s.book) === i);
   const onReport = () => give("Report", reportText(c, d, where, note, window.location.origin));

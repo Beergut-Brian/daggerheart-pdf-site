@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ancestryFeatures } from "../../lib/builder/derive";
-import { CARDS, getAncestry, getArmor, getCard, getClass, getCommunity, getQuestions, getSubclass, getWeapon } from "../../lib/builder/data";
+import { CARDS, getTransformation, getAncestry, getArmor, getCard, getClass, getCommunity, getQuestions, getSubclass, getWeapon } from "../../lib/builder/data";
 import { core } from "../../lib/builder/cite";
 import { MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, READINGS } from "../../lib/builder/rules";
 import { homebrewIssues, isComplete, type StepId } from "../../lib/builder/validate";
@@ -163,10 +163,11 @@ export function StepConnections({ c, set }: StepProps) {
 export function Review({ c, d, issues }: StepProps) {
   const cls = getClass(c.classId), sub = getSubclass(c.subclassId), com = getCommunity(c.communityId), arm = getArmor(c.armorId);
   const anc = c.ancestry?.kind === "single" ? getAncestry(c.ancestry.id)?.name : c.ancestry?.kind === "mixed" ? `Mixed: ${getAncestry(c.ancestry.first)?.name ?? "?"} + ${getAncestry(c.ancestry.second)?.name ?? "?"}` : null;
+  const tr = getTransformation(c.transformationId);
   const none = "Not chosen yet";
   const rows: { step: StepId; label: string; value: string }[] = [
     { step: "class", label: "Class and subclass", value: cls ? `${cls.name}${sub ? `, ${sub.name}` : ""}` : none },
-    { step: "heritage", label: "Heritage", value: [anc, com?.name].filter(Boolean).join(" · ") || none },
+    { step: "heritage", label: "Heritage", value: [anc, com?.name, tr ? `${tr.name} (transformation, needs GM permission)` : null].filter(Boolean).join(" · ") || none },
     { step: "traits", label: "Traits", value: Object.entries(d.traits).map(([t, v]) => `${cap(t)} ${v.base === null ? "–" : (v.base > 0 ? "+" : "") + v.base}`).join(", ") },
     { step: "numbers", label: "Numbers", value: `Evasion ${d.evasion}, HP ${d.hp}, Stress ${d.stress}, Hope ${d.hope}` },
     { step: "equipment", label: "Equipment", value: [getWeapon(c.primaryId)?.name, getWeapon(c.secondaryId)?.name, arm?.name ?? "no armor"].filter(Boolean).join(", ") },

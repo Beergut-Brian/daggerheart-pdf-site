@@ -1,5 +1,5 @@
 /** Browser storage. Key dhb:characters:v1 holds a map of id to Character; dhb:last the last one opened. Nothing leaves the browser. */
-import { getAncestry, getArmor, getCard, getClass, getCommunity, getSubclass, getWeapon } from "./data";
+import { getTransformation, getAncestry, getArmor, getCard, getClass, getCommunity, getSubclass, getWeapon } from "./data";
 import { newCharacter, newId } from "./character";
 import type { Character } from "./types";
 
@@ -22,7 +22,7 @@ export function unknownIds(c: Character): string[] {
   const bad: string[] = [];
   const chk = (kind: string, id: string | null, ok: unknown) => { if (id && !ok) bad.push(`${kind} "${id}"`); };
   chk("class", c.classId, getClass(c.classId)); chk("subclass", c.subclassId, getSubclass(c.subclassId));
-  chk("community", c.communityId, getCommunity(c.communityId));
+  chk("community", c.communityId, getCommunity(c.communityId)); chk("transformation", c.transformationId ?? null, getTransformation(c.transformationId));
   if (c.ancestry?.kind === "single") chk("ancestry", c.ancestry.id, getAncestry(c.ancestry.id));
   if (c.ancestry?.kind === "mixed") { chk("ancestry", c.ancestry.first, getAncestry(c.ancestry.first)); chk("ancestry", c.ancestry.second, getAncestry(c.ancestry.second)); }
   chk("weapon", c.primaryId, getWeapon(c.primaryId)); chk("weapon", c.secondaryId, getWeapon(c.secondaryId)); chk("armor", c.armorId, getArmor(c.armorId));
@@ -88,6 +88,7 @@ function shapeOf(raw: Character): Character | null {
   if (str.some((k) => typeof c[k] !== "string")) return null;
   if (!obj(c.featureChoices) || !Object.values(c.featureChoices).every((v) => typeof v === "string" || strs(v))) return null;
   if (!obj(c.traits) || Object.keys(base.traits).some((k) => { const v = (c.traits as Record<string, unknown>)[k]; return v !== null && typeof v !== "number"; })) return null;
+  if (c.transformationId !== undefined && c.transformationId !== null && typeof c.transformationId !== "string") return null;
   if (!strs(c.adjectives) || !strs(c.domainCardIds) || !qa(c.background) || !qa(c.connections)) return null;
   if (!Array.isArray(c.experiences) || c.experiences.length !== 2 || c.experiences.some((e) => !obj(e) || typeof e.text !== "string")) return null;
   if (!Array.isArray(c.customEntries) || c.customEntries.some((e) => !obj(e) || typeof e.text !== "string")) return null;

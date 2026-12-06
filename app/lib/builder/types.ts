@@ -28,6 +28,18 @@ export interface ArmorRec {
   id: string; name: string; book: BookId; src: Src; tier: number; baseThresholds: { major: number; severe: number };
   baseScore: number; feature: { name: string; summary: string } | null; effects: Effect[];
 }
+export interface TransformationRec {
+  id: string; name: string; book: BookId; src: Src; blurb: string; needsGmPermission: true; questionCount: number;
+  features: { id: string; name: string; summary: string; src: Src }[];
+}
+/** A source in the official class guide PDF (no book page link). */
+export interface GuideSrc { guide: "Class guide"; pdf: number }
+export interface SuggestedWeapon { weaponId: string; name: string; trait: string; range: string; damage: { dice: string; mod: number; type: string } }
+export interface SuggestedTraitsRec {
+  classId: string; traits: Record<Trait, number>; primaryWeapon: SuggestedWeapon; secondaryWeapon: SuggestedWeapon | null;
+  armor: { armorId: string; name: string; baseThresholds: { major: number; severe: number }; baseScore: number }; src: GuideSrc;
+}
+export interface CommunityAdjectivesRec { communityId: string; book: BookId; src: Src; adjectives: string[] }
 export interface QuestionRec { classId: string; book: BookId; src: Src; background: string[]; connections: string[] }
 
 export type AncestryChoice =
@@ -42,6 +54,8 @@ export interface Character {
   classId: string | null; subclassId: string | null;
   featureChoices: Record<string, string | string[]>;
   ancestry: AncestryChoice | null; communityId: string | null; adjectives: string[];
+  /** Optional H&F transformation; needs GM permission, outside the domain card limit. Absent in older saves. */
+  transformationId?: string | null;
   traits: Record<Trait, number | null>;
   primaryId: string | null; secondaryId: string | null; armorId: string | null;
   potion: "health" | "stamina" | null; classItem: 0 | 1 | null; spellFocus: string; gold: string;
@@ -63,6 +77,8 @@ export interface Derived {
   armorScore: number; thrMajor: number; thrSevere: number; hasArmor: boolean;
   spellcastTrait: Trait | null;
   weapons: WeaponView[]; domainCardCount: number;
+  /** Seaborne "Know the Tide": most tokens the community card holds (= level); 0 for other communities. */
+  tideTokenMax: number;
   experiences: { text: string; bonus: number }[];
   why: Record<"evasion" | "hp" | "stress" | "hope" | "armorScore" | "thresholds", WhyRow[]>;
 }

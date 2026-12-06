@@ -1,0 +1,366 @@
+[
+  {
+    "classId": "bard",
+    "traits": {
+      "agility": 0,
+      "strength": -1,
+      "finesse": 1,
+      "instinct": 0,
+      "presence": 2,
+      "knowledge": 1
+    },
+    "primaryWeapon": {
+      "weaponId": "rapier",
+      "name": "Rapier",
+      "trait": "presence",
+      "range": "melee",
+      "damage": {
+        "dice": "d8",
+        "mod": 0,
+        "type": "phy"
+      }
+    },
+    "secondaryWeapon": {
+      "weaponId": "small-dagger",
+      "name": "Small Dagger",
+      "trait": "finesse",
+      "range": "melee",
+      "damage": {
+        "dice": "d8",
+        "mod": 0,
+        "type": "phy"
+      }
+    },
+    "armor": {
+      "armorId": "gambeson-armor",
+      "name": "Gambeson Armor",
+      "baseThresholds": {
+        "major": 5,
+        "severe": 11
+      },
+      "baseScore": 3
+    },
+    "src": {
+      "guide": "Class guide",
+      "pdf": 2
+    }
+  },
+  {
+    "classId": "druid",
+    "traits": {
+      "agility": 1,
+      "strength": 0,
+      "finesse": 1,
+      "instinct": 2,
+      "presence": -1,
+      "knowledge": 0
+    },
+    "primaryWeapon": {
+      "weaponId": "shortstaff",
+      "name": "Shortstaff",
+      "trait": "instinct",
+      "range": "close",
+      "damage": {
+        "dice": "d8",
+        "mod": 1,
+        "type": "mag"
+      }
+    },
+    "secondaryWeapon": {
+      "weaponId": "round-shield",
+      "name": "Round Shield",
+      "trait": "strength",
+      "range": "melee",
+      "damage": {
+        "dice": "d4",
+        "mod": 0,
+        "type": "phy"
+      }
+    },
+    "armor": {
+      "armorId": "leather-armor",
+      "name": "Leather Armor",
+      "baseThresholds": {
+        "major": 6,
+        "severe": 13
+      },
+      "baseScore": 3
+    },
+    "src": {
+      "guide": "Class guide",
+      "pdf": 6
+    }
+  },
+  {
+    "classId": "guardian",
+    "traits": {
+      "agility": 1,
+      "strength": 2,
+      "finesse": -1,
+      "instinct": 0,
+      "presence": 1,
+      "knowledge": 0
+    },
+    "primaryWeapon": {
+      "weaponId": "battleaxe",
+      "name": "Battleaxe",
+      "trait": "strength",
+      "range": "melee",
+      "damage": {
+        "dice": "d10",
+        "mod": 3,
+        "type": "phy"
+      }
+    },
+    "secondaryWeapon": null,
+    "armor": {
+      "armorId": "chainmail-armor",
+      "name": "Chainmail Armor",
+      "baseThresholds": {
+        "major": 7,
+        "severe": 15
+      },
+      "baseScore": 4
+    },
+    "src": {
+      "guide": "Class guide",
+      "pdf": 8
+    }
+  },
+  {
+    "classId": "ranger",
+    "traits": {
+      "agility": 2,
+      "strength": 0,
+      "finesse": 1,
+      "instinct": 1,
+      "presence": -1,
+      "knowledge": 0
+    },
+    "primaryWeapon": {
+      "weaponId": "shortbow",
+      "name": "Shortbow",
+      "trait": "agility",
+      "range": "far",
+      "damage": {
+        "dice": "d6",
+        "mod": 3,
+        "type": "phy"
+      }
+    },
+    "secondaryWeapon": null,
+    "armor": {
+      "armorId": "leather-armor",
+      "name": "Leather Armor",
+      "baseThresholds": {
+        "major": 6,
+        "severe": 13
+      },
+      "baseScore": 3
+    },
+    "src": {
+      "guide": "Class guide",
+      "pdf": 11
+    }
+  },
+  {
+    "classId": "rogue",
+    "traits": {
+      "agility": 1,
+      "strength": -1,
+      "finesse": 2,
+      "instinct": 0,
+      "presence": 1,
+      "knowledge": 0
+    },
+    "primaryWeapon": {
+      "weaponId": "dagger",
+      "name": "Dagger",
+      "trait": "finesse",
+      "range": "melee",
+      "damage": {
+        "dice": "d8",
+        "mod": 1,
+        "type": "phy"
+      }
+    },
+    "secondaryWeapon": {
+      "weaponId": "small-dagger",
+      "name": "Small Dagger",
+      "trait": "finesse",
+      "range": "melee",
+      "damage": {
+        "dice": "d8",
+        "mod": 0,
+        "type": "phy"
+      }
+    },
+    "armor": {
+      "armorId": "gambeson-armor",
+      "name": "Gambeson Armor",
+      "baseThresholds": {
+        "major": 5,
+        "severe": 11
+      },
+      "baseScore": 3
+    },
+    "src": {
+      "guide": "Class guide",
+      "pdf": 13
+    }
+  },
+  {
+    "classId": "seraph",
+    "traits": {
+      "agility": 0,
+      "strength": 2,
+      "finesse": 0,
+      "instinct": 1,
+      "presence": 1,
+      "knowledge": -1
+    },
+    "primaryWeapon": {
+      "weaponId": "hallowed-axe",
+      "name": "Hallowed Axe",
+      "trait": "strength",
+      "range": "melee",
+      "damage": {
+        "dice": "d8",
+        "mod": 1,
+        "type": "mag"
+      }
+    },
+    "secondaryWeapon": {
+      "weaponId": "round-shield",
+      "name": "Round Shield",
+      "trait": "strength",
+      "range": "melee",
+      "damage": {
+        "dice": "d4",
+        "mod": 0,
+        "type": "phy"
+      }
+    },
+    "armor": {
+      "armorId": "chainmail-armor",
+      "name": "Chainmail Armor",
+      "baseThresholds": {
+        "major": 7,
+        "severe": 15
+      },
+      "baseScore": 4
+    },
+    "src": {
+      "guide": "Class guide",
+      "pdf": 15
+    }
+  },
+  {
+    "classId": "sorcerer",
+    "traits": {
+      "agility": 0,
+      "strength": -1,
+      "finesse": 1,
+      "instinct": 2,
+      "presence": 1,
+      "knowledge": 0
+    },
+    "primaryWeapon": {
+      "weaponId": "dualstaff",
+      "name": "Dualstaff",
+      "trait": "instinct",
+      "range": "far",
+      "damage": {
+        "dice": "d6",
+        "mod": 3,
+        "type": "mag"
+      }
+    },
+    "secondaryWeapon": null,
+    "armor": {
+      "armorId": "gambeson-armor",
+      "name": "Gambeson Armor",
+      "baseThresholds": {
+        "major": 5,
+        "severe": 11
+      },
+      "baseScore": 3
+    },
+    "src": {
+      "guide": "Class guide",
+      "pdf": 17
+    }
+  },
+  {
+    "classId": "warrior",
+    "traits": {
+      "agility": 2,
+      "strength": 1,
+      "finesse": 0,
+      "instinct": 1,
+      "presence": -1,
+      "knowledge": 0
+    },
+    "primaryWeapon": {
+      "weaponId": "longsword",
+      "name": "Longsword",
+      "trait": "agility",
+      "range": "melee",
+      "damage": {
+        "dice": "d10",
+        "mod": 3,
+        "type": "phy"
+      }
+    },
+    "secondaryWeapon": null,
+    "armor": {
+      "armorId": "chainmail-armor",
+      "name": "Chainmail Armor",
+      "baseThresholds": {
+        "major": 7,
+        "severe": 15
+      },
+      "baseScore": 4
+    },
+    "src": {
+      "guide": "Class guide",
+      "pdf": 19
+    }
+  },
+  {
+    "classId": "wizard",
+    "traits": {
+      "agility": -1,
+      "strength": 0,
+      "finesse": 0,
+      "instinct": 1,
+      "presence": 1,
+      "knowledge": 2
+    },
+    "primaryWeapon": {
+      "weaponId": "greatstaff",
+      "name": "Greatstaff",
+      "trait": "knowledge",
+      "range": "veryFar",
+      "damage": {
+        "dice": "d6",
+        "mod": 0,
+        "type": "mag"
+      }
+    },
+    "secondaryWeapon": null,
+    "armor": {
+      "armorId": "leather-armor",
+      "name": "Leather Armor",
+      "baseThresholds": {
+        "major": 6,
+        "severe": 13
+      },
+      "baseScore": 3
+    },
+    "src": {
+      "guide": "Class guide",
+      "pdf": 21
+    }
+  }
+]

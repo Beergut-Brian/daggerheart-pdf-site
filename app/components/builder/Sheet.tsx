@@ -1,7 +1,7 @@
 "use client";
 import type { ReactNode, Ref } from "react";
 import { ancestryFeatures } from "../../lib/builder/derive";
-import { getAncestry, getCard, getClass, getCommunity, getQuestions, getSubclass, getArmor } from "../../lib/builder/data";
+import { getAncestry, getCard, getClass, getCommunity, getTransformation, getQuestions, getSubclass, getArmor } from "../../lib/builder/data";
 import { core } from "../../lib/builder/cite";
 import { GOLD_SRC, TRAITS, TRAIT_VERBS } from "../../lib/builder/rules";
 import type { Character, Derived, Src } from "../../lib/builder/types";
@@ -89,6 +89,7 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
   const potion = c.potion === "health" ? ["Minor Health Potion", "clear 1d4 Hit Points"] : c.potion === "stamina" ? ["Minor Stamina Potion", "clear 1d4 Stress"] : null;
   const item = cls && c.classItem !== null ? cls.classItems[c.classItem] : null;
   const notes = c.customEntries.filter((e) => e.kind === "note"), hbItems = c.customEntries.filter((e) => e.kind === "item");
+  const trans = getTransformation(c.transformationId);
   const cards = c.domainCardIds.map(getCard).filter((x): x is NonNullable<typeof x> => !!x);
   const slotsOf = (i: number) => d.weapons[i];
   const title = c.name.trim() || "Unnamed character";
@@ -267,10 +268,22 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
           </Panel>
           <Panel title={<>Community · {com?.name ?? "none"}</>} src={com?.src}>
             {com ? <Ft name={com.feature.name} text={com.feature.summary} /> : null}
+            {d.tideTokenMax > 0 ? (
+              <div className="hsg-track tide" data-testid="tide-track" data-max={d.tideTokenMax}><span className="hsg-lbl">Tokens</span><Pips n={d.tideTokenMax} shape="coin" label={`Know the Tide tokens: room for ${d.tideTokenMax}, none marked`} /><small className="hsg-note">Up to {d.tideTokenMax} (your level). Clear unspent ones each session.</small></div>
+            ) : null}
             {c.adjectives.length ? <p className="ftext hsg-txt"><b>Described as:</b> {c.adjectives.join(", ")}</p> : null}
             {says.length ? <p className="ftext hsg-txt"><b>Sayings:</b> {says.join("; ")}</p> : null}
           </Panel>
         </div>
+
+        {trans ? (
+          <Panel title={<>Transformation · {trans.name}</>} src={trans.src} className="hsg-trans">
+            <div data-testid="sheet-transformation">
+              {trans.features.map((f) => <Ft key={f.id} name={f.name} text={f.summary} />)}
+              <p className="hsg-note sh-rule">Needs your GM&apos;s permission. Not counted in the domain card limit.</p>
+            </div>
+          </Panel>
+        ) : null}
 
         <Panel title={<>Domain cards · Loadout {cards.length} of 5</>} src={core(21)} className="hsg-loadout">
           <ul className="hsg-deck cards">

@@ -1,0 +1,3 @@
+{
+  "transformations.werewolf.wolf-form.numbers": { "value": ["1", "1d10"], "why": "page image pdf 41 prints a 1d10 bonus; the OCR reads it as ldio" }
+}

@@ -1,12 +1,12 @@
 "use client";
 import { useState } from "react";
 import { ancestryFeatures } from "../../lib/builder/derive";
-import { ANCESTRIES, CLASSES, COMMUNITIES, ARMORS, getAncestry, getClass, getCommunity, getSubclass, subclassesOf, tier1Weapons, WEAPONS } from "../../lib/builder/data";
-import { core } from "../../lib/builder/cite";
+import { ANCESTRIES, CLASSES, COMMUNITIES, ARMORS, TRANSFORMATIONS, adjectiveForRoll, adjectivesOf, getSuggested, getAncestry, getClass, getCommunity, getSubclass, subclassesOf, tier1Weapons, WEAPONS } from "../../lib/builder/data";
+import { core, hf } from "../../lib/builder/cite";
 import { COMBAT_TRAINING, ELEMENTS, ELEMENT_SRC, GOLD_SRC, GOLD_UNITS, MAX_HOMEBREW_TEXT, TRAITS, TRAIT_VERBS } from "../../lib/builder/rules";
 import { homebrewIssues, type StepId } from "../../lib/builder/validate";
 import type { AncestryRec, Character, Derived, Issue, Trait, WeaponRec } from "../../lib/builder/types";
-import { Brew, Cite, Flag, Row, Errors, Feat, FeatRow, Group, GroupLabel, Intro, Opt, Reading, SIGILS, Sub, SubGroup, tabFor, BookTag } from "./ui";
+import { Brew, Cite, GuideCite, Flag, Row, Errors, Feat, FeatRow, Group, GroupLabel, Intro, Opt, Reading, SIGILS, Sub, SubGroup, tabFor, BookTag } from "./ui";
 import { Sv } from "./BuilderRoot";
 
 export interface StepProps { c: Character; set: (f: (c: Character) => Character) => void; d: Derived; issues: Issue[] }
@@ -178,7 +178,7 @@ export function StepHeritage({ c, set }: StepProps) {
       <GroupLabel>Community</GroupLabel>
       <Group label="Community" grid>
         {COMMUNITIES.map((k) => (
-          <Opt key={k.id} id={`c-${k.id}`} name={k.name} book={k.book} wide src={k.src} checked={c.communityId === k.id} tab={comTab(k.id) && true} onPick={() => set((x) => ({ ...x, communityId: k.id }))} facts={k.feature.name}>
+          <Opt key={k.id} id={`c-${k.id}`} name={k.name} book={k.book} wide src={k.src} checked={c.communityId === k.id} tab={comTab(k.id) && true} onPick={() => set((x) => (x.communityId === k.id ? x : { ...x, communityId: k.id, adjectives: [] }))} facts={k.feature.name}>
             <FeatRow name={k.feature.name} text={k.feature.summary} />
             {k.id === "orderborne" ? (
               <div className="feat"><span className="feat-k">Your three sayings</span>
@@ -189,6 +189,61 @@ export function StepHeritage({ c, set }: StepProps) {
           </Opt>
         ))}
       </Group>
+
+      <Adjectives c={c} set={set} />
+      <TransformationPick c={c} set={set} />
+    </>
+  );
+}
+
+/** The six adjectives the book prints for the community: tick any, or roll a d6 for the one at that position. */
+function Adjectives({ c, set }: Pick<StepProps, "c" | "set">) {
+  const [rolled, setRolled] = useState<string | null>(null);
+  const com = getCommunity(c.communityId), list = adjectivesOf(c.communityId);
+  if (!com || !list.length) return null;
+  const toggle = (w: string) => set((x) => ({ ...x, adjectives: x.adjectives.includes(w) ? x.adjectives.filter((y) => y !== w) : [...x.adjectives, w] }));
+  const roll = () => {
+    const r = Math.floor(Math.random() * 6) + 1, w = adjectiveForRoll(c.communityId, r)!;
+    setRolled(`You rolled a ${r}: ${w}.`);
+    set((x) => (x.adjectives.includes(w) ? x : { ...x, adjectives: [...x.adjectives, w] }));
+  };
+  return (
+    <div data-testid="adjectives">
+      <GroupLabel>{com.name} adjectives (optional)</GroupLabel>
+      <div className="hsg-formcard hsg-cut">
+        <p className="sh-note">The book describes {com.name} people as often: tick the ones that fit your character, or roll a d6 for one. <Cite src={com.src} /></p>
+        <div className="hsg-values" role="group" aria-label={`${com.name} adjectives`}>
+          {list.map((w, i) => {
+            const on = c.adjectives.includes(w);
+            return <button key={w} type="button" className={`bbtn hsg-btn ${on ? "hsg-btn--hope" : "hsg-btn--ghost"}`} aria-pressed={on} data-adj={w} onClick={() => toggle(w)}><span aria-hidden="true">{i + 1}. </span>{w}</button>;
+          })}
+        </div>
+        <div className="hsg-values">
+          <button type="button" className="bbtn hsg-btn hsg-btn--ghost" data-testid="adj-roll" onClick={roll}>Roll d6</button>
+          <span className="sh-note" role="status" data-testid="adj-rolled">{rolled ?? ""}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Optional H&F transformation: one at most, needs the GM's permission, not part of the domain card limit. */
+function TransformationPick({ c, set }: Pick<StepProps, "c" | "set">) {
+  const ids = ["none-t", ...TRANSFORMATIONS.map((t) => t.id)], tab = tabFor(ids, c.transformationId ?? "none-t");
+  return (
+    <>
+      <GroupLabel>Transformation (optional)</GroupLabel>
+      <p className="sh-note">A transformation brings a benefit and a drawback. It needs your GM&apos;s permission, you can have only one, and it does not count against your domain card limit. <Cite src={hf(34)} /></p>
+      <Group label="Transformation" grid>
+        <Opt id="none-t" name="No transformation" checked={!c.transformationId} tab={tab("none-t")} onPick={() => set((x) => ({ ...x, transformationId: null }))} facts="Most characters take none." />
+        {TRANSFORMATIONS.map((t) => (
+          <Opt key={t.id} id={t.id} name={t.name} book={t.book} wide src={t.src} checked={c.transformationId === t.id} tab={tab(t.id)} onPick={() => set((x) => ({ ...x, transformationId: t.id }))}
+            facts={<><b>Needs GM permission</b> · {t.features.map((f) => f.name).join(" · ")}</>}>
+            <p className="sh-note">{t.blurb}</p>
+            {t.features.map((f) => <FeatRow key={f.id} name={f.name} text={f.summary} />)}
+          </Opt>
+        ))}
+      </Group>
     </>
   );
 }
@@ -196,6 +251,7 @@ export function StepHeritage({ c, set }: StepProps) {
 /* ---------------- Step 3: traits ---------------- */
 export function StepTraits({ c, set, d }: StepProps) {
   const [sel, setSel] = useState<number | null>(null);
+  const cls = getClass(c.classId), sug = getSuggested(c.classId);
   const pool = [2, 1, 1, 0, 0, -1];
   const used = TRAITS.map((t) => c.traits[t]).filter((v): v is number => v !== null);
   const remaining = [...pool]; for (const v of used) { const i = remaining.indexOf(v); if (i >= 0) remaining.splice(i, 1); }
@@ -209,6 +265,19 @@ export function StepTraits({ c, set, d }: StepProps) {
   return (
     <>
       <Intro eyebrow="Your strengths" title="Assign traits">Give each of the six traits one of these values: +2, +1, +1, 0, 0, −1. Tap a value, then tap a trait. Tap a filled trait to clear it. <Cite src={core(17)} /></Intro>
+      <GroupLabel>Suggested traits</GroupLabel>
+      <div className="hsg-formcard hsg-cut" data-testid="suggested-traits">
+        {!cls ? <p className="sh-note">Pick a class first to see what its guide suggests.</p> : sug ? (
+          <>
+            <p className="sh-note">The class guide suggests these for a {cls.name}: <GuideCite src={sug.src} /></p>
+            <ul className="hsg-values" aria-label={`Suggested traits for ${cls.name}`}>
+              {TRAITS.map((t) => <li key={t} className="hsg-sug" data-sug={t}><span>{cap(t)}</span> <b>{fmt(sug.traits[t])}</b></li>)}
+            </ul>
+            <button type="button" className="bbtn hsg-btn hsg-btn--hope" data-testid="use-suggested" onClick={() => { set((x) => ({ ...x, traits: { ...sug.traits } })); setSel(null); }}>Use suggested traits for {cls.name}</button>
+            <p className="sh-note">This fills all six. You can still change any of them below.</p>
+          </>
+        ) : <p className="sh-note">The class guides and Hope &amp; Fear print no suggested traits for {cls.name}, so there is nothing to fill in. Assign the values yourself below.</p>}
+      </div>
       <GroupLabel>Values left</GroupLabel>
       <div className="hsg-values" role="group" aria-label="Values left to assign">
         {shown.length === 0 ? <span className="sh-note">All six values are placed.</span> : shown.map((v) => (
@@ -282,6 +351,7 @@ const dmg = (w: WeaponRec) => `${w.damage.dice}${w.damage.mod ? `+${w.damage.mod
 export function StepEquipment({ c, set, d }: StepProps) {
   const cls = getClass(c.classId);
   const warrior = cls?.id === COMBAT_TRAINING.classId;
+  const sug = getSuggested(c.classId);
   const setFc = (k: string, v: string) => set((x) => ({ ...x, featureChoices: { ...x.featureChoices, [k]: v } }));
   const primaries = tier1Weapons().filter((w) => w.slot !== "secondary"), secondaries = tier1Weapons().filter((w) => w.slot === "secondary");
   const primary = WEAPONS.find((w) => w.id === c.primaryId);
@@ -307,6 +377,9 @@ export function StepEquipment({ c, set, d }: StepProps) {
     <>
       <Intro eyebrow="What you carry" title="Starting equipment">Take one two-handed primary weapon, or one one-handed primary and one one-handed secondary. Then one armor, a potion and one of your class items. <Cite src={core(18)} /></Intro>
 
+      {sug ? (
+        <p className="sh-note" data-testid="gear-hint">Class guide hint for a {cls?.name}: {sug.primaryWeapon.name}{sug.secondaryWeapon ? `, with a ${sug.secondaryWeapon.name}` : ""}, and {sug.armor.name}. It is only a suggestion: pick whatever you like. <GuideCite src={sug.src} /></p>
+      ) : null}
       <GroupLabel>Primary weapon</GroupLabel>
       <Group label="Primary weapon" grid>
         {cls?.grantedWeapon ? none("none-p", "No weapon", !c.primaryId, () => set((x) => ({ ...x, primaryId: null, secondaryId: null })), tabP("none-p"), `Use ${cls.grantedWeapon.name}: d8+d6 physical, +1 Evasion while it is your only weapon.`) : null}

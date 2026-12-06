@@ -1,0 +1,212 @@
+[
+  {
+    "id": "demigod",
+    "name": "Demigod",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 35,
+      "pdf": 36
+    },
+    "blurb": "A mortal carrying the blood of a god, powerful but burdened by divine expectations.",
+    "needsGmPermission": true,
+    "questionCount": 6,
+    "features": [
+      {
+        "id": "gifted",
+        "name": "Gifted",
+        "summary": "You get a +1 bonus on action rolls, reaction rolls, and damage rolls.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 35,
+          "pdf": 36
+        }
+      },
+      {
+        "id": "weight-of-divinity",
+        "name": "Weight of Divinity",
+        "summary": "Whenever you fail a roll, you must mark a Stress, or else the GM gains a Fear.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 35,
+          "pdf": 36
+        }
+      }
+    ]
+  },
+  {
+    "id": "ghost",
+    "name": "Ghost",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 36,
+      "pdf": 37
+    },
+    "blurb": "A spirit bound to the Mortal Realm by a goal it has yet to finish.",
+    "needsGmPermission": true,
+    "questionCount": 6,
+    "features": [
+      {
+        "id": "unfinished-business",
+        "name": "Unfinished Business",
+        "summary": "With your GM, decide what purpose or desire anchors you to the Mortal Realm. Once you fulfill it, you pass through the veil of death.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 36,
+          "pdf": 37
+        }
+      },
+      {
+        "id": "ephemeral",
+        "name": "Ephemeral",
+        "summary": "Your body flickers between solid and incorporeal. You resist physical damage but take double magic damage, and you can mark 2 Stress to briefly pass through a solid object.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 36,
+          "pdf": 37
+        }
+      }
+    ]
+  },
+  {
+    "id": "reanimated",
+    "name": "Reanimated",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 37,
+      "pdf": 38
+    },
+    "blurb": "A corpse restored to life as undead, needing materials to keep its body going.",
+    "needsGmPermission": true,
+    "questionCount": 6,
+    "features": [
+      {
+        "id": "corpse",
+        "name": "Corpse",
+        "summary": "During a rest you can clear Hit Points only if you can get remains from a recently dead creature. Describe how you use them to maintain your body.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 37,
+          "pdf": 38
+        }
+      },
+      {
+        "id": "wont-stay-dead",
+        "name": "Won't Stay Dead",
+        "summary": "If you choose the Risk It All death move and fail, you can permanently mark a Hit Point to succeed instead, still using the Hope Die's value to clear Hit Points and Stress. Permanently marking your last Hit Point means you pass through the veil of death.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 37,
+          "pdf": 38
+        }
+      }
+    ]
+  },
+  {
+    "id": "shapeshifter",
+    "name": "Shapeshifter",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 38,
+      "pdf": 39
+    },
+    "blurb": "A creature able to change its body into any ancestry.",
+    "needsGmPermission": true,
+    "questionCount": 6,
+    "features": [
+      {
+        "id": "change-shape",
+        "name": "Change Shape",
+        "summary": "During a rest, you can use a downtime move to trade your current ancestry for a different one, and you describe how your look changes.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 38,
+          "pdf": 39
+        }
+      },
+      {
+        "id": "only-skin-deep",
+        "name": "Only Skin Deep",
+        "summary": "You benefit from just one feature of your chosen ancestry, picked when you choose that ancestry. A downtime move lets you pick a different feature from that ancestry.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 38,
+          "pdf": 39
+        }
+      }
+    ]
+  },
+  {
+    "id": "vampire",
+    "name": "Vampire",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 39,
+      "pdf": 40
+    },
+    "blurb": "An undead, fanged creature that must drink the blood of the living.",
+    "needsGmPermission": true,
+    "questionCount": 6,
+    "features": [
+      {
+        "id": "fangs",
+        "name": "Fangs",
+        "summary": "Make an attack with a trait of your choice against a target within Melee range. On a success, deal d6 physical damage using your Proficiency.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 39,
+          "pdf": 40
+        }
+      },
+      {
+        "id": "feed",
+        "name": "Feed",
+        "summary": "When a Fangs attack succeeds on a creature that can bleed, you can mark a Stress to feed, placing tokens on this card equal to the Hit Points the target marks, up to 6 held. Before an action roll, spend a token to make your Fear Die a d20. Remove a token on each long rest. With no tokens, you roll action and reaction rolls with disadvantage.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 39,
+          "pdf": 40
+        }
+      }
+    ]
+  },
+  {
+    "id": "werewolf",
+    "name": "Werewolf",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 40,
+      "pdf": 41
+    },
+    "blurb": "A person who turns into a huge supernatural wolf, risking a violent rampage.",
+    "needsGmPermission": true,
+    "questionCount": 6,
+    "features": [
+      {
+        "id": "wolf-form",
+        "name": "Wolf Form",
+        "summary": "When you mark 1 or more Hit Points, you can mark a Stress to enter Wolf Form. In it you gain a 1d10 bonus to attack and damage rolls, but gaining a Hope also forces you to mark a Stress. It lasts until you enter your Howling Rampage or take a rest.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 40,
+          "pdf": 41
+        }
+      },
+      {
+        "id": "howling-rampage",
+        "name": "Howling Rampage",
+        "summary": "If you mark your last Stress while in Wolf Form, you rampage: roll a number of d20s equal to your tier and deal that much physical damage to every creature within Very Close range, then leave Wolf Form.",
+        "src": {
+          "book": "hope-and-fear",
+          "page": 40,
+          "pdf": 41
+        }
+      }
+    ]
+  }
+]

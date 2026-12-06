@@ -12,7 +12,7 @@ export function newId(): string {
 export function newCharacter(now = new Date().toISOString(), id = newId()): Character {
   return {
     schema: 1, id, created: now, updated: now, name: "", pronouns: "", description: "", level: 1,
-    classId: null, subclassId: null, featureChoices: {}, ancestry: null, communityId: null, adjectives: [],
+    classId: null, subclassId: null, featureChoices: {}, ancestry: null, communityId: null, adjectives: [], transformationId: null,
     traits: emptyTraits(), primaryId: null, secondaryId: null, armorId: null, potion: null, classItem: null,
     spellFocus: "", gold: STARTING_GOLD, experiences: [{ text: "" }, { text: "" }], domainCardIds: [],
     background: [], connections: [], customEntries: [], dataVersion: DATA_VERSION,

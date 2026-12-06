@@ -1,0 +1,257 @@
+[
+  {
+    "communityId": "highborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 73,
+      "pdf": 74
+    },
+    "adjectives": [
+      "amiable",
+      "candid",
+      "conniving",
+      "enterprising",
+      "ostentatious",
+      "unflappable"
+    ]
+  },
+  {
+    "communityId": "loreborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 74,
+      "pdf": 75
+    },
+    "adjectives": [
+      "direct",
+      "eloquent",
+      "inquisitive",
+      "patient",
+      "rhapsodic",
+      "witty"
+    ]
+  },
+  {
+    "communityId": "orderborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 75,
+      "pdf": 76
+    },
+    "adjectives": [
+      "ambitious",
+      "benevolent",
+      "pensive",
+      "prudent",
+      "sardonic",
+      "stoic"
+    ]
+  },
+  {
+    "communityId": "ridgeborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 76,
+      "pdf": 77
+    },
+    "adjectives": [
+      "bold",
+      "hardy",
+      "indomitable",
+      "loyal",
+      "reserved",
+      "stubborn"
+    ]
+  },
+  {
+    "communityId": "seaborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 77,
+      "pdf": 78
+    },
+    "adjectives": [
+      "candid",
+      "cooperative",
+      "exuberant",
+      "fierce",
+      "resolute",
+      "weathered"
+    ]
+  },
+  {
+    "communityId": "slyborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 78,
+      "pdf": 79
+    },
+    "adjectives": [
+      "calculating",
+      "clever",
+      "formidable",
+      "perceptive",
+      "shrewd",
+      "tenacious"
+    ]
+  },
+  {
+    "communityId": "underborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 79,
+      "pdf": 80
+    },
+    "adjectives": [
+      "composed",
+      "elusive",
+      "indomitable",
+      "innovative",
+      "resourceful",
+      "unpretentious"
+    ]
+  },
+  {
+    "communityId": "wanderborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 80,
+      "pdf": 81
+    },
+    "adjectives": [
+      "inscrutable",
+      "magnanimous",
+      "mirthful",
+      "reliable",
+      "savvy",
+      "unorthodox"
+    ]
+  },
+  {
+    "communityId": "wildborne",
+    "book": "core",
+    "src": {
+      "book": "core",
+      "page": 81,
+      "pdf": 82
+    },
+    "adjectives": [
+      "hardy",
+      "loyal",
+      "nurturing",
+      "reclusive",
+      "sagacious",
+      "vibrant"
+    ]
+  },
+  {
+    "communityId": "duneborne",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 27,
+      "pdf": 28
+    },
+    "adjectives": [
+      "adaptable",
+      "centered",
+      "collaborative",
+      "devoted",
+      "cheerful",
+      "observant"
+    ]
+  },
+  {
+    "communityId": "freeborne",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 28,
+      "pdf": 29
+    },
+    "adjectives": [
+      "optimistic",
+      "guarded",
+      "courageous",
+      "joyful",
+      "subversive",
+      "traumatized"
+    ]
+  },
+  {
+    "communityId": "frostborne",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 29,
+      "pdf": 30
+    },
+    "adjectives": [
+      "cunning",
+      "gregarious",
+      "intrepid",
+      "purposeful",
+      "quiet",
+      "warm"
+    ]
+  },
+  {
+    "communityId": "hearthborne",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 30,
+      "pdf": 31
+    },
+    "adjectives": [
+      "careful",
+      "generous",
+      "insular",
+      "loquacious",
+      "smiley",
+      "traditional"
+    ]
+  },
+  {
+    "communityId": "reborne",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 31,
+      "pdf": 32
+    },
+    "adjectives": [
+      "curious",
+      "hopeful",
+      "innocent",
+      "isolated",
+      "mournful",
+      "uncanny"
+    ]
+  },
+  {
+    "communityId": "warborne",
+    "book": "hope-and-fear",
+    "src": {
+      "book": "hope-and-fear",
+      "page": 32,
+      "pdf": 33
+    },
+    "adjectives": [
+      "strategic",
+      "devastated",
+      "determined",
+      "calculating",
+      "unwavering",
+      "devoted"
+    ]
+  }
+]
