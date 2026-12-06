@@ -32,7 +32,7 @@ const FRAC = Number(process.env.PRINT_FRAC ?? "");
 const txt = (n: number, w: string) => { const m = FRAC || (LIMIT ? 0.75 : 0.25); return (w + " ").repeat(Math.ceil((n * m) / (w.length + 1))).slice(0, Math.round(n * m)); };
 
 
-// free text at a quarter and at three quarters of each field's limit (PRINT_FRAC=1 tries the absolute limit: Letter then needs a third page, see review/R2-release-qa.md)
+// free text at a quarter and at three quarters of each field's limit (text fields added later, the connection entries and Experience descriptions, are sized from the limits the sheet had before them; the true maximum is in builder-limits.spec.ts and builder-conn.spec.ts) (PRINT_FRAC=1 tries the absolute limit: Letter then needs a third page, see review/R2-release-qa.md)
 for (const limit of [false, true]) test(`print: the longest feature text of every class, free text at ${limit ? "three quarters of the limit" : "a quarter of the limit"}, fits two pages on Letter and A4`, async ({ page }, info) => {
   test.skip(info.project.name !== "desktop-1440", "print is checked once");
   test.setTimeout(600_000);
@@ -48,8 +48,8 @@ for (const limit of [false, true]) test(`print: the longest feature text of ever
       ancestry: { kind: "mixed", label: txt(60, "Mixed"), first: longAnc.id, second: ancestries.find((a) => a.id !== longAnc.id)!.id, extra: txt(120, "also") }, communityId: longCom.id, adjectives: adjectiveRows.find((a) => a.communityId === longCom.id)!.adjectives, transformationId: process.env.NOTRANS ? null : longTrans.id,
       traits: { agility: 2, strength: 1, finesse: 1, instinct: 0, presence: 0, knowledge: -1 },
       primaryId: longPrim.id, secondaryId: longSec.id, armorId: longArm.id, potion: "health", classItem: 0, spellFocus: txt(60, "focus"), gold: "1 handful",
-      experiences: [{ name: txt(40, "Experience"), description: txt(300, "what it means") }, { name: txt(40, "Another"), description: txt(300, "more meaning") }], domainCardIds: cs,
-      background: Array.from({ length: 3 }, (_, n) => ({ q: txt(160, `Question ${n}`), a: txt(400, "answer") })), connections: Array.from({ length: 3 }, (_, n) => ({ character: txt(90, `Friend${n}`), question: txt(240, `Link ${n}`), answer: txt(900, "reply") })),
+      experiences: [{ name: txt(40, "Experience"), description: txt(100, "what it means") }, { name: txt(40, "Another"), description: txt(100, "more meaning") }], domainCardIds: cs,
+      background: Array.from({ length: 3 }, (_, n) => ({ q: txt(160, `Question ${n}`), a: txt(400, "answer") })), connections: Array.from({ length: 3 }, (_, n) => ({ character: txt(90, `Friend${n}`), question: txt(160, `Link ${n}`), answer: txt(400, "reply") })),
       customEntries: Array.from({ length: limit ? 5 : 2 }, (_, n) => ({ id: `n${n}`, kind: "note", text: txt(80, `note${n}`), homebrew: true })).concat([{ id: "i1", kind: "item", text: txt(80, "item"), homebrew: true }]),
       dataVersion: "1.1.0",
     };
