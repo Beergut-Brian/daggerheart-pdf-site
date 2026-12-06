@@ -30,6 +30,11 @@ export const COMBAT_TRAINING = { classId: "warrior", featureId: "combat-training
 /** Mage Robes, Enchanted: the Spellcast trait is added to damage thresholds (H&F p.52). */
 export const ENCHANTED = { armorId: "mage-robes", src: hf(52) } as const;
 
+/** The Valor card Bare Bones (Core p.341): with no armor, base Armor Score = 3 + Strength and base thresholds 9 / 19 at Tier 1. */
+/** Set on featureChoices when taking the card off clears Bare Bones armor, so the equipment step can say so. */
+export const BARE_BONES_NOTICE = "bare-bones-notice";
+export const BARE_BONES = { cardId: "bare-bones", armorId: "bare-bones", domain: "valor", baseScore: 3, thresholds: { major: 9, severe: 19 }, src: core(341) } as const;
+
 /** DHB13 a: Stalwart's three permanent threshold bonuses add together (+1, +3, +6). */
 export const STALWART_CUMULATIVE = true;
 /** DHB14 a: mixed ancestry is the first feature of one ancestry plus the second feature of another. */
@@ -50,6 +55,7 @@ export const READINGS: Reading[] = [
   { id: "DHB16", title: "Multiclass grants", text: "Our reading (level-up, later): a multiclass gives the class feature, one foundation card and one domain only.", src: core(111) },
   { id: "DHB17", title: "Starting gold", text: "Our reading: the book gives no number for the handful of gold, so the field is free.", src: core(104) },
   { id: "DHB18", title: "Threshold bonuses", text: "Our reading: \"+N to damage thresholds\" applies to Major and Severe both.", src: core(114) },
+  { id: "BB1", title: "Bare Bones thresholds", text: "Our reading: the card's 9 / 19 are base thresholds at Tier 1, so your level is added on top the way it is for armor (10 / 20 at level 1). Armor Score is 3 plus your Strength.", src: core(341) },
 ];
 
 /** Sorcerer, Elemental Origin: the element chosen at creation (Core p.46). */

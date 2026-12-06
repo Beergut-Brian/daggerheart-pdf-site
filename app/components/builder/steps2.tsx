@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { ancestryFeatures } from "../../lib/builder/derive";
 import { CARDS, getTransformation, getAncestry, getArmor, getCard, getClass, getCommunity, getQuestions, getSubclass, getWeapon } from "../../lib/builder/data";
 import { core } from "../../lib/builder/cite";
-import { MAX_ANSWER, MAX_DESCRIPTION, MAX_EXPERIENCE_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, MAX_NAME, MAX_PRONOUNS, MAX_QUESTION, READINGS } from "../../lib/builder/rules";
+import { BARE_BONES, BARE_BONES_NOTICE, MAX_ANSWER, MAX_DESCRIPTION, MAX_EXPERIENCE_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, MAX_NAME, MAX_PRONOUNS, MAX_QUESTION, READINGS } from "../../lib/builder/rules";
 import { homebrewIssues, isComplete, type StepId } from "../../lib/builder/validate";
 import type { Character, Issue } from "../../lib/builder/types";
 import { Brew, Check, Cite, Errors, FeatRow, GroupLabel, Intro, Reading, Reason, Row, Sub, SubGroup } from "./ui";
@@ -127,10 +127,17 @@ export function StepCards({ c, set, d }: StepProps) {
   const cls = getClass(c.classId);
   const want = d.domainCardCount;
   if (!cls) return (<><Intro eyebrow="Your loadout" title="Domain cards">Pick a class first (step 1); its two domains offer your cards.</Intro></>);
-  const toggle = (id: string) => set((x) => ({ ...x, domainCardIds: x.domainCardIds.includes(id) ? x.domainCardIds.filter((y) => y !== id) : [...x.domainCardIds, id] }));
+  // Taking the Bare Bones card off while Bare Bones armor is chosen sets armor to none; the equipment step says so
+  const toggle = (id: string) => set((x) => {
+    const had = x.domainCardIds.includes(id);
+    const next = { ...x, domainCardIds: had ? x.domainCardIds.filter((y) => y !== id) : [...x.domainCardIds, id] };
+    if (had && id === BARE_BONES.cardId && x.armorId === BARE_BONES.armorId) return { ...next, armorId: null, featureChoices: { ...x.featureChoices, [BARE_BONES_NOTICE]: "removed" } };
+    return next;
+  });
   return (
     <>
       <Intro eyebrow="Your loadout" title="Domain cards">Pick {want} level 1 cards from your class&rsquo;s two domains, in any split. {want === 3 ? "School of Knowledge gets one extra card. " : ""}You have {c.domainCardIds.length} of {want}. <Cite src={core(21)} /></Intro>
+      {c.domainCardIds.includes(BARE_BONES.cardId) && getArmor(c.armorId) ? <p className="sh-note" data-testid="bb-info">You hold the Bare Bones card but wear armor, so the card does nothing. It only applies when you wear no armor.</p> : null}
       {c.domainCardIds.length >= want ? <p className="sh-note" role="status">You have all {want} cards. Untick one to pick a different card.</p> : null}
       {cls.domains.map((dom) => {
         const list = CARDS.filter((k) => k.domain === dom && k.level === 1);
@@ -180,7 +187,7 @@ export function Review({ c, d, issues }: StepProps) {
     { step: "heritage", label: "Heritage", value: [anc, com?.name, tr ? `${tr.name} (transformation, needs GM permission)` : null].filter(Boolean).join(" · ") || none },
     { step: "traits", label: "Traits", value: Object.entries(d.traits).map(([t, v]) => `${cap(t)} ${v.base === null ? "–" : (v.base > 0 ? "+" : "") + v.base}`).join(", ") },
     { step: "numbers", label: "Numbers", value: `Evasion ${d.evasion}, HP ${d.hp}, Stress ${d.stress}, Hope ${d.hope}` },
-    { step: "equipment", label: "Equipment", value: [getWeapon(c.primaryId)?.name, getWeapon(c.secondaryId)?.name, arm?.name ?? "no armor"].filter(Boolean).join(", ") },
+    { step: "equipment", label: "Equipment", value: [getWeapon(c.primaryId)?.name, getWeapon(c.secondaryId)?.name, arm?.name ?? (d.bareBones ? "Bare Bones (no armor)" : "no armor")].filter(Boolean).join(", ") },
     { step: "background", label: "Background", value: c.name.trim() || "Unnamed" },
     { step: "experiences", label: "Experiences", value: <span className="hsg-review-exp">{d.experiences.map((e, i) => <span key={i} style={{ display: "block" }}>{e.name || "(blank)"} {e.bonus >= 0 ? "+" : ""}{e.bonus}{e.description ? <small className="hsg-note" style={{ display: "block" }}>{e.description}</small> : null}</span>)}</span> },
     { step: "cards", label: "Domain cards", value: c.domainCardIds.map((i) => getCard(i)?.name).filter(Boolean).join(", ") || none },
@@ -188,12 +195,13 @@ export function Review({ c, d, issues }: StepProps) {
   ];
   const errs = issues.filter((i) => i.level === "error"), warns = issues.filter((i) => i.level === "warn");
   const ok = isComplete(issues);
-  const read = READINGS.filter((r) => (r.id === "DHB13" && sub?.id === "stalwart") || (r.id === "DHB14" && c.ancestry?.kind === "mixed") || (r.id === "DHB15" && sub?.id === "beastbound") || r.id === "DHB17" || (r.id === "DHB18" && !!arm));
+  const read = READINGS.filter((r) => (r.id === "DHB13" && sub?.id === "stalwart") || (r.id === "DHB14" && c.ancestry?.kind === "mixed") || (r.id === "DHB15" && sub?.id === "beastbound") || r.id === "DHB17" || (r.id === "DHB18" && !!arm) || (r.id === "BB1" && d.bareBones));
   return (
     <>
       <Intro eyebrow="One last look" title="Review">Check every choice. Each row has an Edit link back to its step.</Intro>
       {errs.length ? <div role="alert" data-testid="review-errors">{errs.map((i: Issue) => <Reason key={i.id + i.message} src={i.src}><b>{STEP_TITLES[i.step as StepId]?.long ?? i.step}: {i.message}</b> <Link className="linkish" href={`/builder/edit?c=${c.id}&step=${i.step}`}>Fix<span className="sr-only"> {i.message}</span></Link></Reason>)}</div> : null}
       {warns.map((i) => <Reason key={i.id + i.message} src={i.src}><b>Heads up. {i.message}</b></Reason>)}
+      {issues.filter((i) => i.level === "info").map((i) => <p className="sh-note" key={i.id} data-testid="review-info">Note: {i.message} {i.src ? <Cite src={i.src} /> : null}</p>)}
       <ul className="opts hsg-opts review">
         {rows.map((r) => (
           <Row key={r.step} h="h2" name={r.label} meta={r.value}

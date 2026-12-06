@@ -1,6 +1,6 @@
 /** Derived numbers. Pure: character + rules data in, numbers and "why?" rows out. Nothing is stored. */
 import { getArmor, getClass, getSubclass, getWeapon, getAncestry } from "./data";
-import { COMBAT_TRAINING, ENCHANTED, STALWART_CUMULATIVE, TRAITS } from "./rules";
+import { BARE_BONES, COMBAT_TRAINING, ENCHANTED, STALWART_CUMULATIVE, TRAITS } from "./rules";
 import { core } from "./cite";
 import type { Character, Derived, Effect, Feature, Src, Trait, WeaponView, WhyRow } from "./types";
 import rules from "../../data/daggerheart/rules.json";
@@ -69,11 +69,19 @@ export function derive(c: Character, opts: DeriveOptions = {}): Derived {
 
   // Armor Score and thresholds (DHB18 a: threshold bonuses hit Major and Severe both)
   const asWhy: WhyRow[] = [], thWhy: WhyRow[] = [];
-  let armorScore = 0, major = level, severe = 2 * level;
+  let armorScore = 0, major = level, severe = 2 * level, bareBones = false;
   if (armor) {
     armorScore = armor.baseScore; major = armor.baseThresholds.major + level; severe = armor.baseThresholds.severe + level;
     asWhy.push({ label: `${armor.name}, base Armor Score`, value: String(armor.baseScore), src: armor.src });
     thWhy.push({ label: `${armor.name}, base thresholds`, value: `${armor.baseThresholds.major} / ${armor.baseThresholds.severe}`, src: armor.src });
+    thWhy.push({ label: "Your level, added to both", value: sign(level), src: SRC.level });
+  } else if (c.domainCardIds.includes(BARE_BONES.cardId)) {
+    bareBones = true;
+    const str = traits.strength.effective ?? 0;
+    armorScore = BARE_BONES.baseScore + str; major = BARE_BONES.thresholds.major + level; severe = BARE_BONES.thresholds.severe + level;
+    asWhy.push({ label: "Bare Bones, base Armor Score", value: String(BARE_BONES.baseScore), src: BARE_BONES.src });
+    asWhy.push({ label: "Your Strength", value: sign(str), src: BARE_BONES.src });
+    thWhy.push({ label: "Bare Bones, base thresholds", value: `${BARE_BONES.thresholds.major} / ${BARE_BONES.thresholds.severe}`, src: BARE_BONES.src });
     thWhy.push({ label: "Your level, added to both", value: sign(level), src: SRC.level });
   } else {
     asWhy.push({ label: "No armor: Armor Score 0", value: "0", src: SRC.armor });
@@ -119,7 +127,7 @@ export function derive(c: Character, opts: DeriveOptions = {}): Derived {
   const domainCardCount = rules.startingDomainCards.count + total("domainCards");
   return {
     proficiency: prof, level, traits, evasion, hp, stress, hope: rules.startingHope.value, hopeMax: rules.startingHope.max,
-    raw: { hp: rawHp, stress: rawStress, armorScore: rawArmor }, armorScore, thrMajor: major, thrSevere: severe, hasArmor: !!armor, spellcastTrait: spellcast, weapons, domainCardCount, tideTokenMax: c.communityId === "seaborne" ? level : 0, experiences,
+    raw: { hp: rawHp, stress: rawStress, armorScore: rawArmor }, armorScore, thrMajor: major, thrSevere: severe, hasArmor: !!armor || bareBones, bareBones, spellcastTrait: spellcast, weapons, domainCardCount, tideTokenMax: c.communityId === "seaborne" ? level : 0, experiences,
     why: {
       evasion: evWhy, hp: hpWhy, stress: stWhy,
       hope: [{ label: "You start with 2 Hope, up to 6", value: "2", src: rules.startingHope.src as Src }],

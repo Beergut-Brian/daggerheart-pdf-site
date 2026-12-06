@@ -3,7 +3,7 @@ import type { ReactNode, Ref } from "react";
 import { ancestryFeatures } from "../../lib/builder/derive";
 import { getAncestry, getCard, getClass, getCommunity, getTransformation, getQuestions, getSubclass, getArmor } from "../../lib/builder/data";
 import { core } from "../../lib/builder/cite";
-import { GOLD_SRC, TRAITS, TRAIT_VERBS } from "../../lib/builder/rules";
+import { BARE_BONES, GOLD_SRC, TRAITS, TRAIT_VERBS } from "../../lib/builder/rules";
 import type { Character, Derived, Src } from "../../lib/builder/types";
 import { Sv } from "./BuilderRoot";
 import { Brew, Cite, Dom } from "./ui";
@@ -75,7 +75,7 @@ const CHOICE_LABELS: Record<string, string> = {
 };
 
 export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref?: Ref<HTMLHeadingElement> }) {
-  const cls = getClass(c.classId), sub = getSubclass(c.subclassId), com = getCommunity(c.communityId), arm = getArmor(c.armorId);
+  const cls = getClass(c.classId), sub = getSubclass(c.subclassId), com = getCommunity(c.communityId), arm = getArmor(c.armorId), bb = d.bareBones ? getCard(BARE_BONES.cardId) : null;
   const anc = c.ancestry?.kind === "single" ? getAncestry(c.ancestry.id) : null;
   const mx = c.ancestry?.kind === "mixed" ? c.ancestry : null;
   const heritage = [mx ? (mx.label.trim() || `${getAncestry(mx.first)?.name} / ${getAncestry(mx.second)?.name}`) : anc?.name, com?.name].filter(Boolean).join(" · ");
@@ -190,7 +190,7 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
                 <b className="hsg-thr__severe" data-sheet="severe">{d.thrSevere}</b>
                 <div><span>Severe</span><small>Mark 3 HP</small></div>
               </div>
-              <p className="hsg-note sh-rule">{arm ? `Your level is already added: ${arm.name} ${arm.baseThresholds.major} / ${arm.baseThresholds.severe}, plus ${d.level}.` : `No armor: Major is your level, Severe is twice your level.`}</p>
+              <p className="hsg-note sh-rule">{arm ? `Your level is already added: ${arm.name} ${arm.baseThresholds.major} / ${arm.baseThresholds.severe}, plus ${d.level}.` : bb ? `Your level is already added: Bare Bones ${BARE_BONES.thresholds.major} / ${BARE_BONES.thresholds.severe}, plus ${d.level}.` : `No armor: Major is your level, Severe is twice your level.`}</p>
               <div className="hsg-track"><span className="hsg-lbl">HP</span><Pips n={d.hp} label={`${d.hp} Hit Point slots`} /></div>
               <div className="hsg-track"><span className="hsg-lbl">Stress</span><Pips n={d.stress} shape="dia" label={`${d.stress} Stress slots`} /></div>
             </Panel>
@@ -226,12 +226,12 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
               {wpn(0, "Primary")}
               {wpn(1, "Secondary")}
             </Panel>
-            <Panel title="Active armor" src={arm?.src ?? core(114)}>
+            <Panel title="Active armor" src={arm?.src ?? (bb ? BARE_BONES.src : core(114))}>
               <dl className="hsg-kv">
-                <Kv k="Name" full big>{arm?.name ?? "No armor"}</Kv>
-                <Kv k="Base thresholds">{arm ? `${arm.baseThresholds.major} / ${arm.baseThresholds.severe}` : "—"}</Kv>
-                <Kv k="Base score">{arm ? arm.baseScore : 0}</Kv>
-                <Kv k="Feature" full dim={!arm?.feature}>{arm?.feature ? `${arm.feature.name}: ${arm.feature.summary}` : "None"}</Kv>
+                <Kv k="Name" full big>{arm?.name ?? (bb ? "Bare Bones" : "No armor")}</Kv>
+                <Kv k="Base thresholds">{arm ? `${arm.baseThresholds.major} / ${arm.baseThresholds.severe}` : bb ? `${BARE_BONES.thresholds.major} / ${BARE_BONES.thresholds.severe}` : "—"}</Kv>
+                <Kv k="Base score">{arm ? arm.baseScore : bb ? `${BARE_BONES.baseScore} + Strength (${sg(d.traits.strength.effective ?? 0)})` : 0}</Kv>
+                <Kv k="Feature" full dim={!arm?.feature && !bb}>{arm?.feature ? `${arm.feature.name}: ${arm.feature.summary}` : bb ? "Bare Bones: with no armor worn, Armor Score is 3 + Strength and thresholds start at 9 / 19." : "None"}</Kv>
               </dl>
             </Panel>
             <Panel title="Inventory" src={core(19)}>

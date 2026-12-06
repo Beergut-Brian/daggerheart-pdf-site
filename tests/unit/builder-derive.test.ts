@@ -112,5 +112,5 @@ describe("our readings DHB13-18", () => {
     expect([a.thrMajor - b.thrMajor, a.thrSevere - b.thrSevere]).toEqual([2, 2]);
     expect(getArmor("leather-armor")).toBeTruthy();
   });
-  it("each reading has a page and the text says it is ours", () => { expect(READINGS.map((r) => r.id)).toEqual(["DHB13", "DHB14", "DHB15", "DHB16", "DHB17", "DHB18"]); for (const r of READINGS) { expect(r.text).toMatch(/Our reading/); expect(r.src.pdf).toBeGreaterThan(0); } });
+  it("each reading has a page and the text says it is ours", () => { expect(READINGS.map((r) => r.id)).toEqual(["DHB13", "DHB14", "DHB15", "DHB16", "DHB17", "DHB18", "BB1"]); for (const r of READINGS) { expect(r.text).toMatch(/Our reading/); expect(r.src.pdf).toBeGreaterThan(0); } });
 });

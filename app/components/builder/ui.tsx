@@ -56,7 +56,7 @@ export function Errors({ issues, id }: { issues: Issue[]; id?: string }) {
   return (
     <div id={id} role="alert">
       {issues.map((i) => (
-        <Reason key={i.id + i.message} src={i.src}><b>{i.level === "warn" ? "Heads up. " : ""}{i.message}</b></Reason>
+        <Reason key={i.id + i.message} src={i.src}><b>{i.level === "warn" ? "Heads up. " : i.level === "info" ? "Note. " : ""}{i.message}</b></Reason>
       ))}
     </div>
   );
@@ -72,7 +72,7 @@ export const Dom = ({ d, sm = true }: { d: string; sm?: boolean }) => <span clas
 /** One option card in a radio group. The card is the radio; its cite chip is a link beside it. A chosen card shows its details, and can hide them. */
 export function Opt(p: {
   id: string; name: string; book?: string; facts: ReactNode; src?: Src; checked: boolean; tab: boolean; wide?: boolean; sigil?: string; domains?: string[];
-  blocked?: string; onPick: () => void; children?: ReactNode;
+  blocked?: ReactNode; onPick: () => void; children?: ReactNode;
 }) {
   const [shut, setShut] = useState(false);
   const choose = () => { if (!p.blocked) { setShut(false); p.onPick(); } };

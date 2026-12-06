@@ -78,6 +78,8 @@ export interface Derived {
   evasion: number; hp: number; stress: number; hope: number; hopeMax: number;
   raw: { hp: number; stress: number; armorScore: number };
   armorScore: number; thrMajor: number; thrSevere: number; hasArmor: boolean;
+  /** True when the Bare Bones card sets the armor numbers (card held, no armor worn). */
+  bareBones: boolean;
   spellcastTrait: Trait | null;
   weapons: WeaponView[]; domainCardCount: number;
   /** Seaborne "Know the Tide": most tokens the community card holds (= level); 0 for other communities. */
@@ -85,4 +87,4 @@ export interface Derived {
   experiences: { name: string; description: string; bonus: number }[];
   why: Record<"evasion" | "hp" | "stress" | "hope" | "armorScore" | "thresholds", WhyRow[]>;
 }
-export interface Issue { id: string; level: "error" | "warn"; step: string; message: string; src?: Src }
+export interface Issue { id: string; level: "error" | "warn" | "info"; step: string; message: string; src?: Src }

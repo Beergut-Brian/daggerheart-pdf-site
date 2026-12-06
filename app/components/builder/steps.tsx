@@ -1,9 +1,10 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { ancestryFeatures } from "../../lib/builder/derive";
-import { ANCESTRIES, CLASSES, COMMUNITIES, ARMORS, TRANSFORMATIONS, adjectiveForRoll, adjectivesOf, getSuggested, getAncestry, getClass, getCommunity, getSubclass, subclassesOf, tier1Weapons, WEAPONS } from "../../lib/builder/data";
+import { ANCESTRIES, CLASSES, COMMUNITIES, ARMORS, getArmor, TRANSFORMATIONS, adjectiveForRoll, adjectivesOf, getSuggested, getAncestry, getClass, getCommunity, getSubclass, subclassesOf, tier1Weapons, WEAPONS } from "../../lib/builder/data";
 import { core, hf } from "../../lib/builder/cite";
-import { COMBAT_TRAINING, ELEMENTS, ELEMENT_SRC, GOLD_SRC, GOLD_UNITS, MAX_HOMEBREW_TEXT, MAX_LABEL, MAX_SAYING, MAX_SHORT, TRAITS, TRAIT_VERBS } from "../../lib/builder/rules";
+import { BARE_BONES, BARE_BONES_NOTICE, COMBAT_TRAINING, ELEMENTS, ELEMENT_SRC, GOLD_SRC, GOLD_UNITS, MAX_HOMEBREW_TEXT, MAX_LABEL, MAX_SAYING, MAX_SHORT, TRAITS, TRAIT_VERBS } from "../../lib/builder/rules";
 import { homebrewIssues, type StepId } from "../../lib/builder/validate";
 import type { AncestryRec, Character, Derived, Issue, Trait, WeaponRec } from "../../lib/builder/types";
 import { Brew, Cite, GuideCite, Flag, Row, Errors, Feat, FeatRow, Group, GroupLabel, Intro, Opt, Reading, SIGILS, Sub, SubGroup, tabFor, BookTag } from "./ui";
@@ -11,7 +12,7 @@ import { Sv } from "./BuilderRoot";
 
 export interface StepProps { c: Character; set: (f: (c: Character) => Character) => void; d: Derived; issues: Issue[] }
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const CLASS_CHOICE_KEYS = ["element", "patron-name", "patron-sphere", "stances", "companion-name", "companion-kind"];
+const CLASS_CHOICE_KEYS = [BARE_BONES_NOTICE, "element", "patron-name", "patron-sphere", "stances", "companion-name", "companion-kind"];
 
 function Field({ label, value, onChange, hint, max, id }: { label: string; value: string; onChange: (v: string) => void; hint?: string; max?: number; id: string }) {
   return (
@@ -26,7 +27,7 @@ export function StepClass({ c, set }: StepProps) {
   const pickClass = (id: string) => set((x) => {
     if (x.classId === id) return x;
     const fc = { ...x.featureChoices }; for (const k of CLASS_CHOICE_KEYS) delete fc[k];
-    return { ...x, classId: id, subclassId: null, featureChoices: fc, domainCardIds: [], classItem: null, background: [], connections: [] };
+    return { ...x, classId: id, subclassId: null, featureChoices: fc, domainCardIds: [], classItem: null, background: [], connections: [], armorId: x.armorId === BARE_BONES.armorId ? null : x.armorId };
   });
   const setFc = (k: string, v: string | string[]) => set((x) => ({ ...x, featureChoices: { ...x.featureChoices, [k]: v } }));
   const fc = c.featureChoices, str = (k: string) => (typeof fc[k] === "string" ? (fc[k] as string) : "");
@@ -371,7 +372,17 @@ export function StepEquipment({ c, set, d }: StepProps) {
   );
   const pIds = primaries.map((w) => w.id), tabP = tabFor(cls?.grantedWeapon ? ["none-p", ...pIds] : pIds, c.primaryId ?? (cls?.grantedWeapon ? "none-p" : null));
   const sIds = secondaries.map((w) => w.id), tabS = tabFor(["none-s", ...sIds], c.secondaryId ?? "none-s");
-  const aIds = ARMORS.filter((a) => a.tier === 1).map((a) => a.id), tabA = tabFor(["none-a", ...aIds], c.armorId ?? "none-a");
+  // Bare Bones (Valor card, Core p.341): offered when one of the class's domains is Valor; it needs the card in a level 1 slot
+  const bbOffered = !!cls?.domains.includes(BARE_BONES.domain);
+  const hasBB = c.domainCardIds.includes(BARE_BONES.cardId), slotFree = c.domainCardIds.length < d.domainCardCount;
+  const strB = d.traits.strength.effective ?? 0;
+  const noticed = c.featureChoices[BARE_BONES_NOTICE] === "removed";
+  const setArmor = (id: string | null) => set((x) => {
+    const fc = { ...x.featureChoices }; delete fc[BARE_BONES_NOTICE];
+    const cards = id === BARE_BONES.armorId && !x.domainCardIds.includes(BARE_BONES.cardId) ? [...x.domainCardIds, BARE_BONES.cardId] : x.domainCardIds;
+    return { ...x, armorId: id, featureChoices: fc, domainCardIds: cards };
+  });
+  const aIds = ARMORS.filter((a) => a.tier === 1).map((a) => a.id), tabA = tabFor(["none-a", ...aIds, ...(bbOffered ? [BARE_BONES.armorId] : [])], c.armorId ?? "none-a");
   const hasTraitChoice = !!cls?.grantedWeapon && !c.primaryId && !c.secondaryId;
   return (
     <>
@@ -405,15 +416,28 @@ export function StepEquipment({ c, set, d }: StepProps) {
       ) : null}
 
       <GroupLabel>Armor</GroupLabel>
+      {noticed ? <p className="sh-note" role="status" data-testid="bb-removed">You took the Bare Bones card off your loadout, so your armor is now &ldquo;none&rdquo;. Pick armor below, or take the card again on the domain cards step.</p> : null}
+      {hasBB && getArmor(c.armorId) ? <p className="sh-note" data-testid="bb-info">You hold the Bare Bones card but wear armor, so the card does nothing. It only applies when you wear no armor. <Cite src={BARE_BONES.src} /></p> : null}
       <Group label="Armor" grid>
-        {none("none-a", "No armor", !c.armorId, () => set((x) => ({ ...x, armorId: null })), tabA("none-a"), "Major threshold = level, Severe = 2 × level, Armor Score 0. The book says to pick one.")}
+        {none("none-a", "No armor", !c.armorId, () => setArmor(null), tabA("none-a"), "Major threshold = level, Severe = 2 × level, Armor Score 0. The book says to pick one.")}
         {ARMORS.filter((a) => a.tier === 1).map((a) => (
-          <Opt key={a.id} id={a.id} name={a.name} book={a.book} src={a.src} wide sigil="shield" checked={c.armorId === a.id} tab={tabA(a.id)} onPick={() => set((x) => ({ ...x, armorId: a.id }))}
+          <Opt key={a.id} id={a.id} name={a.name} book={a.book} src={a.src} wide sigil="shield" checked={c.armorId === a.id} tab={tabA(a.id)} onPick={() => setArmor(a.id)}
             facts={<><b>Thresholds {a.baseThresholds.major} / {a.baseThresholds.severe}</b> · Armor Score {a.baseScore}{a.feature ? ` · ${a.feature.name}` : ""}</>}>
             <Feat k="Feature">{a.feature ? <FeatRow name={a.feature.name} text={a.feature.summary} /> : <FeatRow text="None." />}</Feat>
             <Feat k="With your level"><FeatRow text={`Thresholds ${a.baseThresholds.major + 1} / ${a.baseThresholds.severe + 1} at level 1.`} src={core(114)} /></Feat>
           </Opt>
         ))}
+        {bbOffered ? (
+          <Opt id={BARE_BONES.armorId} name="Bare Bones (no armor)" book="core" src={BARE_BONES.src} wide sigil="shield" checked={c.armorId === BARE_BONES.armorId} tab={tabA(BARE_BONES.armorId)}
+            blocked={!hasBB && !slotFree ? <>Bare Bones is a Valor card, and both of your level 1 domain card slots are taken. <Link className="linkish" href={`/builder/edit?c=${c.id}&step=cards`}>Swap a card</Link> to make room.</> : undefined}
+            onPick={() => setArmor(BARE_BONES.armorId)}
+            facts={<><b>Armor Score {BARE_BONES.baseScore} + Strength = {Math.max(0, BARE_BONES.baseScore + strB)}</b> · Thresholds {BARE_BONES.thresholds.major + c.level} / {BARE_BONES.thresholds.severe + c.level} · Valor card</>}>
+            <Feat k="How it works"><FeatRow text={`Wear no armor and take the Bare Bones card: Armor Score is ${BARE_BONES.baseScore} + your Strength (${strB >= 0 ? "+" : "−"}${Math.abs(strB)} now), and base thresholds are ${BARE_BONES.thresholds.major} / ${BARE_BONES.thresholds.severe}.`} src={BARE_BONES.src} /></Feat>
+            <Feat k="With your level"><FeatRow text={`Thresholds ${BARE_BONES.thresholds.major + c.level} / ${BARE_BONES.thresholds.severe + c.level} at level ${c.level}.`} src={core(114)} /></Feat>
+            <Reading id="BB1" />
+            {hasBB ? null : <p className="sh-note">Choosing this adds the Bare Bones card to your domain cards.</p>}
+          </Opt>
+        ) : null}
       </Group>
 
       <GroupLabel>Potion</GroupLabel>

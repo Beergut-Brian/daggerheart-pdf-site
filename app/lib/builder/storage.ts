@@ -1,5 +1,6 @@
 /** Browser storage. Key dhb:characters:v1 holds a map of id to Character; dhb:last the last one opened. Nothing leaves the browser. */
 import { getTransformation, getAncestry, getArmor, getCard, getClass, getCommunity, getSubclass, getWeapon } from "./data";
+import { BARE_BONES } from "./rules";
 import { newCharacter, newId } from "./character";
 import type { Character } from "./types";
 
@@ -38,7 +39,7 @@ export function unknownIds(c: Character): string[] {
   chk("community", c.communityId, getCommunity(c.communityId)); chk("transformation", c.transformationId ?? null, getTransformation(c.transformationId));
   if (c.ancestry?.kind === "single") chk("ancestry", c.ancestry.id, getAncestry(c.ancestry.id));
   if (c.ancestry?.kind === "mixed") { chk("ancestry", c.ancestry.first, getAncestry(c.ancestry.first)); chk("ancestry", c.ancestry.second, getAncestry(c.ancestry.second)); }
-  chk("weapon", c.primaryId, getWeapon(c.primaryId)); chk("weapon", c.secondaryId, getWeapon(c.secondaryId)); chk("armor", c.armorId, getArmor(c.armorId));
+  chk("weapon", c.primaryId, getWeapon(c.primaryId)); chk("weapon", c.secondaryId, getWeapon(c.secondaryId)); chk("armor", c.armorId === BARE_BONES.armorId ? null : c.armorId, getArmor(c.armorId));
   for (const id of c.domainCardIds) chk("domain card", id, getCard(id));
   return bad;
 }

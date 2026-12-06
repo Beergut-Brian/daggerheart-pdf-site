@@ -1,7 +1,7 @@
 /** Validation. Pure. Each rule has an id, a message and a page. Hard rules are errors, soft ones are warnings. */
 import { ancestryFeatures, derive } from "./derive";
 import { getTransformation, getArmor, getCard, getClass, getCommunity, getAncestry, getSubclass, getWeapon } from "./data";
-import { COMBAT_TRAINING, ELEMENTS, ELEMENT_SRC, MAX_EXPERIENCE_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, TRAITS } from "./rules";
+import { BARE_BONES, COMBAT_TRAINING, ELEMENTS, ELEMENT_SRC, MAX_EXPERIENCE_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, TRAITS } from "./rules";
 import { core, hf } from "./cite";
 import type { Character, CustomEntry, Derived, Issue, Src } from "./types";
 import rules from "../../data/daggerheart/rules.json";
@@ -63,8 +63,15 @@ export function validate(c: Character): Issue[] {
     out.push(issue("V-MAGIC", "error", "equipment", `${w.name} is a magic weapon and your subclass has no Spellcast trait.`, core(113)));
 
   // V-ARMOR
-  if (!c.armorId) out.push(issue("V-ARMOR", "warn", "equipment", "No armor chosen. The book says to pick one.", core(18)));
-  else { const ar = getArmor(c.armorId); if (!ar || ar.tier !== 1) out.push(issue("V-ARMOR", "error", "equipment", "Pick one Tier 1 armor.", core(18))); }
+  const hasBB = c.domainCardIds.includes(BARE_BONES.cardId);
+  if (c.armorId === BARE_BONES.armorId) {
+    // V-BAREBONES: the "armor" is the Valor card, so it needs the card
+    if (!hasBB) out.push(issue("V-BAREBONES", "error", "equipment", "Bare Bones needs the Bare Bones card. Take it on the domain cards step, or pick other armor.", BARE_BONES.src));
+  } else if (!c.armorId) { if (!hasBB) out.push(issue("V-ARMOR", "warn", "equipment", "No armor chosen. The book says to pick one.", core(18))); }
+  else {
+    const ar = getArmor(c.armorId); if (!ar || ar.tier !== 1) out.push(issue("V-ARMOR", "error", "equipment", "Pick one Tier 1 armor.", core(18)));
+    else if (hasBB) out.push(issue("V-BAREBONES-INFO", "info", "equipment", "You hold the Bare Bones card but wear armor, so the card does nothing. It only applies when you wear no armor.", BARE_BONES.src));
+  }
 
   // V-ITEMS
   if (c.potion !== "health" && c.potion !== "stamina") out.push(issue("V-ITEMS", "error", "equipment", "Pick a Minor Health Potion or a Minor Stamina Potion.", core(19)));
