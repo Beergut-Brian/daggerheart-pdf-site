@@ -17,7 +17,7 @@ test("robots.txt disallows everything for * and the AI crawlers; no sitemap", as
   expect((await request.get("/sitemap.xml")).status()).toBe(404);
 });
 
-for (const path of ["/", "/builder", "/builder/edit", "/builder/sheet", "/resources", "/resources/core-rulebook", "/table", "/robots.txt", "/brand/"]) {
+for (const path of ["/", "/builder", "/builder/edit", "/builder/sheet", "/builder/signin", "/auth/confirm", "/resources", "/resources/core-rulebook", "/table", "/robots.txt", "/brand/"]) {
   test(`X-Robots-Tag on ${path}`, async ({ request }) => {
     const res = await request.get(path);
     expect(res.headers()["x-robots-tag"]).toBe(TAG);

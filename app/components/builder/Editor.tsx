@@ -1,4 +1,5 @@
 "use client";
+import AccountEntry from "../account/AccountEntry";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -67,7 +68,7 @@ export default function Editor() {
       <div className="b-steps">
         <div className="hsg-crumb">
           <button className="b-stepbtn hsg-crumb__step" type="button" aria-expanded={menu} aria-controls="step-menu" onClick={() => setMenu(!menu)}>{review ? <b>Review</b> : <>{idx + 1} of 9 <span aria-hidden="true">&nbsp;·&nbsp;</span> <b>{STEP_TITLES[step].long}</b></>}<Chevron up={menu} /></button>
-          <span className={`b-save hsg-crumb__saved${saved === "failed" ? " hsg-crumb__saved--bad" : ""}`} role="status">{saved === "failed" ? "Not saved" : <><Sv id="i-check" /> <span className="long">Saved in this browser</span><span className="short">Saved</span></>}</span>
+          <span className="hsg-crumb__end"><span className={`b-save hsg-crumb__saved${saved === "failed" ? " hsg-crumb__saved--bad" : ""}`} role="status">{saved === "failed" ? "Not saved" : <><Sv id="i-check" /> <span className="long">Saved in this browser</span><span className="short">Saved</span></>}</span><AccountEntry /></span>
         </div>
         {menu ? (
           <ol id="step-menu" className="stepmenu">

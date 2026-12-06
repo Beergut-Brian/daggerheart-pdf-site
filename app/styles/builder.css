@@ -358,3 +358,15 @@
 .hsg-root [data-testid="unfinished"] > div { flex: 1 1 260px; }
 .hsg-root [data-testid="unfinished"] p { margin: 0; }
 @media print { .hsg-root [data-testid="unfinished"] { display: none; } }
+
+/* ---------- Accounts: sign-in page and the crumb-row entry ---------- */
+.hsg-root .acct-box { max-width: 420px; display: grid; gap: 14px; margin-bottom: 18px; }
+.hsg-root .acct-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0; }
+.hsg-root .acct-msg { margin: 0; padding: 10px 12px; border: 1px solid var(--hsg-fear-deep); border-radius: 8px; color: var(--hsg-fear-hi); font: 400 14px/1.4 var(--hsg-font-body); }
+.hsg-root .acct-code { letter-spacing: .3em; font-size: 20px; text-align: center; }
+.hsg-root .acct-turnstile { min-height: 0; }
+.hsg-root .hsg-crumb__end { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+.hsg-root .acct-entry { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 400 12px/1.2 var(--hsg-font-body); color: var(--hsg-fear-hi); white-space: nowrap; }
+.hsg-root .acct-who { display: none; max-width: 180px; overflow: hidden; text-overflow: ellipsis; color: var(--hsg-muted); }
+.hsg-root .acct-out { background: none; border: 0; padding: 0; min-height: 44px; font: inherit; color: var(--hsg-fear-hi); text-decoration: underline; cursor: pointer; }
+@media (min-width: 560px) { .hsg-root .acct-who { display: inline; } }

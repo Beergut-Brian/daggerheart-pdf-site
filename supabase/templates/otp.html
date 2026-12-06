@@ -1,0 +1,31 @@
+<!--
+  Sign-in email for the Daggerheart builder. Paste this same body into BOTH templates:
+    Authentication > Emails > "Magic link"      (an existing player)
+    Authentication > Emails > "Confirm sign up" (a new email's first code)
+  Suggested subject for both: Your High Sodium Gaming sign-in code
+  Plain on purpose: no images, no tracking, inline styles only.
+  {{ .Token }} is the 6-digit code (15 minutes). The link is a backup that signs in through /auth/confirm.
+-->
+<!doctype html>
+<html lang="en">
+<body style="margin:0;padding:0;background:#f4f2fa;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2fa;">
+    <tr><td align="center" style="padding:32px 16px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:12px;border:1px solid #e0dcef;">
+        <tr><td style="padding:28px 28px 8px 28px;font-family:Georgia,'Times New Roman',serif;font-size:20px;color:#130e29;">High Sodium Gaming</td></tr>
+        <tr><td style="padding:0 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#2a2150;">
+          <p style="margin:12px 0;">Your sign-in code for the Daggerheart character builder:</p>
+          <p style="margin:16px 0;font-family:'Courier New',monospace;font-size:34px;font-weight:bold;letter-spacing:8px;color:#130e29;">{{ .Token }}</p>
+          <p style="margin:12px 0;">Type it into the page you came from. It works for 15 minutes.</p>
+        </td></tr>
+        <tr><td style="padding:8px 28px 4px 28px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#2a2150;">
+          <p style="margin:12px 0;">Or <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/builder" style="color:#5b3fd0;">sign in with this link</a> (use it once, in any browser).</p>
+        </td></tr>
+        <tr><td style="padding:12px 28px 28px 28px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#6b6590;">
+          If you didn't ask for this, ignore the email: nothing happens without the code.
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
