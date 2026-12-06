@@ -20,8 +20,7 @@ export function useAccount(): { db: Db | null | undefined; account: Account; rel
   const reload = useCallback(() => setTick((n) => n + 1), []);
 
   useEffect(() => {
-    if (client === undefined) return;
-    if (client === null) { setAccount({ state: "off" }); return; }
+    if (!client) return;
     let live = true;
     const load = async (userId: string | null) => {
       if (!userId) { if (live) setAccount({ state: "out" }); return; }
@@ -37,5 +36,5 @@ export function useAccount(): { db: Db | null | undefined; account: Account; rel
     return () => { live = false; sub.subscription.unsubscribe(); };
   }, [client, tick]);
 
-  return { db: client as Db | null | undefined, account, reload };
+  return { db: client as Db | null | undefined, account: client === null ? ({ state: "off" } as Account) : account, reload };
 }

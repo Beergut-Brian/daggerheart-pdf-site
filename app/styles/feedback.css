@@ -127,3 +127,4 @@
 @media (prefers-reduced-motion: reduce) {
   .fb-link, .fb-btn, .fb-votebtn { transition: none; }
 }
+.fb-gmtools form + form, .fb-gmtools form + .fb-row { margin-top: var(--space-6); }
