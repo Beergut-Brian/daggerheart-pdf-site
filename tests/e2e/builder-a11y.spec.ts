@@ -48,6 +48,11 @@ test("axe finds no violations on any builder screen", async ({ page }, info) => 
   await page.locator('[data-adj="fierce"]').click(); await page.getByTestId("adj-roll").click();
   await page.getByRole("radio", { name: /^Vampire/ }).click(); await scan("heritage: Seaborne, adjectives, Vampire open");
   await page.goto(base + "equipment"); await page.locator("#step-h").waitFor(); await scan("equipment: class guide hint");
+  // later changes: Experiences with descriptions, connection entries, the traits panel (open on the traits step), Bare Bones on the equipment step
+  await page.goto(base + "connections"); await page.locator("#step-h").waitFor();
+  await page.getByRole("button", { name: "Add a connection" }).click(); await page.locator("#conn-char-0").fill("Tris"); await page.locator("#conn-pick-0").selectOption({ index: 1 }); await page.getByRole("button", { name: "Add a connection" }).click();
+  await scan("connections: two entries");
+  await page.goto(base + "experiences"); await page.locator("#step-h").waitFor(); await page.locator("#exp-0-desc").fill("What it means."); await scan("experiences: with a description");
   await page.goto(base.replace("/builder/edit?c=", "/builder/sheet?c=").replace(/&step=$/, ""));
   await page.getByTestId("sheet").waitFor();
   await scan("sheet");

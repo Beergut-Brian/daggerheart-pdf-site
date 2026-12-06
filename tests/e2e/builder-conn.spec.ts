@@ -105,4 +105,29 @@ test.describe("connections", () => {
     await expect(page.getByRole("button", { name: /Write my own question/ })).toHaveCount(3);
     await shot(page, "background");
   });
+
+  test("print: a typical character with six full-length connections (page counts recorded)", async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop-1440", "print is checked once");
+    test.setTimeout(120_000);
+    const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+    const words = (n: number, w: string) => (w + " ").repeat(Math.ceil(n / (w.length + 1))).slice(0, n).trimEnd().padEnd(n, "x");
+    const six = Array.from({ length: 6 }, (_, i) => ({ character: i % 2 ? "Ona Redwater" : "Tris Vale", question: words(240, `Question ${i}`), answer: words(900, "they said that") }));
+    await seed(page, mk("pc6", { connections: six }));
+    await page.setViewportSize({ width: 816, height: 1056 });
+    await page.goto("/builder/sheet?c=pc6"); await page.getByTestId("sheet").waitFor();
+    await page.emulateMedia({ media: "print" });
+    const rows: Record<string, number> = {}; const bad: string[] = [];
+    for (const fmt of ["Letter", "A4"] as const) {
+      const doc = await pdfjs.getDocument({ data: new Uint8Array(await page.pdf({ format: fmt, preferCSSPageSize: true })) }).promise;
+      rows[fmt] = doc.numPages;
+      let worst = 99;
+      for (let n = 1; n <= doc.numPages; n++) {
+        const pg = await doc.getPage(n), vw = pg.getViewport({ scale: 1 });
+        for (const it of (await pg.getTextContent()).items) if ("str" in it && it.str.trim()) worst = Math.min(worst, Math.min(it.transform[4], vw.width - (it.transform[4] + it.width), it.transform[5], vw.height - it.transform[5]) / 72);
+      }
+      if (worst < 0.35) bad.push(`${fmt}: text ${worst.toFixed(2)}in from the edge`);
+    }
+    if (process.env.CONN_OUT) fs.writeFileSync(process.env.CONN_OUT, JSON.stringify({ sixFullConnections: rows, problems: bad }, null, 1));
+    expect(bad).toEqual([]);
+  });
 });
