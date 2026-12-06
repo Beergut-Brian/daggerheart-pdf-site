@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The accounts e2e (npm run test:e2e:mock) builds with mock public env values into its own folder.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   // HTML-in-Canvas test page (Kaden, Nov 17): the static table lives in public/table/.
   async rewrites() {
     return [{ source: "/table", destination: "/table/index.html" }];

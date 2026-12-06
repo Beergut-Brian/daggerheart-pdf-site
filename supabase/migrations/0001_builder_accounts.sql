@@ -68,11 +68,12 @@ revoke all on private.keepalive from public, anon, authenticated;
 grant select on public.profiles to authenticated;
 grant update (display_name) on public.profiles to authenticated;
 
--- characters: your own rows; id, user_id and created_at never change after insert, updated_at is set by a trigger
+-- characters: your own rows. created_at is never writable; updated_at is set by a trigger. id and user_id are updatable
+-- only because a PostgREST upsert lists every column it sends in its UPDATE; the policy's WITH CHECK still pins user_id to you.
 grant select, delete on public.characters to authenticated;
 grant insert (id, user_id, schema, data_version, name, class_id, data, portrait_path, client_updated, deleted_at)
   on public.characters to authenticated;
-grant update (schema, data_version, name, class_id, data, portrait_path, client_updated, deleted_at)
+grant update (id, user_id, schema, data_version, name, class_id, data, portrait_path, client_updated, deleted_at)
   on public.characters to authenticated;
 
 -- shares: create, read and delete your own; the only column that changes later is revoked_at

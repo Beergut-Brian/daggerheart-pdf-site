@@ -48,3 +48,4 @@ next-env.d.ts
 /public/pdfs
 /test-results/
 /playwright-report/
+/.next-mock/
