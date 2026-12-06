@@ -310,3 +310,6 @@
 .hsg-root .hsg-sug { list-style: none; display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; border: 1px solid var(--hsg-line, rgba(242,198,109,.35)); border-radius: 6px; min-height: 36px; }
 .hsg-root .hsg-sug b { font-family: var(--hsg-display, inherit); font-size: 1.1em; }
 .hsg-root .tide { flex-wrap: wrap; gap: 8px; align-items: center; }
+.hsg-root .hsg-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; align-items: start; }
+.hsg-root .hsg-extras > * { margin: 0; }
+@media print { .hsg-root .tide small { display: none; } .hsg-root .hsg-extras { grid-template-columns: 1.15fr 1fr; gap: 0.08in; margin-top: 0.04in; } .hsg-root .hsg-extras > .hsg-panel { padding: 0.05in 0.07in; } .hsg-root .hsg-extras .hsg-txt { font-size: 9pt; line-height: 1.25; } .hsg-root .hsg-extras > :only-child { grid-column: 1 / -1; } }

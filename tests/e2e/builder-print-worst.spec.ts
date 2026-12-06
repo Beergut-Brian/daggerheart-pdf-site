@@ -16,10 +16,14 @@ const ancestries = read<{ id: string; features: [F, F] }[]>("ancestries.json");
 const communities = read<{ id: string; feature: F }[]>("communities.json");
 const cards = read<{ id: string; domain: string; level: number; summary: string }[]>("domain-cards.json");
 const weapons = read<{ id: string; tier: number; slot: string; burden: number; feature: { summary: string } | null }[]>("weapons.json");
+const transformations = read<{ id: string; features: F[] }[]>("transformations.json");
+const adjectiveRows = read<{ communityId: string; adjectives: string[] }[]>("community-adjectives.json");
 const armors = read<{ id: string; tier: number; feature: { summary: string } | null }[]>("armor.json");
 
 const by = <T>(l: T[], f: (x: T) => number) => [...l].sort((a, b) => f(b) - f(a));
-const longAnc = by(ancestries, (a) => len(a.features))[0], longCom = by(communities, (c) => c.feature.summary.length)[0];
+const longAnc = by(ancestries, (a) => len(a.features))[0];
+// L1C: the worst case is a Seaborne character (token track) holding the longest transformation, with all six adjectives ticked
+const longCom = communities.find((c) => c.id === "seaborne")!, longTrans = by(transformations, (t) => len(t.features))[0];
 const longPrim = by(weapons.filter((w) => w.tier === 1 && w.slot === "primary" && w.burden === 1), (w) => w.feature?.summary.length ?? 0)[0];
 const longSec = by(weapons.filter((w) => w.tier === 1 && w.slot === "secondary"), (w) => w.feature?.summary.length ?? 0)[0];
 const longArm = by(armors.filter((a) => a.tier === 1), (a) => a.feature?.summary.length ?? 0)[0];
@@ -41,7 +45,7 @@ for (const limit of [false, true]) test(`print: the longest feature text of ever
     return {
       schema: 1, id: `worst-${i}`, created: "2026-12-05T00:00:00.000Z", updated: "2026-12-05T00:00:00.000Z", name: txt(60, "Wolfgang-Maximilian"), pronouns: txt(30, "they/them/theirs"), description: txt(300, "A long-winded description"), level: 1,
       classId: cid, subclassId: sid, featureChoices: { element: "water", "patron-name": txt(60, "Patron"), "patron-sphere": txt(40, "Sphere"), "companion-name": txt(60, "Companion"), "companion-kind": txt(60, "Kind") },
-      ancestry: { kind: "mixed", label: txt(60, "Mixed"), first: longAnc.id, second: ancestries.find((a) => a.id !== longAnc.id)!.id, extra: txt(120, "also") }, communityId: longCom.id, adjectives: ["a", "b", "c"],
+      ancestry: { kind: "mixed", label: txt(60, "Mixed"), first: longAnc.id, second: ancestries.find((a) => a.id !== longAnc.id)!.id, extra: txt(120, "also") }, communityId: longCom.id, adjectives: adjectiveRows.find((a) => a.communityId === longCom.id)!.adjectives, transformationId: process.env.NOTRANS ? null : longTrans.id,
       traits: { agility: 2, strength: 1, finesse: 1, instinct: 0, presence: 0, knowledge: -1 },
       primaryId: longPrim.id, secondaryId: longSec.id, armorId: longArm.id, potion: "health", classItem: 0, spellFocus: txt(60, "focus"), gold: "1 handful",
       experiences: [{ text: txt(40, "Experience") }, { text: txt(40, "Another") }], domainCardIds: cs,

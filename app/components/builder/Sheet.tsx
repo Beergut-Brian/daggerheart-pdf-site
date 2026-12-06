@@ -276,15 +276,6 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
           </Panel>
         </div>
 
-        {trans ? (
-          <Panel title={<>Transformation · {trans.name}</>} src={trans.src} className="hsg-trans">
-            <div data-testid="sheet-transformation">
-              {trans.features.map((f) => <Ft key={f.id} name={f.name} text={f.summary} />)}
-              <p className="hsg-note sh-rule">Needs your GM&apos;s permission. Not counted in the domain card limit.</p>
-            </div>
-          </Panel>
-        ) : null}
-
         <Panel title={<>Domain cards · Loadout {cards.length} of 5</>} src={core(21)} className="hsg-loadout">
           <ul className="hsg-deck cards">
             {cards.map((k) => (
@@ -320,11 +311,23 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
             <ul className="hsg-qa qa">{rows("connections").map((r, i) => <li key={i}><p className="hsg-qa__q q">{r.q}</p><p className={`hsg-qa__a a${r.a.trim() ? " hsg-is-filled" : " blank"}`}>{r.a.trim() || "Ask the party"}</p></li>)}</ul>
           </Panel>
         </div>
+        {trans || c.description.trim() || notes.length ? (
+          <div className="hsg-extras">
+        {trans ? (
+          <Panel title={<>Transformation · {trans.name} · needs GM permission</>} src={trans.src} className="hsg-trans">
+            <div data-testid="sheet-transformation">
+              {trans.features.map((f) => <Ft key={f.id} name={f.name} text={f.summary} />)}
+            </div>
+          </Panel>
+        ) : null}
+
         {c.description.trim() || notes.length ? (
           <Panel title="Description and notes" className="hsg-notes">
             {c.description.trim() ? <p className="ftext hsg-txt">{c.description.trim()}</p> : null}
             {notes.map((n) => <p className="ftext hsg-txt" key={n.id}>{n.text} (Homebrew) <Brew hidden /></p>)}
           </Panel>
+        ) : null}
+          </div>
         ) : null}
       </article>
     </div>

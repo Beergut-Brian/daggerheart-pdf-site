@@ -42,6 +42,12 @@ test("axe finds no violations on any builder screen", async ({ page }, info) => 
   await page.locator('li[data-opt="sorcerer"] .opt-head h3').click(); await page.locator('li[data-sub="elemental-origin"]').click(); await scan("class: Sorcerer, Elemental Origin open");
   await page.goto(base + "heritage"); await page.locator("#step-h").waitFor();
   await page.getByRole("radio", { name: /Mixed ancestry/ }).click(); await scan("heritage: mixed");
+  // L1C: a Seaborne community with its adjectives, and a chosen transformation (details open)
+  await page.goto(base + "heritage"); await page.locator("#step-h").waitFor();
+  await page.getByRole("radio", { name: /^Seaborne/ }).click();
+  await page.locator('[data-adj="fierce"]').click(); await page.getByTestId("adj-roll").click();
+  await page.getByRole("radio", { name: /^Vampire/ }).click(); await scan("heritage: Seaborne, adjectives, Vampire open");
+  await page.goto(base + "equipment"); await page.locator("#step-h").waitFor(); await scan("equipment: class guide hint");
   await page.goto(base.replace("/builder/edit?c=", "/builder/sheet?c=").replace(/&step=$/, ""));
   await page.getByTestId("sheet").waitFor();
   await scan("sheet");
