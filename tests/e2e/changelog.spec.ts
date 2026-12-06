@@ -70,3 +70,10 @@ test("the builder shows no sign-in entry until accounts are switched on for it",
   await page.getByRole("button", { name: "New character" }).click();
   await expect(page.locator(".acct-entry")).toHaveCount(0);
 });
+
+test("/admin is not in the nav and says 'not available' with accounts off", async ({ page }) => {
+  const r = await page.goto("/admin");
+  expect(r?.status()).toBe(403);
+  await expect(page.getByRole("heading", { name: "Not available" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: /admin/i })).toHaveCount(0);
+});

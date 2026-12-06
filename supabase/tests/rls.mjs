@@ -1,5 +1,5 @@
 // RLS and grants check for the accounts base and the feedback board. RobBot runs this against the REAL project AFTER applying
-// 0001_builder_accounts.sql, 0002_storage.sql and 0003_feedback.sql. It is never run from CI or from a build run.
+// 0001_builder_accounts.sql, 0002_storage.sql, 0003_feedback.sql, 0004_feedback_policy_fix.sql and 0005_admin.sql. It is never run from CI or from a build run.
 //
 //   SUPABASE_URL=https://<ref>.supabase.co \
 //   SUPABASE_PUBLISHABLE_KEY=sb_publishable_... \
@@ -218,6 +218,74 @@ try {
   check("nobody can vote or comment on a hidden idea", !!(await B.client.from("idea_comments").insert({ idea_id: ideaA, body: "x" })).error && !!(await G.client.from("idea_votes").insert({ idea_id: ideaA })).error);
   check("GM unhides the idea", !(await G.client.rpc("gm_set_idea_hidden", { p_idea: ideaA, p_hidden: false })).error);
 
+  // --- changelog and admin (0005_admin.sql)
+  const E = `2099-01-01-rls-${stamp}`;
+  const sections = [{ kind: "Fixed", items: ["Fix one"] }, { kind: "New", items: ["First", "Second", "Third"] }];
+  const save = (c, extra = {}) => c.rpc("gm_save_changelog", { p_slug: E, p_new: true, p_date: "2099-01-01", p_title: "RLS test entry", p_version: "T 1", p_summary: "Summary.", p_status: "draft", p_sections: sections, ...extra });
+  const seeded = await anon.rpc("list_changelog", {});
+  check("anon reads the published changelog through the function", !seeded.error && (seeded.data ?? []).length >= 7 && (seeded.data ?? []).every((r) => r.status === "published"));
+  check("the seven seeded entries are there, newest first", (seeded.data ?? []).some((r) => r.slug === "2026-12-06-a-new-look-for-the-builder") && (seeded.data ?? []).some((r) => r.slug === "2026-11-15-the-books-go-live") && (seeded.data ?? [])[0].entry_date >= (seeded.data ?? []).at(-1).entry_date);
+  const first = seeded.data?.find((r) => r.slug === "2026-12-06-a-new-look-for-the-builder");
+  check("entries carry their items grouped New, Improved, Fixed", Array.isArray(first?.sections) && first.sections[0]?.kind === "New" && first.sections[0].items[0]?.text.length > 0);
+  for (const t of ["changelog_entries", "changelog_items"]) {
+    check(`anon cannot select ${t}`, denied(await anon.from(t).select("*")));
+    check(`anon cannot insert into ${t}`, denied(await anon.from(t).insert({})));
+    check(`anon cannot update ${t}`, denied(await anon.from(t).update({ text: "x", title: "x" }).neq("slug", "")) || denied(await anon.from(t).update({ text: "x" }).neq("kind", "")));
+    check(`anon cannot delete from ${t}`, denied(await anon.from(t).delete().neq("kind", "")) || denied(await anon.from(t).delete().neq("slug", "")));
+    check(`a player cannot select ${t}`, denied(await A.client.from(t).select("*")));
+    check(`a player cannot insert into ${t}`, denied(await A.client.from(t).insert({})));
+    check(`a player cannot update ${t}`, denied(await A.client.from(t).update({ text: "x" }).neq("kind", "")) || denied(await A.client.from(t).update({ title: "x" }).neq("slug", "")));
+    check(`a player cannot delete from ${t}`, denied(await A.client.from(t).delete().neq("kind", "")) || denied(await A.client.from(t).delete().neq("slug", "")));
+  }
+  for (const [name, call] of [
+    ["save a changelog entry", (c) => save(c)],
+    ["publish an entry", (c) => c.rpc("gm_publish_changelog", { p_slug: "2026-12-06-a-new-look-for-the-builder", p_published: false })],
+    ["delete an entry", (c) => c.rpc("gm_delete_changelog", { p_slug: "2026-12-06-a-new-look-for-the-builder" })],
+    ["read the admin counts", (c) => c.rpc("gm_admin_counts", {})],
+  ]) {
+    check(`a player cannot ${name}`, !!(await call(A.client)).error);
+    check(`anon cannot ${name}`, !!(await call(anon)).error);
+  }
+  check("the seeded entry survived the refused tries", (await anon.rpc("list_changelog", {})).data?.some((r) => r.slug === "2026-12-06-a-new-look-for-the-builder"));
+  check("nothing was created by the refused tries", !(await admin.from("changelog_entries").select("slug").eq("slug", E)).data?.length);
+
+  check("GM saves a new draft entry", !(await save(G.client)).error);
+  check("saving the same address as new again is refused", !!(await save(G.client)).error);
+  check("anon does not see the draft", !(await anon.rpc("list_changelog", {})).data?.some((r) => r.slug === E));
+  check("anon asking for drafts still does not see it", !(await anon.rpc("list_changelog", { p_include_drafts: true })).data?.some((r) => r.slug === E));
+  check("a player asking for drafts does not see it", !(await A.client.rpc("list_changelog", { p_include_drafts: true })).data?.some((r) => r.slug === E));
+  const gmView = (await G.client.rpc("list_changelog", { p_include_drafts: true })).data?.find((r) => r.slug === E);
+  check("the GM sees the draft with items in order, New before Fixed", gmView?.status === "draft" && gmView.sections.map((x) => x.kind).join() === "New,Fixed" && gmView.sections[0].items.map((i) => i.text).join() === "First,Second,Third");
+  check("the GM does not see drafts unless asking", !(await G.client.rpc("list_changelog", {})).data?.some((r) => r.slug === E));
+  check("a bad status is refused", !!(await save(G.client, { p_slug: `${E}-x`, p_status: "live" })).error);
+  check("a bad address is refused", !!(await save(G.client, { p_slug: "../x" })).error);
+  check("an item over 400 characters is refused", !!(await save(G.client, { p_slug: `${E}-y`, p_sections: [{ kind: "New", items: ["x".repeat(401)] }] })).error);
+  check("an empty item is refused", !!(await save(G.client, { p_slug: `${E}-z`, p_sections: [{ kind: "New", items: ["  "] }] })).error);
+  check("an unknown group is refused", !!(await save(G.client, { p_slug: `${E}-w`, p_sections: [{ kind: "Misc", items: ["x"] }] })).error);
+  check("an empty title is refused", !!(await save(G.client, { p_slug: `${E}-t`, p_title: "  " })).error);
+  check("a refused save leaves no half entry behind", !(await admin.from("changelog_entries").select("slug").like("slug", `${E}-%`)).data?.length);
+
+  check("GM replaces the items and reorders them", !(await G.client.rpc("gm_save_changelog", { p_slug: E, p_new: false, p_date: "2099-01-02", p_title: "RLS test entry v2", p_version: null, p_summary: "Summary 2.", p_status: "draft", p_sections: [{ kind: "New", items: ["Third", "First"] }, { kind: "Improved", items: ["Better"] }] })).error);
+  const edited = (await G.client.rpc("list_changelog", { p_include_drafts: true })).data?.find((r) => r.slug === E);
+  check("the edit shows: new title, date, order, no old items", edited?.title === "RLS test entry v2" && edited.entry_date === "2099-01-02" && edited.version === null && edited.sections.map((x) => `${x.kind}:${x.items.map((i) => i.text).join("|")}`).join() === "New:Third|First,Improved:Better");
+  check("editing an entry that does not exist is refused", !!(await G.client.rpc("gm_save_changelog", { p_slug: `${E}-none`, p_new: false, p_date: "2099-01-01", p_title: "x", p_version: null, p_summary: "x", p_status: "draft", p_sections: [] })).error);
+
+  check("GM links an idea to the draft", !(await G.client.rpc("gm_link_changelog", { p_idea: ideaA, p_slug: E })).error);
+  check("linking to an entry that does not exist is refused", !!(await G.client.rpc("gm_link_changelog", { p_idea: ideaA, p_slug: `${E}-nope` })).error);
+  check("the link is on the idea and the GM sees it on the entry", (await anon.rpc("get_idea", { p_id: ideaA })).data?.[0]?.changelog_slug === E && (await G.client.rpc("list_changelog", { p_include_drafts: true })).data?.find((r) => r.slug === E)?.ideas?.some((i) => i.id === ideaA));
+  check("GM publishes the entry", !(await G.client.rpc("gm_publish_changelog", { p_slug: E, p_published: true })).error);
+  const live = (await anon.rpc("list_changelog", {})).data?.find((r) => r.slug === E);
+  check("anon now sees it, with the idea it shipped", live?.status === "published" && live.published_at && live.ideas?.some((i) => i.id === ideaA && i.title === "Dark mode for the sheet"));
+  check("anon sees no hidden flag leak for visible ideas, and no user ids or emails", !!live && !JSON.stringify(live).includes(A.id) && !JSON.stringify(live).includes("@"));
+  await G.client.rpc("gm_set_idea_hidden", { p_idea: ideaA, p_hidden: true });
+  check("a hidden idea drops out of the public entry but the GM still sees it", !(await anon.rpc("list_changelog", {})).data?.find((r) => r.slug === E)?.ideas?.some((i) => i.id === ideaA) && (await G.client.rpc("list_changelog", { p_include_drafts: true })).data?.find((r) => r.slug === E)?.ideas?.some((i) => i.id === ideaA && i.hidden));
+  await G.client.rpc("gm_set_idea_hidden", { p_idea: ideaA, p_hidden: false });
+  check("GM unpublishes: gone for anon again", !(await G.client.rpc("gm_publish_changelog", { p_slug: E, p_published: false })).error && !(await anon.rpc("list_changelog", {})).data?.some((r) => r.slug === E));
+  const counts = await G.client.rpc("gm_admin_counts", { p_since: new Date(Date.now() - 3600_000).toISOString() });
+  check("the GM reads the admin counts", !counts.error && counts.data?.length === 1 && ["new_since", "new_total", "drafts", "hidden"].every((k) => Number(counts.data[0][k]) >= 0) && Number(counts.data[0].drafts) >= 1);
+  check("GM deletes the entry; its items go and the idea's link is cleared", !(await G.client.rpc("gm_delete_changelog", { p_slug: E })).error && !(await admin.from("changelog_items").select("entry_slug").eq("entry_slug", E)).data?.length && (await anon.rpc("get_idea", { p_id: ideaA })).data?.[0]?.changelog_slug === null);
+  check("deleting an entry that is gone is refused", !!(await G.client.rpc("gm_delete_changelog", { p_slug: E })).error);
+
   // B deletes own comment
   check("B deletes own comment", ((await B.client.from("idea_comments").delete().eq("id", commentB).select()).data ?? []).length === 1);
 
@@ -238,6 +306,7 @@ try {
 } catch (e) {
   fail++; console.log(`FAIL  setup or run stopped: ${e.message}`);
 } finally {
+  await admin.from("changelog_entries").delete().like("slug", `2099-01-0%-rls-${stamp}%`);   // the test entries, if a check stopped early
   for (const u of users) {
     await admin.storage.from("portraits").remove([`${u.id}/`]).catch(() => {});
     const d = await admin.auth.admin.deleteUser(u.id);
