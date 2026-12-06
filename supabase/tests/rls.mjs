@@ -230,11 +230,13 @@ try {
   for (const t of ["changelog_entries", "changelog_items"]) {
     check(`anon cannot select ${t}`, denied(await anon.from(t).select("*")));
     check(`anon cannot insert into ${t}`, denied(await anon.from(t).insert({})));
-    check(`anon cannot update ${t}`, denied(await anon.from(t).update({ text: "x", title: "x" }).neq("slug", "")) || denied(await anon.from(t).update({ text: "x" }).neq("kind", "")));
+    // one real column per table: an unknown column fails for the wrong reason (PGRST204), not permission
+    const upd = t === "changelog_entries" ? [{ title: "x" }, "slug"] : [{ text: "x" }, "kind"];
+    check(`anon cannot update ${t}`, denied(await anon.from(t).update(upd[0]).neq(upd[1], "")));
     check(`anon cannot delete from ${t}`, denied(await anon.from(t).delete().neq("kind", "")) || denied(await anon.from(t).delete().neq("slug", "")));
     check(`a player cannot select ${t}`, denied(await A.client.from(t).select("*")));
     check(`a player cannot insert into ${t}`, denied(await A.client.from(t).insert({})));
-    check(`a player cannot update ${t}`, denied(await A.client.from(t).update({ text: "x" }).neq("kind", "")) || denied(await A.client.from(t).update({ title: "x" }).neq("slug", "")));
+    check(`a player cannot update ${t}`, denied(await A.client.from(t).update(upd[0]).neq(upd[1], "")));
     check(`a player cannot delete from ${t}`, denied(await A.client.from(t).delete().neq("kind", "")) || denied(await A.client.from(t).delete().neq("slug", "")));
   }
   for (const [name, call] of [
