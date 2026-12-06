@@ -7,13 +7,50 @@
 //   hide <id> | unhide <id>          hide or show an idea
 //   hide-comment <id> | show-comment <id>
 //   link <id> <changelog-slug>       link a changelog entry (e.g. 2026-12-06-a-new-look-for-the-builder); "-" clears it
+//
+//   changelog list                   every entry, drafts included: slug, state, date, title
+//   changelog add <file.json>        add a DRAFT from a JSON file (see below); prints its slug. Publish is a separate step
+//   changelog publish <slug> | unpublish <slug>
+//   changelog link <idea-id> <slug>  link an idea to an entry (the entry must exist); "-" clears it
+//
+//   The JSON file: {"date": "2026-12-07", "title": "...", "version": "Builder 1.2" (optional), "summary": "...",
+//     "sections": [{"kind": "New", "items": ["...", "..."]}, {"kind": "Fixed", "items": ["..."]}], "slug": "..." (optional)}
+//   Without a slug, one is made from the date and title. A published change shows on /changelog within five minutes
+//   (the page refreshes itself; the GM's admin refreshes it at once).
 import { createClient } from "@supabase/supabase-js";
+import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { DATE_RE, SECTION_KINDS, makeSlug } from "../app/lib/changelog/parse.mjs";
 
 export const STATUS = { new: "new", planned: "planned", "in progress": "in_progress", in_progress: "in_progress", "in-progress": "in_progress", shipped: "shipped", "not planned": "not_planned", not_planned: "not_planned", "not-planned": "not_planned" };
 const LABEL = { new: "New", planned: "Planned", in_progress: "In progress", shipped: "Shipped", not_planned: "Not planned" };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SLUG = /^\d{4}-\d{2}-\d{2}(-[a-z0-9]+)*$/;
+
+/** Reads the JSON of a new entry and checks it against the same limits as the table. Throws a plain sentence. */
+export function parseEntryFile(text) {
+  let j;
+  try { j = JSON.parse(text); } catch { throw new Error("the file is not valid JSON"); }
+  const str = (v) => (typeof v === "string" ? v.trim() : "");
+  if (!DATE_RE.test(str(j.date))) throw new Error("date must be YYYY-MM-DD");
+  if (!str(j.title) || str(j.title).length > 140) throw new Error("title is required (140 characters at most)");
+  if (!str(j.summary) || str(j.summary).length > 600) throw new Error("summary is required (600 characters at most)");
+  if (j.version != null && str(j.version).length > 40) throw new Error("version can be 40 characters at most");
+  if (!Array.isArray(j.sections)) throw new Error('sections must be a list like [{"kind": "New", "items": ["..."]}]');
+  const sections = [];
+  let n = 0;
+  for (const kind of SECTION_KINDS) {
+    const items = j.sections.filter((s) => s?.kind === kind).flatMap((s) => (Array.isArray(s.items) ? s.items : [])).map((i) => str(typeof i === "object" && i ? i.text : i));
+    if (items.some((t) => !t || t.length > 400)) throw new Error(`every ${kind} item needs text (400 characters at most)`);
+    n += items.length;
+    if (items.length) sections.push({ kind, items });
+  }
+  const unknown = j.sections.find((s) => !SECTION_KINDS.includes(s?.kind));
+  if (unknown) throw new Error("each section kind must be New, Improved or Fixed");
+  if (n === 0) throw new Error("add at least one item");
+  if (n > 60) throw new Error("an entry can have at most 60 items");
+  return { date: str(j.date), title: str(j.title), version: str(j.version) || null, summary: str(j.summary), slug: str(j.slug) || null, sections };
+}
 
 export const parseStatus = (s) => STATUS[String(s ?? "").trim().toLowerCase()] ?? null;
 
@@ -85,7 +122,61 @@ export async function run(argv, db, out = console.log) {
     return 0;
   }
 
-  out("Usage: node scripts/ideas-admin.mjs list [status] | status <id> <status> [note] | hide <id> | unhide <id> | hide-comment <id> | show-comment <id> | link <id> <slug|->");
+  if (cmd === "changelog") {
+    const [sub, ...args] = rest;
+    if (sub === "list") {
+      const { data, error } = await db.from("changelog_entries").select("slug, status, entry_date, title").order("entry_date", { ascending: false }).order("slug", { ascending: false });
+      if (error) return fail(error);
+      if (!data.length) { out("No changelog entries."); return 0; }
+      for (const e of data) out(`${e.slug}  ${e.status === "published" ? "published" : "DRAFT    "}  ${e.entry_date}  ${e.title}`);
+      return 0;
+    }
+    if (sub === "add") {
+      let entry;
+      try { entry = parseEntryFile(readFileSync(args[0] ?? "", "utf8")); } catch (e) { return bad(e.message); }
+      const taken = await db.from("changelog_entries").select("slug");
+      if (taken.error) return fail(taken.error);
+      const slug = entry.slug ?? makeSlug(entry.date, entry.title, taken.data.map((r) => r.slug));
+      if (!SLUG.test(slug) || slug.length > 100) return bad("the slug must look like 2026-12-06-short-name");
+      const ins = await db.from("changelog_entries").insert({ slug, entry_date: entry.date, title: entry.title, version: entry.version, summary: entry.summary, status: "draft" });
+      if (ins.error) return fail(ins.error);
+      const rows = entry.sections.flatMap((s) => s.items.map((text, position) => ({ entry_slug: slug, kind: s.kind, position, text })));
+      const items = await db.from("changelog_items").insert(rows);
+      if (items.error) { await db.from("changelog_entries").delete().eq("slug", slug); return fail(items.error); }
+      out(`Added draft ${slug} (${rows.length} items). Publish it with: changelog publish ${slug}`);
+      return 0;
+    }
+    if (sub === "publish" || sub === "unpublish") {
+      if (!SLUG.test(args[0] ?? "")) return bad("give the entry slug (see `changelog list`)");
+      const now = new Date().toISOString();
+      const cur = await db.from("changelog_entries").select("published_at").eq("slug", args[0]).maybeSingle();
+      if (cur.error) return fail(cur.error);
+      if (!cur.data) return bad("no such entry");
+      const patch = sub === "publish" ? { status: "published", published_at: cur.data.published_at ?? now, updated_at: now } : { status: "draft", updated_at: now };
+      const u = await db.from("changelog_entries").update(patch).eq("slug", args[0]).select("slug");
+      if (u.error) return fail(u.error);
+      out(sub === "publish" ? `Published ${args[0]}. It shows on /changelog within five minutes.` : `${args[0]} is a draft again.`);
+      return 0;
+    }
+    if (sub === "link") {
+      if (!UUID.test(args[0] ?? "")) return bad("give the idea id (the full id from `list`)");
+      const slug = args[1] === "-" ? null : args[1];
+      if (slug !== null && !SLUG.test(slug ?? "")) return bad("give the entry slug (see `changelog list`), or - to clear");
+      if (slug) {
+        const e = await db.from("changelog_entries").select("slug").eq("slug", slug).maybeSingle();
+        if (e.error) return fail(e.error);
+        if (!e.data) return bad("no such entry");
+      }
+      const u = await db.from("ideas").update({ changelog_slug: slug, updated_at: new Date().toISOString() }).eq("id", args[0]).select("id");
+      if (u.error) return fail(u.error);
+      if (!u.data.length) return bad("no such idea");
+      out(slug ? `Linked ${args[0]} to ${slug}.` : `Cleared the link on ${args[0]}.`);
+      return 0;
+    }
+    return bad("changelog list | add <file.json> | publish <slug> | unpublish <slug> | link <idea-id> <slug|->");
+  }
+
+  out("Usage: node scripts/ideas-admin.mjs list [status] | status <id> <status> [note] | hide <id> | unhide <id> | hide-comment <id> | show-comment <id> | link <id> <slug|->\n       node scripts/ideas-admin.mjs changelog list | add <file.json> | publish <slug> | unpublish <slug> | link <idea-id> <slug|->");
   return cmd ? 1 : 0;
 }
 

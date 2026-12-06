@@ -18,9 +18,9 @@ describe("secrets stay on the server", () => {
       expect(names.filter((n) => !n.startsWith("NEXT_PUBLIC_")), f).toEqual([]);
     }
   });
-  it("the proxy is scoped to the builder, auth and builder API", async () => {
+  it("the proxy is scoped to the builder, auth, builder API and the GM admin", async () => {
     const { config } = await import("../../proxy");
-    expect(config.matcher).toEqual(["/builder/:path*", "/auth/:path*", "/api/builder/:path*"]);
+    expect(config.matcher).toEqual(["/builder/:path*", "/auth/:path*", "/api/builder/:path*", "/admin/:path*", "/api/admin/:path*"]);
   });
 });
 

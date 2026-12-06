@@ -6,8 +6,13 @@
 //   GET  /__log, POST /__reset: what the page asked for (reset also restores the board's seed data)
 //   /rest/v1/*: the feedback board (profiles, ideas, idea_votes, idea_comments and the list_ideas / get_idea / ... / gm_* functions)
 //     in memory, with the same rules as supabase/migrations/0003_feedback.sql (names only, hidden rows, caps, GM checks).
+//   Changelog: list_changelog, gm_save_changelog, gm_publish_changelog, gm_delete_changelog, gm_admin_counts (0005_admin.sql), seeded from app/data/changelog.json.
 //   Sign in as player@example.com (a player), gm@example.com (the GM) or bea@example.com (a second player, display name Bea).
 import { createServer } from "node:http";
+import { readFileSync } from "node:fs";
+
+// The seven release notes the site ships with, the same text 0005_admin.sql seeds.
+const SEED_NOTES = JSON.parse(readFileSync(new URL("../../app/data/changelog.json", import.meta.url), "utf8"));
 
 const port = Number(process.env.MOCK_SUPABASE_PORT || 54399);
 const log = [];
@@ -32,6 +37,7 @@ const iso = (daysAgo) => new Date(Date.now() - daysAgo * 86400000).toISOString()
 const ID = (n) => `aaaaaaaa-0000-4000-8000-${String(n).padStart(12, "0")}`;
 let db;
 function seed() {
+  const stamp = (e) => `${e.date}T12:00:00Z`;
   const idea = (n, user_id, title, body, status, days, extra = {}) => ({ id: ID(n), user_id, title, body, status, hidden: false, changelog_slug: null, status_changed_at: iso(days), created_at: iso(days + 1), ...extra });
   db = {
     profiles: { [USER.id]: { display_name: null, role: "player" }, [GM.id]: { display_name: "Kaden", role: "gm" }, [BEA.id]: { display_name: "Bea", role: "player" } },
@@ -43,6 +49,7 @@ function seed() {
       idea(5, BEA.id, "Add a dragon monster to the table", "Something big.", "not_planned", 6),
       idea(6, BEA.id, "Buy my cheap watches", "Click here for deals", "new", 2, { hidden: true }),
     ],
+    changelog: SEED_NOTES.map((e) => ({ slug: e.slug, entry_date: e.date, title: e.title, version: e.version ?? null, summary: e.summary, status: "published", published_at: stamp(e), updated_at: stamp(e), sections: e.sections.map((x) => ({ kind: x.kind, items: x.items.map((i) => i.text) })) })),
     votes: [{ idea_id: ID(1), user_id: BEA.id, at: iso(1) }, { idea_id: ID(2), user_id: BEA.id, at: iso(2) }, { idea_id: ID(2), user_id: GM.id, at: iso(2) }, { idea_id: ID(3), user_id: BEA.id, at: iso(3) }],
     comments: [{ id: ID(101), idea_id: ID(1), user_id: BEA.id, body: "Even a plain black-and-white option would do.", hidden: false, created_at: iso(0.5) }, { id: ID(102), idea_id: ID(1), user_id: GM.id, body: "Spam comment from a bot", hidden: true, created_at: iso(0.4) }],
     events: [
@@ -81,8 +88,44 @@ function rpc(fn, a, me) {
     return [200, db.comments.filter((c) => c.idea_id === i.id && (!c.hidden || gm)).map((c) => ({ id: c.id, author_name: nameOf(c.user_id), body: c.body, created_at: c.created_at, mine: !!me && c.user_id === me.id, hidden: c.hidden }))];
   }
   if (fn === "list_idea_events") { const i = db.ideas.find((x) => x.id === a.p_idea); return [200, !i || (i.hidden && !gm) ? [] : db.events.filter((e) => e.idea_id === i.id).map(({ status, note, created_at }) => ({ status, note, created_at }))]; }
+  if (fn === "list_changelog") {
+    const rows = db.changelog.filter((e) => e.status === "published" || (a.p_include_drafts && gm));
+    rows.sort((x, y) => (x.entry_date === y.entry_date ? y.slug.localeCompare(x.slug) : y.entry_date.localeCompare(x.entry_date)));
+    return [200, rows.map((e) => ({ ...e,
+      sections: e.sections.filter((x) => x.items.length).map((x) => ({ kind: x.kind, items: x.items.map((text) => ({ text, ideas: [] })) })),
+      ideas: db.ideas.filter((i) => i.changelog_slug === e.slug && (!i.hidden || gm)).map((i) => ({ id: i.id, title: i.title, hidden: i.hidden })) }))];
+  }
   if (fn.startsWith("gm_")) {
     if (!gm) return PGERR("not allowed", "42501");
+    if (fn === "gm_save_changelog") {
+      const old = db.changelog.find((e) => e.slug === a.p_slug);
+      if (a.p_new && old) return PGERR("an entry with this address already exists", "23505");
+      if (!a.p_new && !old) return PGERR("no such entry", "P0002");
+      if (!/^\d{4}-\d{2}-\d{2}(-[a-z0-9]+)*$/.test(a.p_slug) || !String(a.p_title ?? "").trim() || String(a.p_title).length > 140 || !String(a.p_summary ?? "").trim()) return PGERR("violates check constraint");
+      const sections = ["New", "Improved", "Fixed"].map((kind) => ({ kind, items: (a.p_sections.find((x) => x.kind === kind)?.items ?? []).map((t) => String(t).trim()) }));
+      if (sections.some((x) => x.items.some((t) => !t || t.length > 400))) return PGERR("violates check constraint");
+      const e = old ?? { slug: a.p_slug, published_at: null };
+      Object.assign(e, { entry_date: a.p_date, title: a.p_title.trim(), version: a.p_version?.trim() || null, summary: a.p_summary.trim(), status: a.p_status, sections, updated_at: new Date().toISOString() });
+      if (a.p_status === "published") e.published_at ??= e.updated_at;
+      if (!old) db.changelog.push(e);
+      return [204, undefined];
+    }
+    if (fn === "gm_publish_changelog") {
+      const e = db.changelog.find((x) => x.slug === a.p_slug);
+      if (!e) return PGERR("no such entry", "P0002");
+      e.status = a.p_published ? "published" : "draft"; if (a.p_published) e.published_at ??= new Date().toISOString();
+      return [204, undefined];
+    }
+    if (fn === "gm_delete_changelog") {
+      if (!db.changelog.some((x) => x.slug === a.p_slug)) return PGERR("no such entry", "P0002");
+      db.changelog = db.changelog.filter((x) => x.slug !== a.p_slug);
+      for (const i of db.ideas) if (i.changelog_slug === a.p_slug) i.changelog_slug = null;
+      return [204, undefined];
+    }
+    if (fn === "gm_admin_counts") {
+      const fresh = db.ideas.filter((i) => i.status === "new" && !i.hidden);
+      return [200, [{ new_since: fresh.filter((i) => !a.p_since || Date.parse(i.created_at) > Date.parse(a.p_since)).length, new_total: fresh.length, drafts: db.changelog.filter((e) => e.status === "draft").length, hidden: db.ideas.filter((i) => i.hidden).length }]];
+    }
     if (fn === "gm_set_status") {
       const i = db.ideas.find((x) => x.id === a.p_idea);
       if (!i || !STATUSES.includes(a.p_status)) return PGERR("unknown status");
@@ -91,7 +134,11 @@ function rpc(fn, a, me) {
     }
     if (fn === "gm_set_idea_hidden") db.ideas.find((x) => x.id === a.p_idea).hidden = a.p_hidden;
     if (fn === "gm_set_comment_hidden") db.comments.find((x) => x.id === a.p_comment).hidden = a.p_hidden;
-    if (fn === "gm_link_changelog") db.ideas.find((x) => x.id === a.p_idea).changelog_slug = a.p_slug?.trim() || null;
+    if (fn === "gm_link_changelog") {
+      const slug = a.p_slug?.trim() || null;
+      if (slug && !db.changelog.some((x) => x.slug === slug)) return PGERR("no such changelog entry", "P0002");
+      db.ideas.find((x) => x.id === a.p_idea).changelog_slug = slug;
+    }
     return [204, undefined];
   }
   return [404, { message: "mock: no such function" }];

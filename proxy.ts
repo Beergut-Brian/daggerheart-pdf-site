@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * Keeps a signed-in player's auth cookie fresh. It runs only on the builder, the auth routes and the builder API
+ * Keeps a signed-in player's auth cookie fresh. It runs only on the builder, the auth routes, the builder API and the admin (GM)
  * (see `config`), and does nothing for visitors without a Supabase cookie, so signed-out pages are untouched.
  * Any failure falls through to the page: accounts being down must never break the builder.
  */
@@ -27,4 +27,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/builder/:path*", "/auth/:path*", "/api/builder/:path*"] };
+export const config = { matcher: ["/builder/:path*", "/auth/:path*", "/api/builder/:path*", "/admin/:path*", "/api/admin/:path*"] };
