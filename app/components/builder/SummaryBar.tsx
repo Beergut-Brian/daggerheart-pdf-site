@@ -3,6 +3,11 @@ import { useState } from "react";
 import type { Derived } from "../../lib/builder/types";
 import { Sv } from "./BuilderRoot";
 import { WhyRows } from "./steps";
+import { TRAITS } from "../../lib/builder/rules";
+
+const ABBR: Record<string, string> = { agility: "AGI", strength: "STR", finesse: "FIN", instinct: "INS", presence: "PRE", knowledge: "KNO" };
+const plus = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
+const spoken = (n: number) => (n > 0 ? `plus ${n}` : n < 0 ? `minus ${-n}` : "zero");
 
 type Why = { key: keyof Derived["why"]; label: string; v: string };
 
@@ -17,6 +22,7 @@ export default function SummaryBar({ d, showArmor, children, error }: { d: Deriv
     { key: "armorScore", label: "Armor Score", v: arm }, { key: "thresholds", label: "Thresholds", v: thr },
   ];
   const cur = stats.find((s) => s.key === why);
+  const vals = TRAITS.map((t) => d.traits[t].effective ?? -9), top = Math.max(...vals), topTrait = top > 0 ? TRAITS[vals.indexOf(top)] : null;
   return (
     <aside className={`sumbar hsg-sum hsg-sum--dock${open ? " hsg-is-open" : ""}`} aria-label="Sheet so far" data-open={open ? "" : undefined}>
       <div className="hsg-sum__frame hsg-cut">
@@ -47,6 +53,17 @@ export default function SummaryBar({ d, showArmor, children, error }: { d: Deriv
               );
             })}
           </dl>
+          <ul className="hsg-sum__traits" aria-label="Traits so far" data-testid="sum-traits">
+            {TRAITS.map((t) => {
+              const e = d.traits[t].effective, name = t.charAt(0).toUpperCase() + t.slice(1);
+              return (
+                <li key={t} data-sum-trait={t} className={`hsg-trait hsg-cut hsg-cut--plain${e !== null && e > 0 ? " hsg-trait--pos" : e !== null && e < 0 ? " hsg-trait--neg" : ""}${t === topTrait ? " hsg-trait--top" : ""}`}>
+                  <span className="hsg-lbl" aria-hidden="true">{ABBR[t]}</span><b aria-hidden="true">{e === null ? "–" : plus(e)}</b>
+                  <span className="sr-only">{name} {e === null ? "not set" : spoken(e)}</span>
+                </li>
+              );
+            })}
+          </ul>
           {!showArmor ? <p className="sh-note sum-later">Armor and thresholds appear after Equipment (step 5).</p> : null}
           {cur ? (
             <div className="whysheet hsg-whysum hsg-cut" id="sum-why" role="region" aria-label={`How ${cur.label} was worked out`}>

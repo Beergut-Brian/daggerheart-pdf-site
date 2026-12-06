@@ -339,3 +339,9 @@
 .hsg-root .hsg-exp-desc { display: block; margin-top: 2px; font-size: 0.82em; line-height: 1.4; color: var(--hsg-muted); font-weight: 400; white-space: pre-wrap; overflow-wrap: anywhere; }
 .hsg-root .hsg-rows--exp li { align-items: flex-start; }
 @media print { .hsg-root .hsg-exp-desc { color: #4b4558; font-size: 8.5pt; } }
+
+/* "Sheet so far": the six traits as a compact row under the core numbers */
+.hsg-root .hsg-sum__traits { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 12px 0 4px; padding: 0; list-style: none; }
+.hsg-root .hsg-sum__traits .hsg-trait { padding: 7px 2px 6px; text-align: center; min-width: 0; }
+.hsg-root .hsg-sum__traits .hsg-trait .hsg-lbl { display: block; font-size: 9px; letter-spacing: 0.1em; }
+.hsg-root .hsg-sum__traits .hsg-trait b { font-size: 18px; margin: 2px 0 0; }
