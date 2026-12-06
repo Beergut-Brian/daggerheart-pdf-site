@@ -114,7 +114,7 @@ export function derive(c: Character, opts: DeriveOptions = {}): Derived {
   // Experiences: +2 each; Clank adds +1 to the one the player picks
   const clank = ancestryFeatures(c).some((f) => f.id === "purposeful-design");
   const pick = c.featureChoices["clank-experience"];
-  const experiences = c.experiences.map((e, i) => ({ text: e.text, bonus: rules.startingExperiences.modifier + (clank && pick === String(i) ? 1 : 0) }));
+  const experiences = c.experiences.map((e, i) => ({ name: e.name, description: (e.description ?? "").trim(), bonus: rules.startingExperiences.modifier + (clank && pick === String(i) ? 1 : 0) }));
 
   const domainCardCount = rules.startingDomainCards.count + total("domainCards");
   return {

@@ -51,9 +51,9 @@ describe("V-ITEMS", () => {
 describe("V-EXP", () => {
   it("pass", () => expect(ids(m())).not.toContain("V-EXP"));
   it("fail: empty, same, too long", () => {
-    expect(ids(m({ experiences: [{ text: "" }, { text: "a" }] }))).toContain("V-EXP");
-    expect(ids(m({ experiences: [{ text: "Same" }, { text: "same" }] }))).toContain("V-EXP");
-    expect(ids(m({ experiences: [{ text: "x".repeat(MAX_EXPERIENCE_TEXT + 1) }, { text: "a" }] }))).toContain("V-EXP");
+    expect(ids(m({ experiences: [{ name: "" }, { name: "a" }] }))).toContain("V-EXP");
+    expect(ids(m({ experiences: [{ name: "Same" }, { name: "same" }] }))).toContain("V-EXP");
+    expect(ids(m({ experiences: [{ name: "x".repeat(MAX_EXPERIENCE_TEXT + 1) }, { name: "a" }] }))).toContain("V-EXP");
   });
   it("fail: Clank without a +1 pick; pass with one", () => {
     const c = m({ ancestry: { kind: "single", id: "clank" } }); expect(ids(c)).toContain("V-EXP");

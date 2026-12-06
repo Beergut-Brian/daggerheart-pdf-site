@@ -14,7 +14,7 @@ export function newCharacter(now = new Date().toISOString(), id = newId()): Char
     schema: 1, id, created: now, updated: now, name: "", pronouns: "", description: "", level: 1,
     classId: null, subclassId: null, featureChoices: {}, ancestry: null, communityId: null, adjectives: [], transformationId: null,
     traits: emptyTraits(), primaryId: null, secondaryId: null, armorId: null, potion: null, classItem: null,
-    spellFocus: "", gold: STARTING_GOLD, experiences: [{ text: "" }, { text: "" }], domainCardIds: [],
+    spellFocus: "", gold: STARTING_GOLD, experiences: [{ name: "" }, { name: "" }], domainCardIds: [],
     background: [], connections: [], customEntries: [], dataVersion: DATA_VERSION,
   };
 }
@@ -26,6 +26,6 @@ export function marlowe(now = new Date().toISOString(), id = newId()): Character
     classId: "sorcerer", subclassId: "primal-origin", ancestry: { kind: "single", id: "elf" }, communityId: "loreborne",
     traits: { agility: 0, strength: -1, finesse: 1, instinct: 2, presence: 1, knowledge: 0 },
     primaryId: "dualstaff", armorId: "leather-armor", potion: "stamina", classItem: 0,
-    experiences: [{ text: "Royal Mage" }, { text: "Not On My Watch" }], domainCardIds: ["rune-ward", "rain-of-blades"],
+    experiences: [{ name: "Royal Mage" }, { name: "Not On My Watch" }], domainCardIds: ["rune-ward", "rain-of-blades"],
   };
 }

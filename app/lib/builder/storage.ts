@@ -9,12 +9,25 @@ export type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 const browserStore = (): Store | null => { try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; } };
 
+/** Older characters held each Experience as one `text`: it becomes the name, with no description. Runs for saves, share links and imported files. */
+function withExperiences(r: Record<string, unknown>): Record<string, unknown> {
+  if (!Array.isArray(r.experiences)) return r;
+  const exps = r.experiences.map((e) => {
+    if (!e || typeof e !== "object") return e;
+    const x = e as Record<string, unknown>;
+    if (typeof x.name === "string") return typeof x.description === "string" && x.description ? { name: x.name, description: x.description } : { name: x.name };
+    if (typeof x.text === "string") return { name: x.text };
+    return e;
+  });
+  return { ...r, experiences: exps };
+}
+
 /** Old schemas are upgraded here. Only schema 1 exists. */
 export function upgrade(raw: unknown): Character | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
   if (r.schema !== 1 || typeof r.id !== "string") return null;
-  return raw as Character;
+  return withExperiences(r) as unknown as Character;
 }
 
 /** Ids a character refers to that the rules data does not know. Used by import. */
@@ -90,7 +103,7 @@ function shapeOf(raw: Character): Character | null {
   if (!obj(c.traits) || Object.keys(base.traits).some((k) => { const v = (c.traits as Record<string, unknown>)[k]; return v !== null && typeof v !== "number"; })) return null;
   if (c.transformationId !== undefined && c.transformationId !== null && typeof c.transformationId !== "string") return null;
   if (!strs(c.adjectives) || !strs(c.domainCardIds) || !qa(c.background) || !qa(c.connections)) return null;
-  if (!Array.isArray(c.experiences) || c.experiences.length !== 2 || c.experiences.some((e) => !obj(e) || typeof e.text !== "string")) return null;
+  if (!Array.isArray(c.experiences) || c.experiences.length !== 2 || c.experiences.some((e) => !obj(e) || typeof e.name !== "string" || (e.description !== undefined && typeof e.description !== "string"))) return null;
   if (!Array.isArray(c.customEntries) || c.customEntries.some((e) => !obj(e) || typeof e.text !== "string")) return null;
   if (c.ancestry !== null && !(obj(c.ancestry) && ["single", "mixed"].includes((c.ancestry as { kind: string }).kind))) return null;
   return { ...c, level: 1 };

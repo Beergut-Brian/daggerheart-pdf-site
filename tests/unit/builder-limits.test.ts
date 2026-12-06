@@ -10,15 +10,15 @@ const fill = (n: number, w = "word") => (w + " ").repeat(Math.ceil(n / (w.length
 
 describe("free-text limits live in rules.ts", () => {
   it("has the numbers Kaden asked for", () => {
-    expect([R.MAX_NAME, R.MAX_PRONOUNS, R.MAX_DESCRIPTION, R.MAX_ANSWER, R.MAX_EXPERIENCE_TEXT, R.MAX_HOMEBREW_TEXT, R.MAX_SAYING, R.MAX_LABEL, R.MAX_SHORT, R.MAX_QUESTION, R.MAX_REPORT_NOTE])
-      .toEqual([90, 45, 900, 900, 60, 120, 120, 90, 60, 240, 500]);
+    expect([R.MAX_NAME, R.MAX_PRONOUNS, R.MAX_DESCRIPTION, R.MAX_ANSWER, R.MAX_EXPERIENCE_DESCRIPTION, R.MAX_EXPERIENCE_TEXT, R.MAX_HOMEBREW_TEXT, R.MAX_SAYING, R.MAX_LABEL, R.MAX_SHORT, R.MAX_QUESTION, R.MAX_REPORT_NOTE])
+      .toEqual([90, 45, 900, 900, 300, 60, 120, 120, 90, 60, 240, 500]);
   });
   it("validation reads the constants: an Experience at the limit passes, one over fails; homebrew likewise", () => {
-    const ok = (t: string) => validate({ ...marlowe(), experiences: [{ text: t }, { text: "b" }] }).some((i) => i.id === "V-EXP");
+    const ok = (t: string) => validate({ ...marlowe(), experiences: [{ name: t }, { name: "b" }] }).some((i) => i.id === "V-EXP");
     expect(ok(fill(R.MAX_EXPERIENCE_TEXT))).toBe(false); expect(ok(fill(R.MAX_EXPERIENCE_TEXT + 1))).toBe(true);
     const hb = (n: number) => homebrewIssues([{ id: "n", kind: "note", text: fill(n), homebrew: true }]).length;
     expect(hb(R.MAX_HOMEBREW_TEXT)).toBe(0); expect(hb(R.MAX_HOMEBREW_TEXT + 1)).toBe(1);
-    expect(validate({ ...marlowe(), experiences: [{ text: fill(R.MAX_EXPERIENCE_TEXT + 1) }, { text: "b" }] }).find((i) => i.id === "V-EXP")?.message).toContain(String(R.MAX_EXPERIENCE_TEXT));
+    expect(validate({ ...marlowe(), experiences: [{ name: fill(R.MAX_EXPERIENCE_TEXT + 1) }, { name: "b" }] }).find((i) => i.id === "V-EXP")?.message).toContain(String(R.MAX_EXPERIENCE_TEXT));
     expect(homebrewIssues([{ id: "n", kind: "note", text: fill(R.MAX_HOMEBREW_TEXT + 1), homebrew: true }])[0].message).toContain(String(R.MAX_HOMEBREW_TEXT));
   });
 });
@@ -29,7 +29,7 @@ export const fullCharacter = (): Character => ({
   featureChoices: { element: fill(R.MAX_SHORT, "water"), "patron-name": fill(R.MAX_LABEL, "Patron"), "companion-name": fill(R.MAX_LABEL, "Rex"), "companion-kind": fill(R.MAX_LABEL, "wolf"), "orderborne-sayings": [fill(R.MAX_SAYING, "saying"), fill(R.MAX_SAYING, "value"), fill(R.MAX_SAYING, "creed")] },
   ancestry: { kind: "mixed", label: fill(R.MAX_LABEL, "Mixed"), first: "elf", second: "orc", extra: "x" }, communityId: "orderborne",
   gold: fill(R.MAX_SHORT, "gold"), spellFocus: fill(R.MAX_LABEL, "tome"),
-  experiences: [{ text: fill(R.MAX_EXPERIENCE_TEXT, "Royal") }, { text: fill(R.MAX_EXPERIENCE_TEXT, "Mage") }],
+  experiences: [{ name: fill(R.MAX_EXPERIENCE_TEXT, "Royal"), description: fill(R.MAX_EXPERIENCE_DESCRIPTION, "meaning") }, { name: fill(R.MAX_EXPERIENCE_TEXT, "Mage"), description: fill(R.MAX_EXPERIENCE_DESCRIPTION, "story") }],
   background: [0, 1, 2].map((i) => ({ q: fill(R.MAX_QUESTION, `Question ${i}`), a: fill(R.MAX_ANSWER, "answer") })),
   connections: [0, 1, 2].map((i) => ({ q: fill(R.MAX_QUESTION, `Link ${i}`), a: fill(R.MAX_ANSWER, "reply") })),
   customEntries: [0, 1, 2].map((i) => ({ id: `n${i}`, kind: "note" as const, text: fill(R.MAX_HOMEBREW_TEXT, `note${i}`), homebrew: true as const })),
@@ -37,7 +37,7 @@ export const fullCharacter = (): Character => ({
 
 describe("old characters still load; a character at the new limits round-trips", () => {
   it("a character made under the old limits (shorter text) imports and unpacks unchanged", async () => {
-    const old = { ...marlowe(), name: "Wolfgang-Maximilian-Wolfgang-Maximilian-Wolfgang-Max".slice(0, 60), pronouns: "they/them/theirs", description: fill(300), background: [{ q: fill(160), a: fill(400) }], experiences: [{ text: fill(40) }, { text: "b" }] } as Character;
+    const old = { ...marlowe(), name: "Wolfgang-Maximilian-Wolfgang-Maximilian-Wolfgang-Max".slice(0, 60), pronouns: "they/them/theirs", description: fill(300), background: [{ q: fill(160), a: fill(400) }], experiences: [{ name: fill(40) }, { name: "b" }] } as Character;
     const f = importText(exportText(old)); expect(f.ok && f.character).toEqual(old);
     const l = await unpackCharacter(await packCharacter(old)); expect(l.ok && l.character).toEqual(old);
   });

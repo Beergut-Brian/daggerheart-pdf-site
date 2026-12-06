@@ -1,7 +1,7 @@
 /** Validation. Pure. Each rule has an id, a message and a page. Hard rules are errors, soft ones are warnings. */
 import { ancestryFeatures, derive } from "./derive";
 import { getTransformation, getArmor, getCard, getClass, getCommunity, getAncestry, getSubclass, getWeapon } from "./data";
-import { COMBAT_TRAINING, ELEMENTS, ELEMENT_SRC, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, TRAITS } from "./rules";
+import { COMBAT_TRAINING, ELEMENTS, ELEMENT_SRC, MAX_EXPERIENCE_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, TRAITS } from "./rules";
 import { core, hf } from "./cite";
 import type { Character, CustomEntry, Derived, Issue, Src } from "./types";
 import rules from "../../data/daggerheart/rules.json";
@@ -71,9 +71,10 @@ export function validate(c: Character): Issue[] {
   if (c.classItem !== 0 && c.classItem !== 1) out.push(issue("V-ITEMS", "error", "equipment", "Pick one of your class's two items.", core(19)));
 
   // V-EXP
-  const ex = c.experiences.map((e) => e.text.trim());
+  const ex = c.experiences.map((e) => e.name.trim());
   if (ex.some((t) => !t)) out.push(issue("V-EXP", "error", "experiences", "Write both Experiences.", core(20)));
   else if (ex.some((t) => t.length > MAX_EXPERIENCE_TEXT)) out.push(issue("V-EXP", "error", "experiences", `Keep each Experience to ${MAX_EXPERIENCE_TEXT} characters.`, core(20)));
+  else if (c.experiences.some((e) => (e.description ?? "").length > MAX_EXPERIENCE_DESCRIPTION)) out.push(issue("V-EXP", "error", "experiences", `Keep each Experience description to ${MAX_EXPERIENCE_DESCRIPTION} characters.`, core(20)));
   else if (ex[0].toLowerCase() === ex[1].toLowerCase()) out.push(issue("V-EXP", "error", "experiences", "The two Experiences must be different.", core(20)));
   if (ancestryFeatures(c).some((f) => f.id === "purposeful-design") && !["0", "1"].includes(String(c.featureChoices["clank-experience"])))
     out.push(issue("V-EXP", "error", "experiences", "Clank: pick which Experience gets the extra +1.", core(53)));

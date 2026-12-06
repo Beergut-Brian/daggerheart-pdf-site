@@ -205,7 +205,7 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
               ) : null}
             </Panel>
             <Panel title="Experience" src={core(20)}>
-              <ul className="hsg-rows hsg-rows--exp exp">{d.experiences.map((e, i) => <li key={i}><span className="hsg-rows__nm">{e.text || " "}</span><span className="hsg-mod bonus">{sg(e.bonus)}</span></li>)}</ul>
+              <ul className="hsg-rows hsg-rows--exp exp">{d.experiences.map((e, i) => <li key={i}><span className="hsg-rows__nm">{e.name || " "}{e.description ? <small className="hsg-exp-desc">{e.description}</small> : null}</span><span className="hsg-mod bonus">{sg(e.bonus)}</span></li>)}</ul>
             </Panel>
             <Panel title="Gold" src={GOLD_SRC}>
               <div className="hsg-gold gold">

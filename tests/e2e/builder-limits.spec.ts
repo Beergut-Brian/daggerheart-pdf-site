@@ -27,7 +27,7 @@ const full = (id: string, f: (n: number, w: string) => string, over: Record<stri
   traits: { agility: 0, strength: -1, finesse: 0, instinct: 1, presence: 1, knowledge: 2 },
   primaryId: longest(weapons.filter((w) => w.tier === 1 && w.slot === "primary" && w.burden === 1)).id, secondaryId: longest(weapons.filter((w) => w.tier === 1 && w.slot === "secondary")).id, armorId: longest(armors.filter((a) => a.tier === 1)).id,
   potion: "health", classItem: 0, spellFocus: f(R.MAX_LABEL, "tome"), gold: f(R.MAX_SHORT, "gold"),
-  experiences: [{ text: f(R.MAX_EXPERIENCE_TEXT, "Royal") }, { text: f(R.MAX_EXPERIENCE_TEXT, "Mage") }], domainCardIds: wizardCards,
+  experiences: [{ name: f(R.MAX_EXPERIENCE_TEXT, "Royal"), description: f(R.MAX_EXPERIENCE_DESCRIPTION, "meaning") }, { name: f(R.MAX_EXPERIENCE_TEXT, "Mage"), description: f(R.MAX_EXPERIENCE_DESCRIPTION, "story") }], domainCardIds: wizardCards,
   background: [0, 1, 2].map((i) => ({ q: f(R.MAX_QUESTION, `Question ${i}`), a: f(R.MAX_ANSWER, "answer") })), connections: [0, 1, 2].map((i) => ({ q: f(R.MAX_QUESTION, `Link ${i}`), a: f(R.MAX_ANSWER, "reply") })),
   customEntries: [0, 1, 2].map((i) => ({ id: `n${i}`, kind: "note", text: f(R.MAX_HOMEBREW_TEXT, `note${i}`), homebrew: true })).concat([{ id: "i1", kind: "item", text: f(R.MAX_HOMEBREW_TEXT, "item"), homebrew: true }]),
   dataVersion: "1.2.0", ...over,

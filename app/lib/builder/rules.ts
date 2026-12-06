@@ -18,6 +18,7 @@ export const MAX_DESCRIPTION = 900;
 export const MAX_ANSWER = 900; // background answers and connections
 export const MAX_QUESTION = 240; // your own background or connection question
 export const MAX_EXPERIENCE_TEXT = 60;
+export const MAX_EXPERIENCE_DESCRIPTION = 300;
 export const MAX_HOMEBREW_TEXT = 120; // homebrew notes and items
 export const MAX_SAYING = 120; // Orderborne sayings
 export const MAX_LABEL = 90; // patron, companion, heritage name, spell focus

@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ancestryFeatures } from "../../lib/builder/derive";
 import { CARDS, getTransformation, getAncestry, getArmor, getCard, getClass, getCommunity, getQuestions, getSubclass, getWeapon } from "../../lib/builder/data";
 import { core } from "../../lib/builder/cite";
-import { MAX_ANSWER, MAX_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, MAX_NAME, MAX_PRONOUNS, MAX_QUESTION, READINGS } from "../../lib/builder/rules";
+import { MAX_ANSWER, MAX_DESCRIPTION, MAX_EXPERIENCE_DESCRIPTION, MAX_EXPERIENCE_TEXT, MAX_HOMEBREW_TEXT, MAX_NAME, MAX_PRONOUNS, MAX_QUESTION, READINGS } from "../../lib/builder/rules";
 import { homebrewIssues, isComplete, type StepId } from "../../lib/builder/validate";
 import type { Character, Issue } from "../../lib/builder/types";
 import { Brew, Check, Cite, Errors, FeatRow, GroupLabel, Intro, Reading, Reason, Row, Sub, SubGroup } from "./ui";
@@ -91,20 +91,30 @@ export function StepBackground({ c, set }: StepProps) {
 export function StepExperiences({ c, set, d, issues }: StepProps) {
   const clank = ancestryFeatures(c).some((f) => f.id === "purposeful-design");
   const pick = c.featureChoices["clank-experience"];
-  const setText = (i: number, v: string) => set((x) => ({ ...x, experiences: i === 0 ? [{ text: v }, x.experiences[1]] : [x.experiences[0], { text: v }] }));
+  const setExp = (i: number, patch: Partial<Character["experiences"][0]>) => set((x) => { const e: Character["experiences"] = [{ ...x.experiences[0] }, { ...x.experiences[1] }]; e[i] = { ...e[i], ...patch }; return { ...x, experiences: e }; });
   const pickClank = (i: string) => set((x) => ({ ...x, featureChoices: { ...x.featureChoices, "clank-experience": i } }));
   const errs = issues.filter((i) => i.step === "experiences");
   return (
     <>
       <Intro eyebrow="What you have lived" title="Experiences">Write two Experiences, each worth +2. An Experience is something specific from your past, a phrase or a trade, not a spell or an ability. <Cite src={core(20)} /></Intro>
-      {[0, 1].map((i) => (
-        <Field key={i} id={`exp-${i}`} label={`Experience ${i + 1} (${d.experiences[i].bonus >= 0 ? "+" : ""}${d.experiences[i].bonus})`} value={c.experiences[i].text} max={MAX_EXPERIENCE_TEXT}
-          hint={`Up to ${MAX_EXPERIENCE_TEXT} characters.`} onChange={(v) => setText(i, v)} />
-      ))}
+      {[0, 1].map((i) => {
+        const bonus = `${d.experiences[i].bonus >= 0 ? "+" : ""}${d.experiences[i].bonus}`;
+        return (
+          <div key={i} className="hsg-formcard hsg-cut" data-testid={`experience-${i}`}>
+            <h2 className="hsg-lbl hsg-lbl--hope">Experience {i + 1}</h2>
+            <label className="fld" htmlFor={`exp-${i}`}><span className="feat-k">Name ({bonus})</span>
+              <input id={`exp-${i}`} className="inp" type="text" aria-label={`Experience ${i + 1} name (${bonus})`} value={c.experiences[i].name} maxLength={MAX_EXPERIENCE_TEXT} onChange={(e) => setExp(i, { name: e.target.value })} aria-describedby={`exp-${i}-h`} />
+              <span className="sh-note" id={`exp-${i}-h`}>Up to {MAX_EXPERIENCE_TEXT} characters.</span></label>
+            <label className="fld" htmlFor={`exp-${i}-desc`}><span className="feat-k">Description (optional)</span>
+              <textarea id={`exp-${i}-desc`} className="inp ta" rows={3} aria-label={`Description of Experience ${i + 1} (optional)`} value={c.experiences[i].description ?? ""} maxLength={MAX_EXPERIENCE_DESCRIPTION} onChange={(e) => setExp(i, { description: e.target.value })} aria-describedby={`exp-${i}-desc-h`} />
+              <span className="sh-note" id={`exp-${i}-desc-h`}>What this Experience means for your character. Up to {MAX_EXPERIENCE_DESCRIPTION} characters.</span></label>
+          </div>
+        );
+      })}
       {clank ? (
         <SubGroup title="Clank: which Experience gets the extra +1?" label="Clank: which Experience gets the extra +1">
             {[0, 1].map((i) => (
-              <Sub key={i} name={`Experience ${i + 1}${c.experiences[i].text ? `: ${c.experiences[i].text}` : ""}`} checked={pick === String(i)} tab src={core(53)} onPick={() => pickClank(String(i))} />))}
+              <Sub key={i} name={`Experience ${i + 1}${c.experiences[i].name ? `: ${c.experiences[i].name}` : ""}`} checked={pick === String(i)} tab src={core(53)} onPick={() => pickClank(String(i))} />))}
         </SubGroup>
       ) : null}
       <Errors issues={errs.length ? errs.slice(0, 1) : []} />
@@ -165,14 +175,14 @@ export function Review({ c, d, issues }: StepProps) {
   const anc = c.ancestry?.kind === "single" ? getAncestry(c.ancestry.id)?.name : c.ancestry?.kind === "mixed" ? `Mixed: ${getAncestry(c.ancestry.first)?.name ?? "?"} + ${getAncestry(c.ancestry.second)?.name ?? "?"}` : null;
   const tr = getTransformation(c.transformationId);
   const none = "Not chosen yet";
-  const rows: { step: StepId; label: string; value: string }[] = [
+  const rows: { step: StepId; label: string; value: ReactNode }[] = [
     { step: "class", label: "Class and subclass", value: cls ? `${cls.name}${sub ? `, ${sub.name}` : ""}` : none },
     { step: "heritage", label: "Heritage", value: [anc, com?.name, tr ? `${tr.name} (transformation, needs GM permission)` : null].filter(Boolean).join(" · ") || none },
     { step: "traits", label: "Traits", value: Object.entries(d.traits).map(([t, v]) => `${cap(t)} ${v.base === null ? "–" : (v.base > 0 ? "+" : "") + v.base}`).join(", ") },
     { step: "numbers", label: "Numbers", value: `Evasion ${d.evasion}, HP ${d.hp}, Stress ${d.stress}, Hope ${d.hope}` },
     { step: "equipment", label: "Equipment", value: [getWeapon(c.primaryId)?.name, getWeapon(c.secondaryId)?.name, arm?.name ?? "no armor"].filter(Boolean).join(", ") },
     { step: "background", label: "Background", value: c.name.trim() || "Unnamed" },
-    { step: "experiences", label: "Experiences", value: d.experiences.map((e) => `${e.text || "(blank)"} +${e.bonus}`).join(", ") },
+    { step: "experiences", label: "Experiences", value: <span className="hsg-review-exp">{d.experiences.map((e, i) => <span key={i} style={{ display: "block" }}>{e.name || "(blank)"} {e.bonus >= 0 ? "+" : ""}{e.bonus}{e.description ? <small className="hsg-note" style={{ display: "block" }}>{e.description}</small> : null}</span>)}</span> },
     { step: "cards", label: "Domain cards", value: c.domainCardIds.map((i) => getCard(i)?.name).filter(Boolean).join(", ") || none },
     { step: "connections", label: "Connections", value: c.connections.some((r) => r.a.trim()) ? "Answered" : "Left for the table" },
   ];

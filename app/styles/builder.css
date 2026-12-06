@@ -334,3 +334,8 @@
 .hsg-root .hsg-title__name--long { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; }
 .hsg-root .hsg-title__name--xlong { font-size: clamp(22px, 3.6vw, 32px); line-height: 1.15; }
 @media print { .hsg-root .hsg-title__name--long, .hsg-root .hsg-title__name--xlong { font-size: 18pt; } }
+
+/* Experiences: the description sits under the name in smaller muted text, wrapping */
+.hsg-root .hsg-exp-desc { display: block; margin-top: 2px; font-size: 0.82em; line-height: 1.4; color: var(--hsg-muted); font-weight: 400; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hsg-root .hsg-rows--exp li { align-items: flex-start; }
+@media print { .hsg-root .hsg-exp-desc { color: #4b4558; font-size: 8.5pt; } }

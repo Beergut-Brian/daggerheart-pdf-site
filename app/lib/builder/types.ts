@@ -48,6 +48,9 @@ export type AncestryChoice =
 
 export interface CustomEntry { id: string; kind: "experience" | "item" | "note"; text: string; homebrew: true }
 
+/** An Experience: a name (worth +2) and an optional description of what it means for the character. Older saves held one `text`. */
+export interface Experience { name: string; description?: string }
+
 export interface Character {
   schema: 1; id: string; created: string; updated: string;
   name: string; pronouns: string; description: string; level: 1;
@@ -59,7 +62,7 @@ export interface Character {
   traits: Record<Trait, number | null>;
   primaryId: string | null; secondaryId: string | null; armorId: string | null;
   potion: "health" | "stamina" | null; classItem: 0 | 1 | null; spellFocus: string; gold: string;
-  experiences: [{ text: string }, { text: string }];
+  experiences: [Experience, Experience];
   domainCardIds: string[];
   background: { q: string; a: string }[]; connections: { q: string; a: string }[];
   customEntries: CustomEntry[];
@@ -79,7 +82,7 @@ export interface Derived {
   weapons: WeaponView[]; domainCardCount: number;
   /** Seaborne "Know the Tide": most tokens the community card holds (= level); 0 for other communities. */
   tideTokenMax: number;
-  experiences: { text: string; bonus: number }[];
+  experiences: { name: string; description: string; bonus: number }[];
   why: Record<"evasion" | "hp" | "stress" | "hope" | "armorScore" | "thresholds", WhyRow[]>;
 }
 export interface Issue { id: string; level: "error" | "warn"; step: string; message: string; src?: Src }
