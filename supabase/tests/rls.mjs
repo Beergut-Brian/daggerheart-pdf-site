@@ -159,7 +159,7 @@ try {
   check("search with wildcards matches literally", (await anon.rpc("list_ideas", { p_search: "100%_" })).data?.length === 0);
   check("status filter keeps it out of Shipped", !(await anon.rpc("list_ideas", { p_statuses: ["shipped"] })).data?.some((r) => r.id === ideaA));
 
-  // votes
+  // votes. (This is the check that caught the 0003 policy bug fixed in 0004: B votes and comments on A's idea, which B cannot select.)
   check("B votes", !(await B.client.from("idea_votes").insert({ idea_id: ideaA })).error);
   check("a second vote by B is refused", !!(await B.client.from("idea_votes").insert({ idea_id: ideaA })).error);
   check("B cannot vote as A", !!(await B.client.from("idea_votes").insert({ idea_id: ideaA, user_id: A.id })).error);

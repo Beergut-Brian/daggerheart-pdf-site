@@ -55,6 +55,21 @@ describe("0003_feedback.sql", () => {
   });
 });
 
+describe("0004_feedback_policy_fix.sql", () => {
+  const fix = readFileSync("supabase/migrations/0004_feedback_policy_fix.sql", "utf8");
+  it("vote and comment insert policies go through idea_is_open, not a subquery on ideas", () => {
+    expect(fix).toContain("create function public.idea_is_open(p_idea uuid) returns boolean");
+    expect(fix).toContain("security definer set search_path = ''");
+    expect(fix).toContain("revoke all on function public.idea_is_open(uuid) from public, anon, authenticated");
+    expect(fix).toContain("grant execute on function public.idea_is_open(uuid) to authenticated, service_role");
+    for (const t of ["votes_insert", "comments_insert"]) {
+      const pol = fix.slice(fix.indexOf(`create policy ${t}`)).split(";")[0];
+      expect(pol, t).toContain("public.idea_is_open(idea_id)");
+      expect(pol, t).not.toMatch(/from public\.ideas/);
+    }
+  });
+});
+
 describe("site-wide sign-in and the builder entry", () => {
   it("return paths stay on the site", () => {
     expect(safeNext("/ideas/abc?x=1", "/")).toBe("/ideas/abc?x=1");

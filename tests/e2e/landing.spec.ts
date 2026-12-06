@@ -7,12 +7,17 @@ test.describe("landing /", () => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Every rule your party needs.Just keep it out of the fire.");
     await expect(page.getByRole("button", { name: "Preview the new version" })).toBeVisible();
-    // headless Chromium has no HTML-in-Canvas: the button explains instead of opening /table
+    // The button needs only WebGL 2 (9c364c6): with it, it opens /table; without it, a dialog explains why.
+    const hasWebGL2 = await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2"));
     await page.getByRole("button", { name: "Preview the new version" }).click();
-    await expect(page.getByRole("dialog")).toContainText("Chrome 157 or later");
-    await expect(page.getByRole("dialog")).toContainText("Firefox and Safari have not shipped support yet");
-    await page.getByRole("button", { name: "Got it" }).click();
-    await expect(page.getByRole("dialog")).toBeHidden();
+    if (hasWebGL2) {
+      await expect(page).toHaveURL(/\/table/);
+      await page.goto("/");
+    } else {
+      await expect(page.getByRole("dialog")).toContainText("WebGL 2");
+      await page.getByRole("button", { name: "Got it" }).click();
+      await expect(page.getByRole("dialog")).toBeHidden();
+    }
     const cta = page.getByRole("link", { name: "Daggerheart Resources" }).and(page.locator(".cta"));
     await expect(cta).toHaveAttribute("href", "/resources");
     await cta.click();
