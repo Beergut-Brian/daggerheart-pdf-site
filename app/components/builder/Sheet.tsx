@@ -319,7 +319,7 @@ export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref
           </Panel>
         </div>
         {trans || c.description.trim() || notes.length ? (
-          <div className="hsg-extras">
+          <div className="hsg-addons">
         {trans ? (
           <Panel title={<>Transformation · {trans.name} · needs GM permission</>} src={trans.src} className="hsg-trans">
             <div data-testid="sheet-transformation">
