@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import BuilderRoot from "../../components/builder/BuilderRoot";
 import SiteNav from "../../components/SiteNav";
 import Editor from "../../components/builder/Editor";
 
@@ -9,7 +10,7 @@ export default function EditPage() {
   return (
     <>
       <SiteNav current="builder" />
-      <main id="main" className="b-main"><Suspense fallback={<p className="b-intro">Loading…</p>}><Editor /></Suspense></main>
+      <BuilderRoot><Suspense fallback={<p className="hsg-txt">Loading…</p>}><Editor /></Suspense></BuilderRoot>
     </>
   );
 }

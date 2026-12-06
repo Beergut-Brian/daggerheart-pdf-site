@@ -10,6 +10,7 @@ import { packedFromHash, reportText, shareUrl, unpackCharacter } from "../../lib
 import { citeOf } from "../../lib/builder/cite";
 import type { Character, Src } from "../../lib/builder/types";
 import Sheet from "./Sheet";
+import { Reason } from "./ui";
 
 type Load = { state: "loading" } | { state: "missing" } | { state: "bad"; error: string } | { state: "ok"; c: Character; shared: boolean };
 
@@ -49,14 +50,13 @@ export default function SheetPage() {
   const c = load.state === "ok" ? load.c : null;
   const d = useMemo(() => (c ? derive(c) : null), [c]);
 
-  if (load.state === "loading") return <p className="b-intro" role="status">Loading…</p>;
-  if (load.state === "missing") return (<><h1 className="b-h1" ref={h1} tabIndex={-1}>Character not found</h1><p className="b-intro">This character is not saved in this browser. <Link className="linkish" href="/builder">Back to the builder</Link></p></>);
-  if (load.state === "bad") return (<><h1 className="b-h1" ref={h1} tabIndex={-1}>Share link not readable</h1><div className="err" role="alert"><p><b>{load.error}</b></p></div><p className="b-intro"><Link className="linkish" href="/builder">Back to the builder</Link></p></>);
+  if (load.state === "loading") return <p className="hsg-txt" role="status">Loading…</p>;
+  if (load.state === "missing") return (<div className="hsg-intro"><h1 className="hsg-h1" ref={h1} tabIndex={-1}>Character not found</h1><p>This character is not saved in this browser. <Link className="linkish" href="/builder">Back to the builder</Link></p></div>);
+  if (load.state === "bad") return (<div className="hsg-intro"><h1 className="hsg-h1" ref={h1} tabIndex={-1}>Share link not readable</h1><div role="alert"><Reason><b>{load.error}</b></Reason></div><p><Link className="linkish" href="/builder">Back to the builder</Link></p></div>);
   if (!c || !d) return null;
 
   const shared = load.shared;
-  const title = c.name.trim() || "Unnamed character";
-  const tell = (m: string) => { setMsg(m); setManual(null); };
+    const tell = (m: string) => { setMsg(m); setManual(null); };
   const give = async (label: string, text: string) => { if (await copy(text)) tell(`${label} copied.`); else { setMsg(""); setManual({ label, text }); } };
   const onShare = async () => give("Share link", await shareUrl(window.location.origin, c));
   const onExport = () => {
@@ -77,32 +77,31 @@ export default function SheetPage() {
 
   return (
     <>
-      <div className="b-intro-sheet">
-        <h1 className="b-h1" ref={h1} tabIndex={-1}>{title}</h1>
-        <p className="sh-note">Level {c.level} {getClass(c.classId)?.name ?? ""}. {shared ? "A shared copy: it is not saved in this browser unless you save it." : blocked ? "Not saved in this browser." : "Saved in this browser."}</p>
-        {c.dataVersion !== DATA_VERSION ? <p className="sh-note" role="note">The rules data was updated after you built this character; the numbers below use the new data.</p> : null}
-        {blocked ? <div className="err" role="alert"><p><b>Not saved in this browser: export the file to keep it.</b></p></div> : null}
-        <div className="sh-actions">
-          <button className="bbtn bbtn--light" type="button" onClick={() => window.print()}>Print / Save as PDF</button>
-          <button className="bbtn" type="button" onClick={() => void onShare()}>Share link</button>
-          <button className="bbtn bbtn--quiet" type="button" onClick={onExport}>Export file</button>
-          {shared ? <button className="bbtn bbtn--quiet" type="button" onClick={onSaveCopy}>Save a copy in this browser</button>
-            : <Link className="bbtn bbtn--quiet" href={`/builder/edit?c=${c.id}&step=class`}>Edit</Link>}
+      <div className="b-intro-sheet hsg-toolbar">
+        <p className="sh-note hsg-note">Level {c.level} {getClass(c.classId)?.name ?? ""}. {shared ? "A shared copy: it is not saved in this browser unless you save it." : blocked ? "Not saved in this browser." : "Saved in this browser."}</p>
+        {c.dataVersion !== DATA_VERSION ? <p className="sh-note hsg-note" role="note">The rules data was updated after you built this character; the numbers below use the new data.</p> : null}
+        {blocked ? <div role="alert"><Reason><b>Not saved in this browser: export the file to keep it.</b></Reason></div> : null}
+        <div className="sh-actions hsg-actions">
+          <button className="bbtn hsg-btn hsg-btn--hope" type="button" onClick={() => window.print()}>Print / Save as PDF</button>
+          <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => void onShare()}>Share link</button>
+          <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={onExport}>Export file</button>
+          {shared ? <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={onSaveCopy}>Save a copy in this browser</button>
+            : <Link className="bbtn hsg-btn hsg-btn--ghost" href={`/builder/edit?c=${c.id}&step=class`}>Edit</Link>}
         </div>
-        <p className="sh-note" role="status" data-testid="sheet-status">{msg}</p>
+        <p className="sh-note hsg-note" role="status" data-testid="sheet-status">{msg}</p>
         {manual ? (
-          <label className="fld" htmlFor="manual-copy"><span className="feat-k">{manual.label}: copy this text</span>
+          <label className="fld" htmlFor="manual-copy"><span className="feat-k hsg-lbl">{manual.label}: copy this text</span>
             <textarea id="manual-copy" className="inp ta" readOnly rows={4} value={manual.text} onFocus={(e) => e.currentTarget.select()} /></label>
         ) : null}
         <details className="report">
           <summary className="linkish">Something wrong? Copy a report</summary>
-          <label className="fld" htmlFor="report-note"><span className="feat-k">What looks wrong (optional)</span>
+          <label className="fld" htmlFor="report-note"><span className="feat-k hsg-lbl">What looks wrong (optional)</span>
             <textarea id="report-note" className="inp ta" rows={3} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} /></label>
-          <p className="sh-note">The report has the rules data version, the numbers shown and the book pages to check. It leaves out your homebrew text, your name and your answers.</p>
-          <button className="bbtn" type="button" onClick={() => void onReport()}>Copy report</button>
+          <p className="sh-note hsg-note">The report has the rules data version, the numbers shown and the book pages to check. It leaves out your homebrew text, your name and your answers.</p>
+          <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => void onReport()}>Copy report</button>
         </details>
       </div>
-      <Sheet c={c} d={d} />
+      <Sheet c={c} d={d} h1Ref={h1} />
     </>
   );
 }

@@ -1,25 +1,80 @@
 "use client";
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import { ancestryFeatures } from "../../lib/builder/derive";
 import { getAncestry, getCard, getClass, getCommunity, getQuestions, getSubclass, getArmor } from "../../lib/builder/data";
 import { core } from "../../lib/builder/cite";
 import { GOLD_SRC, TRAITS, TRAIT_VERBS } from "../../lib/builder/rules";
 import type { Character, Derived, Src } from "../../lib/builder/types";
-import { Cite } from "./ui";
+import { Sv } from "./BuilderRoot";
+import { Brew, Cite, Dom } from "./ui";
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const sg = (n: number) => (n < 0 ? `−${-n}` : n > 0 ? `+${n}` : "0");
-const Slots = ({ n, on = 0, round, label }: { n: number; on?: number; round?: boolean; label: string }) => (
-  <ul className={`slots${round ? " round" : ""}`} aria-label={label}>{Array.from({ length: n }, (_, i) => <li key={i} className={i < on ? "on" : ""} />)}</ul>
+
+/** Marked or open slots as a row of pips. The shape says what is tracked: hex HP, diamond Stress and Proficiency, square Armor, coin Gold. */
+function Pips({ n, on = 0, shape, label }: { n: number; on?: number; shape?: "dia" | "sq" | "coin"; label: string }) {
+  return (
+    <span className="hsg-pips slots" role={label ? "img" : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : true}>
+      {Array.from({ length: n }, (_, i) => <i key={i} className={`hsg-pip${shape ? ` hsg-pip--${shape}` : ""}${i < on ? " hsg-is-on" : ""}`} />)}
+    </span>
+  );
+}
+const Orbs = ({ n, on, label }: { n: number; on: number; label: string }) => (
+  <div className="hsg-orbs" role="img" aria-label={label}>{Array.from({ length: n }, (_, i) => <span key={i} className={`hsg-orb${i < on ? " hsg-is-on" : ""}`}><Sv id={i < on ? "i-sun" : "i-moon"} /></span>)}</div>
 );
-const K = ({ children, src }: { children: ReactNode; src?: Src }) => <p className="sh-k">{children}{src ? <Cite src={src} /> : null}</p>;
-const Ft = ({ name, text, tag }: { name?: string; text: string; tag?: string }) => <p className="ftext">{name ? <b>{name}.</b> : null} {text}{tag ? <> <span className="tag-hb">{tag}</span></> : null}</p>;
+/** A panel: a cut frame, a small caps heading, and the cite chip for the page it comes from. */
+function Panel({ title, src, tone, className, children }: { title: ReactNode; src?: Src; tone?: "hope"; className?: string; children: ReactNode }) {
+  return (
+    <section className={`sh-box hsg-panel hsg-cut${tone ? ` hsg-${tone}` : ""}${className ? ` ${className}` : ""}`}>
+      <div className="hsg-ph"><h2 className={`sh-k hsg-lbl${tone ? ` hsg-lbl--${tone}` : ""}`}>{title}</h2>{src ? <Cite src={src} /> : null}</div>
+      {children}
+    </section>
+  );
+}
+const Ft = ({ name, text, tag }: { name?: string; text: string; tag?: string }) => <p className="ftext hsg-txt">{name ? <b>{name}.</b> : null} {text}{tag ? <> <Brew label={tag} /></> : null}</p>;
+const Kv = ({ k, children, full, big, dim }: { k: string; children: ReactNode; full?: boolean; big?: boolean; dim?: boolean }) => (
+  <div className={full ? "hsg-kv__full" : undefined}><dt className="hsg-lbl">{k}</dt><dd className={big ? "hsg-kv__big" : dim ? "hsg-kv__none" : undefined}>{children}</dd></div>
+);
+
+/** Domain card art: the design's two painted sigils, and for the other domains a domain-coloured field with one of the design's sigils. */
+const ART_SIGIL: Record<string, string> = { grace: "bard", codex: "staff", sage: "druid", valor: "shield", blade: "rogue", bone: "ranger", splendor: "seraph", dread: "star" };
+function CardArt({ domain }: { domain: string }) {
+  if (domain === "arcana") return (
+    <svg viewBox="0 0 240 138" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#f7f1e3" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="120" cy="62" r="50" strokeWidth="10" strokeDasharray="1.2 8.27" opacity=".5" />
+        <circle cx="120" cy="62" r="38" strokeWidth="1.2" /><circle cx="120" cy="62" r="33" strokeWidth=".8" opacity=".7" />
+        <path d="M120 29l28.6 16.5v33L120 95 91.4 78.5v-33z" strokeWidth="1.2" opacity=".85" />
+        <path d="M120 44v36M110 52l10-8 10 8M112 70h16" strokeWidth="2.2" stroke="#ffe6ac" />
+        <path d="M36 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM204 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" strokeWidth="1" opacity=".8" />
+      </g>
+    </svg>
+  );
+  if (domain === "midnight") return (
+    <svg viewBox="0 0 240 138" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle cx="184" cy="104" r="14" fill="#f7f1e3" opacity=".9" /><circle cx="190" cy="99" r="13" fill="#263a85" />
+      <g fill="#f7f1e3" stroke="#1c2a66" strokeWidth=".8">
+        <path d="M52 12l5 34-5 14-5-14z" /><path d="M88 34l5 38-5 16-5-16z" opacity=".9" /><path d="M122 6l5 40-5 16-5-16z" />
+        <path d="M152 48l5 36-5 15-5-15z" opacity=".9" /><path d="M26 58l4 28-4 12-4-12z" opacity=".7" /><path d="M212 62l4 30-4 13-4-13z" opacity=".7" />
+      </g>
+      <g stroke="#f7f1e3" strokeWidth=".8" opacity=".45" strokeLinecap="round"><path d="M52 2v8M88 20v12M122 0v4M152 30v16M26 44v12M212 46v14M70 50v20M138 70v24M104 90v18" /></g>
+    </svg>
+  );
+  return (
+    <svg viewBox="0 0 240 138" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle cx="120" cy="64" r="52" fill="none" stroke="#f7f1e3" strokeWidth="9" strokeDasharray="1.2 8.27" opacity=".4" />
+      <circle cx="120" cy="64" r="40" fill="none" stroke="#f7f1e3" strokeWidth="1.1" opacity=".7" />
+      <use href={`#hsg-sg-${ART_SIGIL[domain] ?? "star"}`} x="78" y="22" width="84" height="84" color="#f7f1e3" />
+      <path d="M36 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM204 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="none" stroke="#f7f1e3" strokeWidth="1" opacity=".7" />
+    </svg>
+  );
+}
 
 const CHOICE_LABELS: Record<string, string> = {
   element: "Element", "drakona-element": "Breath element", "patron-name": "Patron", "patron-sphere": "Patron's sphere", "companion-name": "Companion", "companion-kind": "Companion kind", "brawler-trait": "Brawler's Strike trait",
 };
 
-export default function Sheet({ c, d }: { c: Character; d: Derived }) {
+export default function Sheet({ c, d, h1Ref }: { c: Character; d: Derived; h1Ref?: Ref<HTMLHeadingElement> }) {
   const cls = getClass(c.classId), sub = getSubclass(c.subclassId), com = getCommunity(c.communityId), arm = getArmor(c.armorId);
   const anc = c.ancestry?.kind === "single" ? getAncestry(c.ancestry.id) : null;
   const mx = c.ancestry?.kind === "mixed" ? c.ancestry : null;
@@ -36,183 +91,229 @@ export default function Sheet({ c, d }: { c: Character; d: Derived }) {
   const notes = c.customEntries.filter((e) => e.kind === "note"), hbItems = c.customEntries.filter((e) => e.kind === "item");
   const cards = c.domainCardIds.map(getCard).filter((x): x is NonNullable<typeof x> => !!x);
   const slotsOf = (i: number) => d.weapons[i];
+  const title = c.name.trim() || "Unnamed character";
+  const topTrait = (() => { const vals = TRAITS.map((t) => d.traits[t].effective ?? -9); const m = Math.max(...vals); return m > 0 ? TRAITS[vals.indexOf(m)] : null; })();
+  const hands = (n: number) => (n === 2 ? "Two-handed" : n === 1 ? "One-handed" : "No hands");
   const wpn = (i: number, label: string) => {
     const w = slotsOf(i);
+    const lbl = i === 0 ? "hope" : "fear";
     if (!w) return (
-      <div className="wpn"><span className="slot">{label}</span>
-        <div className="f full"><span className="v dim">{i === 1 && d.weapons[0]?.hands === 2 ? `Empty: the ${d.weapons[0].name} uses both hands.` : "Empty"}</span></div></div>
+      <div className={i === 0 ? undefined : "hsg-sec"}>
+        <div className="hsg-slot"><span className={`hsg-lbl hsg-lbl--${lbl}`}>{label}</span></div>
+        <p className="hsg-empty">{i === 1 && d.weapons[0]?.hands === 2 ? `Empty: the ${d.weapons[0].name} uses both hands.` : "Empty"}</p>
+      </div>
     );
     return (
-      <div className="wpn">
-        <span className="slot">{label} <span className="hands" role="img" aria-label={w.hands ? `${w.hands} hand${w.hands > 1 ? "s" : ""}` : "no hands"}><i className="on" />{w.hands === 2 ? <i className="on" /> : null}</span></span>
-        <div className="f full"><span className="l">Name</span><span className="v">{w.name}</span></div>
-        <div className="f"><span className="l">Trait &amp; range</span><span className="v">{w.trait ? cap(w.trait) : w.traitNote ?? "—"} {w.range}</span></div>
-        <div className="f"><span className="l">Damage dice &amp; type</span><span className="v">{w.damage}</span></div>
-        <div className="f full"><span className="l">Feature</span><span className={`v${w.rec?.feature ? "" : " dim"}`}>{w.rec?.feature ? `${w.rec.feature.name}: ${w.rec.feature.summary}` : w.rec ? "None" : "Brawler's Strike"}</span></div>
+      <div className={i === 0 ? undefined : "hsg-sec"}>
+        <div className="hsg-slot"><span className={`hsg-lbl hsg-lbl--${lbl}`}>{label}</span>
+          <span className="hsg-slot__hands"><Pips n={w.hands} on={w.hands} shape="coin" label="" />{hands(w.hands)}</span></div>
+        <dl className="hsg-kv">
+          <Kv k="Name" full big>{w.name}</Kv>
+          <Kv k="Trait & range">{w.trait ? cap(w.trait) : w.traitNote ?? "—"} {w.range}</Kv>
+          <Kv k="Damage dice & type">{w.damage}</Kv>
+          <Kv k="Feature" full dim={!w.rec?.feature}>{w.rec?.feature ? `${w.rec.feature.name}: ${w.rec.feature.summary}` : w.rec ? "None" : "Brawler's Strike"}</Kv>
+        </dl>
       </div>
     );
   };
 
   return (
-    <div data-testid="sheet">
-      <section className="sh-page" id="p1" aria-labelledby="p1-h">
-        <p className="sh-pagelabel" id="p1-h">Sheet · page 1 of 2</p>
-        <div className="sh-head">
-          <div className="sh-class">
-            <div><h2>{cls?.name ?? "No class"}</h2><p>{cls ? cls.domains.map(cap).join(" & ") : ""}</p></div>{cls ? <Cite src={cls.src} /> : null}
-          </div>
-          <div className="sh-ident">
-            <div className="sh-field"><span className="l">Name</span><span className="v" data-f="name">{c.name || " "}</span></div>
-            <div className="sh-field"><span className="l">Pronouns</span><span className="v">{c.pronouns || " "}</span></div>
-            <div className="sh-field"><span className="l">Heritage</span><span className="v" data-f="heritage">{heritage || " "}</span></div>
-            <div className="sh-field"><span className="l">Subclass</span><span className="v">{sub?.name ?? " "}</span></div>
-          </div>
-          <div className="sh-field sh-field--level"><span className="l">Level</span><span className="v">{d.level}</span></div>
-        </div>
+    <div data-testid="sheet" className="hsg-sheet">
+      <article className="sh-page hsg-page hsg-cut" id="p1" aria-labelledby="p1-h">
+        <div className="hsg-page__top"><span className="sh-pagelabel hsg-lbl" id="p1-h">Sheet · page 1 of 2</span>{cls ? <Cite src={cls.src} /> : null}</div>
 
-        <div className="sh-top">
-          <div className="sh-def">
-            <div className="sh-box sh-big"><span className="sh-k">Evasion</span><span className="num" data-sheet="evasion">{d.evasion}</span><span className="hint">Starts at {cls?.evasion ?? "–"}</span></div>
-            <div className="sh-box sh-big"><span className="sh-k">Armor</span><span className="num" data-sheet="armor">{d.armorScore}</span><Slots n={d.armorScore} label={`${d.armorScore} Armor Slots, none marked`} /></div>
+        <header className="hsg-title hsg-cut">
+          <Sv className="hsg-title__corner hsg-title__corner--tl" id="corner" /><Sv className="hsg-title__corner hsg-title__corner--tr" id="corner" />
+          <Sv className="hsg-title__corner hsg-title__corner--bl" id="corner" /><Sv className="hsg-title__corner hsg-title__corner--br" id="corner" />
+          <svg className="hsg-medal" viewBox="0 0 140 140" aria-hidden="true">
+            <defs><clipPath id="hsg-medal-l"><rect x="0" y="0" width="70" height="140" /></clipPath><clipPath id="hsg-medal-r"><rect x="70" y="0" width="70" height="140" /></clipPath></defs>
+            <g fill="none">
+              <circle cx="70" cy="70" r="60" stroke="#f2c66d" strokeWidth="14" strokeDasharray="1.5 8.97" clipPath="url(#hsg-medal-l)" />
+              <circle cx="70" cy="70" r="60" stroke="#b8a6f7" strokeWidth="6" strokeDasharray="1 9.47" clipPath="url(#hsg-medal-r)" />
+              <circle cx="70" cy="70" r="49" stroke="#f2c66d" strokeWidth="1.2" clipPath="url(#hsg-medal-l)" />
+              <circle cx="70" cy="70" r="49" stroke="#b8a6f7" strokeWidth="1.2" clipPath="url(#hsg-medal-r)" />
+              <circle cx="70" cy="70" r="44" stroke="#3b3068" strokeWidth="1" />
+            </g>
+            <circle cx="70" cy="70" r="40" fill="#1f173f" />
+            <path d="M70 30a40 40 0 0 0 0 80z" fill="rgba(242,198,109,.14)" />
+            <path d="M70 30a40 40 0 0 1 0 80z" fill="rgba(109,84,216,.22)" />
+            <g fill="none" stroke="#ffe6ac" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"><path d="M70 40l6 24 24 6-24 6-6 24-6-24-24-6 24-6z" /><circle cx="70" cy="70" r="4.5" /></g>
+          </svg>
+          <h1 className="hsg-title__name" ref={h1Ref} tabIndex={-1} data-f="name">{title}</h1>
+          <p className="hsg-title__class"><b>{cls?.name ?? "No class"}</b> {cls ? cls.domains.map((dm) => <Dom key={dm} d={dm} sm={false} />) : null}</p>
+          <div className="hsg-orn" aria-hidden="true"><Sv id="duo" /></div>
+          <dl className="hsg-title__fields">
+            <div><dt className="hsg-lbl">Pronouns</dt><dd>{c.pronouns || "–"}</dd></div>
+            <div><dt className="hsg-lbl">Heritage</dt><dd data-f="heritage">{heritage || "–"}</dd></div>
+            <div><dt className="hsg-lbl">Subclass</dt><dd>{sub?.name ?? "–"}</dd></div>
+            <div><dt className="hsg-lbl">Level</dt><dd><span className="hsg-lvl">{d.level}</span></dd></div>
+          </dl>
+        </header>
+
+        <div className="hsg-stats">
+          <div className="hsg-core">
+            <div className="sh-box hsg-die hsg-die--hope hsg-cut">
+              <h2 className="sh-k hsg-lbl">Evasion</h2>
+              <div className="hsg-die__fig"><Sv id="d12" /><b data-sheet="evasion">{d.evasion}</b></div>
+              <p className="hsg-die__sub">Starts at {cls?.evasion ?? "–"}</p>
+            </div>
+            <div className="sh-box hsg-die hsg-die--fear hsg-cut">
+              <h2 className="sh-k hsg-lbl">Armor</h2>
+              <div className="hsg-die__fig"><Sv id="d12" /><b data-sheet="armor">{d.armorScore}</b></div>
+              <p className="hsg-die__sub"><Pips n={d.armorScore} shape="sq" label={`${d.armorScore} Armor Slots, none marked`} /></p>
+            </div>
           </div>
-          <div>
-            <K src={core(17)}>Traits</K>
+          <section className="hsg-traits hsg-cut">
+            <div className="hsg-ph"><h2 className="sh-k hsg-lbl">Traits</h2><Cite src={core(17)} /></div>
             <ul className="sh-traits">
               {TRAITS.map((t) => {
-                const v = d.traits[t];
-                return <li key={t}><span className="t">{cap(t)}</span><span className="n" data-trait-val={t}>{v.effective === null ? "–" : sg(v.effective)}</span><span className="verbs">{TRAIT_VERBS[t].replaceAll(", ", " · ")}{v.base !== null && v.base !== v.effective ? ` (base ${sg(v.base)})` : ""}</span></li>;
+                const v = d.traits[t], e = v.effective;
+                return (
+                  <li key={t} className={`hsg-trait hsg-cut hsg-cut--plain${e !== null && e > 0 ? " hsg-trait--pos" : e !== null && e < 0 ? " hsg-trait--neg" : ""}${t === topTrait ? " hsg-trait--top" : ""}`}>
+                    <span className={`t hsg-lbl${t === topTrait ? " hsg-lbl--hope" : ""}`}>{cap(t)}</span><b className="n" data-trait-val={t}>{e === null ? "–" : sg(e)}</b>
+                    <small className="verbs">{TRAIT_VERBS[t].replaceAll(", ", " · ")}{v.base !== null && v.base !== v.effective ? ` (base ${sg(v.base)})` : ""}</small>
+                  </li>
+                );
               })}
             </ul>
-          </div>
+          </section>
         </div>
 
-        <div className="sh-cols">
-          <div className="sh-col">
-            <div className="sh-box">
-              <K src={core(18)}>Damage &amp; Health</K>
-              <div className="thr" role="group" aria-label={`Damage thresholds: Major ${d.thrMajor}, Severe ${d.thrSevere}`}>
-                <div><span className="lab">Minor</span><span className="hpmk">Mark 1 HP</span></div>
-                <div className="val" data-sheet="major">{d.thrMajor}</div>
-                <div><span className="lab">Major</span><span className="hpmk">Mark 2 HP</span></div>
-                <div className="val" data-sheet="severe">{d.thrSevere}</div>
-                <div><span className="lab">Severe</span><span className="hpmk">Mark 3 HP</span></div>
+        <div className="hsg-cols">
+          <div className="hsg-col">
+            <Panel title="Damage & Health" src={core(18)}>
+              <div className="hsg-thr thr" role="group" aria-label={`Damage thresholds: Major ${d.thrMajor}, Severe ${d.thrSevere}`}>
+                <div><span>Minor</span><small>Mark 1 HP</small></div>
+                <b data-sheet="major">{d.thrMajor}</b>
+                <div><span>Major</span><small>Mark 2 HP</small></div>
+                <b className="hsg-thr__severe" data-sheet="severe">{d.thrSevere}</b>
+                <div><span>Severe</span><small>Mark 3 HP</small></div>
               </div>
-              <p className="sh-rule">{arm ? `Your level is already added: ${arm.name} ${arm.baseThresholds.major} / ${arm.baseThresholds.severe}, plus ${d.level}.` : `No armor: Major is your level, Severe is twice your level.`}</p>
-              <div className="trk"><span className="l">HP</span><div><Slots n={d.hp} label={`${d.hp} Hit Point slots`} /></div></div>
-              <div className="trk"><span className="l">Stress</span><div><Slots n={d.stress} label={`${d.stress} Stress slots`} /></div></div>
-            </div>
-            <div className="sh-box">
-              <K src={core(18)}>Hope</K>
-              <Slots n={d.hopeMax} on={d.hope} round label={`Hope: ${d.hope} of ${d.hopeMax} marked`} />
-              <p className="sh-rule">Spend a Hope to use an Experience or Help an Ally.</p>
-              {cls ? <><p className="sh-k" style={{ marginTop: "var(--space-3)" }}>Hope feature</p><Ft name={cls.hopeFeature.name} text={cls.hopeFeature.summary} /></> : null}
-            </div>
-            <div className="sh-box">
-              <K src={core(20)}>Experience</K>
-              <ul className="exp">{d.experiences.map((e, i) => <li key={i}><span>{e.text || " "}</span><span className="bonus">{sg(e.bonus)}</span></li>)}</ul>
-            </div>
-            <div className="sh-box">
-              <K src={GOLD_SRC}>Gold</K>
-              <div className="gold">
-                <div><span className="l">Handfuls</span><Slots n={9} round label="Handfuls, none marked" /></div>
-                <div><span className="l">Bags</span><Slots n={9} round label="Bags, none marked" /></div>
-                <div><span className="l">Chest</span><Slots n={1} round label="Chest, not marked" /></div>
+              <p className="hsg-note sh-rule">{arm ? `Your level is already added: ${arm.name} ${arm.baseThresholds.major} / ${arm.baseThresholds.severe}, plus ${d.level}.` : `No armor: Major is your level, Severe is twice your level.`}</p>
+              <div className="hsg-track"><span className="hsg-lbl">HP</span><Pips n={d.hp} label={`${d.hp} Hit Point slots`} /></div>
+              <div className="hsg-track"><span className="hsg-lbl">Stress</span><Pips n={d.stress} shape="dia" label={`${d.stress} Stress slots`} /></div>
+            </Panel>
+            <Panel title="Hope" tone="hope" src={core(18)}>
+              <Orbs n={d.hopeMax} on={d.hope} label={`Hope: ${d.hope} of ${d.hopeMax} marked`} />
+              <p className="hsg-txt">Spend a Hope to use an Experience or Help an Ally.</p>
+              {cls ? (
+                <div className="hsg-feat">
+                  <h3 className="hsg-lbl hsg-lbl--hope"><Sv id="i-sun" /> Hope feature</h3>
+                  <div className="hsg-hopebox"><Ft name={cls.hopeFeature.name} text={cls.hopeFeature.summary} /></div>
+                </div>
+              ) : null}
+            </Panel>
+            <Panel title="Experience" src={core(20)}>
+              <ul className="hsg-rows hsg-rows--exp exp">{d.experiences.map((e, i) => <li key={i}><span className="hsg-rows__nm">{e.text || " "}</span><span className="hsg-mod bonus">{sg(e.bonus)}</span></li>)}</ul>
+            </Panel>
+            <Panel title="Gold" src={GOLD_SRC}>
+              <div className="hsg-gold gold">
+                <div><span className="hsg-lbl">Handfuls</span><Pips n={9} shape="coin" label="Handfuls, none marked" /></div>
+                <div><span className="hsg-lbl">Bags</span><Pips n={9} shape="coin" label="Bags, none marked" /></div>
+                <div><span className="hsg-lbl">Chest</span><Pips n={1} shape="coin" label="Chest, not marked" /></div>
               </div>
-              <p className="sh-rule" data-f="gold">{c.gold.trim() ? `Starting gold: ${c.gold.trim()}` : "Starting gold: write it here."}</p>
-            </div>
-            <div className="sh-box">
-              <K src={cls?.src}>Class feature</K>
-              <ul className="flist">{(cls?.classFeatures ?? []).map((f) => <li key={f.id}><Ft name={f.name} text={f.summary} /></li>)}</ul>
-            </div>
+              <p className="hsg-note sh-rule" data-f="gold">{c.gold.trim() ? `Starting gold: ${c.gold.trim()}` : "Starting gold: write it here."}</p>
+            </Panel>
+            <Panel title="Class feature" src={cls?.src}>
+              {(cls?.classFeatures ?? []).map((f) => <Ft key={f.id} name={f.name} text={f.summary} />)}
+            </Panel>
           </div>
 
-          <div className="sh-col">
-            <div className="sh-box">
-              <K src={core(113)}>Active weapons</K>
-              <div className="prof">Proficiency <Slots n={6} on={d.proficiency} round label={`Proficiency ${d.proficiency} of 6`} /></div>
+          <div className="hsg-col">
+            <Panel title="Active weapons" src={core(113)}>
+              <div className="hsg-prof prof"><span className="hsg-lbl">Proficiency</span><Pips n={6} on={d.proficiency} shape="dia" label={`Proficiency ${d.proficiency} of 6`} /></div>
               {wpn(0, "Primary")}
               {wpn(1, "Secondary")}
-            </div>
-            <div className="sh-box">
-              <K src={arm?.src ?? core(114)}>Active armor</K>
-              <div className="wpn">
-                <div className="f full"><span className="l">Name</span><span className="v">{arm?.name ?? "No armor"}</span></div>
-                <div className="f"><span className="l">Base thresholds</span><span className="v">{arm ? `${arm.baseThresholds.major} / ${arm.baseThresholds.severe}` : "—"}</span></div>
-                <div className="f"><span className="l">Base score</span><span className="v">{arm ? arm.baseScore : 0}</span></div>
-                <div className="f full"><span className="l">Feature</span><span className={`v${arm?.feature ? "" : " dim"}`}>{arm?.feature ? `${arm.feature.name}: ${arm.feature.summary}` : "None"}</span></div>
-              </div>
-            </div>
-            <div className="sh-box">
-              <K src={core(19)}>Inventory</K>
-              <ul className="inv">
-                <li><span>A torch</span></li><li><span>50 feet of rope</span></li><li><span>Basic supplies</span></li>
-                {potion ? <li><span>{potion[0]} <span className="dim">({potion[1]})</span></span></li> : null}
-                {item && cls ? <li><span>{cap(item)} <span className="dim">(class item)</span></span><Cite src={cls.src} /></li> : null}
-                {c.communityId === "wanderborne" && com ? <li><span>Nomadic Pack <span className="dim">(community)</span></span><Cite src={com.feature.src} /></li> : null}
-                {c.spellFocus.trim() ? <li><span>{c.spellFocus.trim()} <span className="dim">(spell focus)</span></span></li> : null}
-                {hbItems.map((e) => <li key={e.id}><span>{e.text} (Homebrew)</span><span className="tag-hb" aria-hidden="true">Homebrew</span></li>)}
+            </Panel>
+            <Panel title="Active armor" src={arm?.src ?? core(114)}>
+              <dl className="hsg-kv">
+                <Kv k="Name" full big>{arm?.name ?? "No armor"}</Kv>
+                <Kv k="Base thresholds">{arm ? `${arm.baseThresholds.major} / ${arm.baseThresholds.severe}` : "—"}</Kv>
+                <Kv k="Base score">{arm ? arm.baseScore : 0}</Kv>
+                <Kv k="Feature" full dim={!arm?.feature}>{arm?.feature ? `${arm.feature.name}: ${arm.feature.summary}` : "None"}</Kv>
+              </dl>
+            </Panel>
+            <Panel title="Inventory" src={core(19)}>
+              <ul className="hsg-rows inv">
+                <li><span className="hsg-rows__nm">A torch</span></li><li><span className="hsg-rows__nm">50 feet of rope</span></li><li><span className="hsg-rows__nm">Basic supplies</span></li>
+                {potion ? <li><span className="hsg-rows__nm">{potion[0]} <small>({potion[1]})</small></span></li> : null}
+                {item && cls ? <li><span className="hsg-rows__nm">{cap(item)} <small>(class item)</small></span><Cite src={cls.src} /></li> : null}
+                {c.communityId === "wanderborne" && com ? <li><span className="hsg-rows__nm">Nomadic Pack <small>(community)</small></span><Cite src={com.feature.src} /></li> : null}
+                {c.spellFocus.trim() ? <li><span className="hsg-rows__nm">{c.spellFocus.trim()} <small>(spell focus)</small></span></li> : null}
+                {hbItems.map((e) => <li key={e.id}><span className="hsg-rows__nm">{e.text} (Homebrew)</span><Brew hidden /></li>)}
               </ul>
-            </div>
-            <div className="sh-box">
-              <K>Inventory weapons</K>
-              {[1, 2].map((n) => <div className="wpn" key={n}><span className="slot">{n} <span className="hands">Primary · Secondary</span></span><div className="f full"><span className="v dim">Empty</span></div></div>)}
-            </div>
+            </Panel>
+            <Panel title="Inventory weapons">
+              <ul className="hsg-rows hsg-rows--slots">
+                {[1, 2].map((n) => <li key={n}><div className="hsg-slot"><span className="hsg-lbl hsg-lbl--hope">{n}</span><span className="hsg-slot__hands">Primary · Secondary</span></div><p className="hsg-empty">Empty</p></li>)}
+              </ul>
+            </Panel>
           </div>
         </div>
-      </section>
+      </article>
 
-      <section className="sh-page" id="p2" aria-labelledby="p2-h">
-        <p className="sh-pagelabel" id="p2-h">Sheet · page 2 of 2 · cards and story</p>
-        <div className="sh-p2">
-          <div className="sh-box">
-            <K src={sub?.src}>Subclass · {sub?.name ?? "none"}</K>
-            {sub ? <p className="ftext"><b>Spellcast trait:</b> {sub.spellcastTrait ? cap(sub.spellcastTrait) : "none"}</p> : null}
+      <article className="sh-page hsg-page hsg-cut" id="p2" aria-labelledby="p2-h">
+        <div className="hsg-page__top"><h2 className="sh-pagelabel hsg-lbl" id="p2-h">Sheet · page 2 of 2 · Cards and story</h2></div>
+        <div className="hsg-trio sh-p2">
+          <Panel title={<>Subclass · {sub?.name ?? "none"}</>} src={sub?.src}>
+            {sub ? <p className="ftext hsg-txt"><b>Spellcast trait:</b> {sub.spellcastTrait ? cap(sub.spellcastTrait) : "none"}</p> : null}
             {(sub?.foundation ?? []).map((f) => <Ft key={f.id} name={f.name} text={f.summary} />)}
-            {choices.map(([l, v]) => <p className="ftext" key={l}><b>{l}:</b> {v}</p>)}
-            {stances.length ? <p className="ftext"><b>Stances:</b> {stances.join(", ")}</p> : null}
-          </div>
-          <div className="sh-box">
-            <K src={(anc ?? getAncestry(mx?.first))?.src}>Ancestry · {mx ? (mx.label.trim() || "Mixed") : anc?.name ?? "none"}</K>
+            {choices.map(([l, v]) => <p className="ftext hsg-txt" key={l}><b>{l}:</b> {v}</p>)}
+            {stances.length ? <p className="ftext hsg-txt"><b>Stances:</b> {stances.join(", ")}</p> : null}
+          </Panel>
+          <Panel title={<>Ancestry · {mx ? (mx.label.trim() || "Mixed") : anc?.name ?? "none"}</>} src={(anc ?? getAncestry(mx?.first))?.src}>
             {feats.map((f) => <Ft key={f.id} name={f.name} text={f.summary} />)}
-            {mx?.extra?.trim() ? <p className="ftext"><b>Also in the lineage:</b> {mx.extra.trim()}</p> : null}
-          </div>
-          <div className="sh-box">
-            <K src={com?.src}>Community · {com?.name ?? "none"}</K>
+            {mx?.extra?.trim() ? <p className="ftext hsg-txt"><b>Also in the lineage:</b> {mx.extra.trim()}</p> : null}
+          </Panel>
+          <Panel title={<>Community · {com?.name ?? "none"}</>} src={com?.src}>
             {com ? <Ft name={com.feature.name} text={com.feature.summary} /> : null}
-            {c.adjectives.length ? <p className="ftext"><b>Described as:</b> {c.adjectives.join(", ")}</p> : null}
-            {says.length ? <p className="ftext"><b>Sayings:</b> {says.join("; ")}</p> : null}
-          </div>
-
-          <div className="sh-box span3">
-            <K src={core(21)}>Domain cards · loadout {cards.length} of 5</K>
-            <ul className="cards">
-              {cards.map((k) => (
-                <li className="dcard" key={k.id}>
-                  <div className="top"><h4>{k.name}</h4><Cite src={k.src} /></div>
-                  <div className="kv"><span>{cap(k.domain)}</span><span>Level {k.level}</span><span>{cap(k.type)}</span><span>Recall {k.recall}</span></div>
-                  <p className="ftext">{k.summary}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="sh-box span2">
-            <K src={q?.src}>Background</K>
-            <ul className="qa">{rows("background").map((r, i) => <li key={i}><p className="q">{r.q}</p><p className={`a${r.a.trim() ? "" : " blank"}`}>{r.a.trim() || "Not answered yet"}</p></li>)}</ul>
-          </div>
-          <div className="sh-box">
-            <K src={q?.src}>Connections</K>
-            <ul className="qa">{rows("connections").map((r, i) => <li key={i}><p className="q">{r.q}</p><p className={`a${r.a.trim() ? "" : " blank"}`}>{r.a.trim() || "Ask the party"}</p></li>)}</ul>
-          </div>
-          {c.description.trim() || notes.length ? (
-            <div className="sh-box span3">
-              <K>Description and notes</K>
-              {c.description.trim() ? <p className="ftext">{c.description.trim()}</p> : null}
-              {notes.map((n) => <p className="ftext" key={n.id}>{n.text} (Homebrew) <span className="tag-hb" aria-hidden="true">Homebrew</span></p>)}
-            </div>
-          ) : null}
+            {c.adjectives.length ? <p className="ftext hsg-txt"><b>Described as:</b> {c.adjectives.join(", ")}</p> : null}
+            {says.length ? <p className="ftext hsg-txt"><b>Sayings:</b> {says.join("; ")}</p> : null}
+          </Panel>
         </div>
-      </section>
+
+        <Panel title={<>Domain cards · Loadout {cards.length} of 5</>} src={core(21)} className="hsg-loadout">
+          <ul className="hsg-deck cards">
+            {cards.map((k) => (
+              <li className={`hsg-dcard dcard hsg-dcard--${k.domain}`} key={k.id}>
+                <div className="hsg-dcard__in hsg-cut">
+                  <div className="hsg-dcard__art">
+                    <CardArt domain={k.domain} />
+                    <span className="hsg-dcard__lvl"><small>Level</small><b>{k.level}</b></span>
+                    <span className="hsg-dcard__rc"><span><b>{k.recall}</b><small>Recall</small></span></span>
+                  </div>
+                  <span className="hsg-dcard__type">{cap(k.domain)} · {cap(k.type)}</span>
+                  <h3 className="hsg-dcard__name">{k.name}</h3>
+                  <svg className="hsg-dcard__orn" viewBox="0 0 90 10" aria-hidden="true"><path d="M0 5h36M54 5h36" stroke="currentColor" /><path d="M45 1l4 4-4 4-4-4z" fill="currentColor" /></svg>
+                  <p className="hsg-dcard__text">{k.summary}</p>
+                  <div className="hsg-dcard__foot"><Cite src={k.src} ink /></div>
+                </div>
+              </li>
+            ))}
+            {cards.length < 5 ? (
+              <li className="hsg-ghosts">
+                <div className="hsg-ghosts__row" role="img" aria-label={`${5 - cards.length} open loadout slots`}>{Array.from({ length: 5 - cards.length }, (_, i) => <span key={i} className="hsg-ghost">{cards.length + i + 1}</span>)}</div>
+                <span className="hsg-lbl">Open slots</span>
+              </li>
+            ) : null}
+          </ul>
+        </Panel>
+
+        <div className="hsg-duo">
+          <Panel title={<>Background{q ? " · Short versions" : ""}</>} src={q?.src}>
+            <ul className="hsg-qa qa">{rows("background").map((r, i) => <li key={i}><p className="hsg-qa__q q">{r.q}</p><p className={`hsg-qa__a a${r.a.trim() ? " hsg-is-filled" : " blank"}`}>{r.a.trim() || "Not answered yet"}</p></li>)}</ul>
+          </Panel>
+          <Panel title="Connections" src={q?.src}>
+            <ul className="hsg-qa qa">{rows("connections").map((r, i) => <li key={i}><p className="hsg-qa__q q">{r.q}</p><p className={`hsg-qa__a a${r.a.trim() ? " hsg-is-filled" : " blank"}`}>{r.a.trim() || "Ask the party"}</p></li>)}</ul>
+          </Panel>
+        </div>
+        {c.description.trim() || notes.length ? (
+          <Panel title="Description and notes" className="hsg-notes">
+            {c.description.trim() ? <p className="ftext hsg-txt">{c.description.trim()}</p> : null}
+            {notes.map((n) => <p className="ftext hsg-txt" key={n.id}>{n.text} (Homebrew) <Brew hidden /></p>)}
+          </Panel>
+        ) : null}
+      </article>
     </div>
   );
 }

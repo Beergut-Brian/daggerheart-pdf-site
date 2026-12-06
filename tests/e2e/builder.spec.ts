@@ -97,7 +97,7 @@ test.describe("builder", () => {
     // 3 base + 1 Round Shield; thresholds 6/13 + level 1 + Stalwart 1
     const bar = await stat(page);
     await expect(bar.locator(".sum-stats").first()).toContainText("8/15");
-    expect(await nums(page)).toBe("Evasion9HP8Stress6Armor4Thresh.8/15");
+    expect(await nums(page)).toBe("Evasion9HP8Stress6Hope2Armor4Thresh.8/15");
     await bar.getByRole("button", { name: /Why are Thresholds 8\/15|Why is Thresholds 8\/15/ }).click();
     await expect(bar.getByText("Stalwart", { exact: false }).first()).toBeVisible();
     await shot(page, p, "step5-why");
@@ -141,7 +141,7 @@ test.describe("builder", () => {
     await radio(page, /Minor Stamina Potion/).click();
     await radio(page, /a carving that symbolizes your patron/i).click();
     // Mage Robes 4/10 + level 1 + Presence 2
-    expect(await nums(page)).toBe("Evasion11HP5Stress6Armor2Thresh.7/13");
+    expect(await nums(page)).toBe("Evasion11HP5Stress6Hope2Armor2Thresh.7/13");
     await shot(page, p, "hf-step5");
     await expect(next(page)).toBeEnabled();
   });
@@ -160,7 +160,7 @@ test.describe("builder", () => {
     await radio(page, /^Gambeson/).click(); await radio(page, /Minor Health/).click(); await radio(page, /hand wraps/i).click();
     await expect(next(page)).toBeEnabled();
     // 10 class + 1 Brawler's Strike + 1 Gambeson
-    expect(await nums(page)).toBe("Evasion12HP6Stress7Armor3Thresh.6/15");
+    expect(await nums(page)).toBe("Evasion12HP6Stress7Hope2Armor3Thresh.6/15");
   });
 
   test("blocked options say why: a two-handed primary leaves no room for a secondary; magic needs a Spellcast trait", async ({ page }) => {

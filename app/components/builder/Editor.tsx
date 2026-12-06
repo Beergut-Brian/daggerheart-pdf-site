@@ -6,7 +6,8 @@ import { derive } from "../../lib/builder/derive";
 import { STEPS, errorsFor, isComplete, validate, warningsFor, type StepId } from "../../lib/builder/validate";
 import { loadCharacter, saveCharacter } from "../../lib/builder/storage";
 import type { Character } from "../../lib/builder/types";
-import { Chevron, Errors } from "./ui";
+import { Sv } from "./BuilderRoot";
+import { Chevron, Errors, Reason } from "./ui";
 import SummaryBar from "./SummaryBar";
 import { STEP_TITLES, StepClass, StepEquipment, StepHeritage, StepNumbers, StepTraits, type StepProps } from "./steps";
 import { Review, StepBackground, StepCards, StepConnections, StepExperiences } from "./steps2";
@@ -50,8 +51,8 @@ export default function Editor() {
   const h1 = useRef<HTMLElement | null>(null);
   useEffect(() => { if (c) { const el = document.getElementById("step-h"); el?.focus({ preventScroll: true }); h1.current = el; } }, [step, review, !!c]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (missing) return (<><h1 className="b-h1" id="step-h" tabIndex={-1}>Character not found</h1><p className="b-intro">This character is not saved in this browser. <Link className="linkish" href="/builder">Back to the builder</Link></p></>);
-  if (!c || !d) return <p className="b-intro" role="status">Loading…</p>;
+  if (missing) return (<div className="hsg-intro"><h1 className="hsg-h1" id="step-h" tabIndex={-1}>Character not found</h1><p>This character is not saved in this browser. <Link className="linkish" href="/builder">Back to the builder</Link></p></div>);
+  if (!c || !d) return <p className="hsg-txt" role="status">Loading…</p>;
 
   const go = (s: StepId | "review") => { setMenu(false); router.push(`/builder/edit?c=${c.id}&step=${s}`); window.scrollTo({ top: 0 }); };
   const errs = errorsFor(issues, step), warns = warningsFor(issues, step);
@@ -64,23 +65,22 @@ export default function Editor() {
   return (
     <>
       <div className="b-steps">
-        <div className="b-steps-top">
-          <button className="b-stepbtn" type="button" aria-expanded={menu} aria-controls="step-menu" onClick={() => setMenu(!menu)}>{review ? "Review" : <>{idx + 1} of 9 · <strong>{STEP_TITLES[step].long}</strong></>}<Chevron up={menu} /></button>
-          <span className="b-save" role="status">{saved === "failed" ? "Not saved" : <><span className="long">Saved in this browser</span><span className="short">Saved</span></>}</span>
+        <div className="hsg-crumb">
+          <button className="b-stepbtn hsg-crumb__step" type="button" aria-expanded={menu} aria-controls="step-menu" onClick={() => setMenu(!menu)}>{review ? <b>Review</b> : <>{idx + 1} of 9 <span aria-hidden="true">&nbsp;·&nbsp;</span> <b>{STEP_TITLES[step].long}</b></>}<Chevron up={menu} /></button>
+          <span className={`b-save hsg-crumb__saved${saved === "failed" ? " hsg-crumb__saved--bad" : ""}`} role="status">{saved === "failed" ? "Not saved" : <><Sv id="i-check" /> <span className="long">Saved in this browser</span><span className="short">Saved</span></>}</span>
         </div>
         {menu ? (
           <ol id="step-menu" className="stepmenu">
-            {STEPS.map((s, i) => (<li key={s}><button type="button" className="bbtn bbtn--quiet" aria-current={!review && s === step ? "step" : undefined} onClick={() => go(s)}>{i + 1}. {STEP_TITLES[s].long}</button></li>))}
-            <li><button type="button" className="bbtn bbtn--quiet" aria-current={review ? "step" : undefined} onClick={() => go("review")}>Review</button></li>
+            {STEPS.map((s, i) => (<li key={s}><button type="button" className="bbtn hsg-btn hsg-btn--ghost bbtn--quiet" aria-current={!review && s === step ? "step" : undefined} onClick={() => go(s)}>{i + 1}. {STEP_TITLES[s].long}</button></li>))}
+            <li><button type="button" className="bbtn hsg-btn hsg-btn--ghost bbtn--quiet" aria-current={review ? "step" : undefined} onClick={() => go("review")}>Review</button></li>
           </ol>
         ) : null}
-        <ol className="b-progress" aria-hidden="true">{STEPS.map((s, i) => <li key={s} className={i === idx ? "now" : i < idx ? "done" : ""} />)}</ol>
-        <ol className="b-progress-labels" aria-hidden="true">{STEPS.map((s, i) => <li key={s} className={i === idx ? "now" : i < idx ? "done" : ""}>{STEP_TITLES[s].short}</li>)}</ol>
+        <ol className="hsg-steps" aria-label="Builder progress">{STEPS.map((s, i) => <li key={s} className={i < idx ? "hsg-is-done" : ""} aria-current={i === idx ? "step" : undefined}><span className="hsg-steps__gem" /><span className="hsg-steps__label">{STEP_TITLES[s].short}</span></li>)}</ol>
       </div>
-      {saved === "failed" ? <div className="err" role="alert" style={{ marginBottom: "var(--space-4)" }}><p><b>Not saved in this browser: export the file to keep it.</b></p></div> : null}
+      {saved === "failed" ? <Reason><b>Not saved in this browser: export the file to keep it.</b></Reason> : null}
 
-      <div className="b-layout">
-        <section aria-labelledby="step-h">
+      <div className="b-layout hsg-layout">
+        <section className="hsg-layout__main" aria-labelledby="step-h">
           {!review && step === "class" && <StepClass {...props} />}
           {!review && step === "heritage" && <StepHeritage {...props} />}
           {!review && step === "traits" && <StepTraits {...props} />}
@@ -94,9 +94,9 @@ export default function Editor() {
         </section>
         <SummaryBar d={d} showArmor={showArmor}
           error={<Errors issues={[...errs, ...(blocked ? [] : warns)].slice(0, 1)} id="step-errors" />}>
-          {idx === 0 ? <Link className="bbtn bbtn--quiet" href="/builder">Back</Link> : <button type="button" className="bbtn bbtn--quiet" onClick={() => go(STEPS[idx - 1])}>Back</button>}
-          {review ? <Link className="bbtn bbtn--light" href={`/builder/sheet?c=${c.id}`} aria-disabled={!isComplete(issues)} onClick={(e) => { if (!isComplete(issues)) e.preventDefault(); }}>View sheet</Link>
-            : <button type="button" className="bbtn bbtn--light" disabled={blocked} aria-describedby={blocked ? "step-errors" : undefined} onClick={() => go(next ?? "review")}>Next: {label(next ?? "review")}</button>}
+          {idx === 0 ? <Link className="bbtn hsg-btn hsg-btn--ghost" href="/builder">Back</Link> : <button type="button" className="bbtn hsg-btn hsg-btn--ghost" onClick={() => go(STEPS[idx - 1])}>Back</button>}
+          {review ? <Link className="bbtn hsg-btn hsg-btn--hope" href={`/builder/sheet?c=${c.id}`} aria-disabled={!isComplete(issues)} onClick={(e) => { if (!isComplete(issues)) e.preventDefault(); }}>View sheet <Sv id="i-arrow" /></Link>
+            : <button type="button" className="bbtn hsg-btn hsg-btn--hope" disabled={blocked} aria-describedby={blocked ? "step-errors" : undefined} onClick={() => go(next ?? "review")}>Next: {label(next ?? "review")} <Sv id="i-arrow" /></button>}
         </SummaryBar>
       </div>
     </>

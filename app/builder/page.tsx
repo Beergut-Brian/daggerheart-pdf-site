@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BuilderRoot from "../components/builder/BuilderRoot";
 import SiteNav from "../components/SiteNav";
 import Start from "../components/builder/Start";
 
@@ -8,7 +9,7 @@ export default function BuilderPage() {
   return (
     <>
       <SiteNav current="builder" />
-      <main id="main" className="b-main"><Start /></main>
+      <BuilderRoot><Start /></BuilderRoot>
     </>
   );
 }
