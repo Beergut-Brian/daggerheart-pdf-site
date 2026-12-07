@@ -7,7 +7,7 @@
     linear-gradient(90deg, var(--scrim-solid) 0, var(--scrim-strong) 30%, var(--scrim-mid) 70%, var(--scrim-strong) 100%),
     linear-gradient(180deg, var(--scrim-soft) 0, var(--scrim-mid) 50%, var(--scrim-solid) 100%);
 }
-.res-main { position: relative; isolation: isolate; padding: calc(var(--nav-top) + var(--nav-height) + var(--space-24)) var(--gutter) var(--space-24); }
+.res-main { position: relative; isolation: isolate; padding-block: calc(var(--nav-top) + var(--nav-height) + var(--space-24)) var(--space-24); }
 .res-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); margin-bottom: var(--space-16); }
 .res-head .display { font-size: var(--text-h1); }
 
@@ -29,7 +29,7 @@
 .shelf--many .book h2 { font-size: var(--text-h3); letter-spacing: -0.01em; }
 
 @media (max-width: 699px) {
-  .res-main { padding: calc(var(--nav-top) + var(--nav-height) + var(--space-12)) var(--space-5) var(--space-16); }
+  .res-main { padding-block: calc(var(--nav-top) + var(--nav-height) + var(--space-12)) var(--space-16); }
   .res-glow { height: 22rem; }
   .res-head { gap: var(--space-4); margin-bottom: var(--space-10); }
   .shelf { grid-template-columns: minmax(0, 1fr); gap: var(--space-12); }

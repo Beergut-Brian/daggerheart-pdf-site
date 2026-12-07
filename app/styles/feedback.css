@@ -2,8 +2,7 @@
    Contrast pairs used: --color-text / -soft / -dim on --color-bg and --color-surface (see tokens.css). Status colours on
    --color-surface-2: new #b5b5b5 (8.3:1), planned #8ec5ff (9.6:1), in progress #f0a35e (8.2:1), shipped #8fd9a8 (10.3:1), not planned #9a9a9a (6.1:1). */
 
-.fb-main { position: relative; max-width: 62rem; margin: 0 auto; padding: calc(var(--nav-top) + var(--nav-height) + var(--space-16)) var(--space-5) var(--space-24); }
-.fb-main--wide { max-width: 80rem; }
+.fb-main { position: relative; padding-block: calc(var(--nav-top) + var(--nav-height) + var(--space-16)) var(--space-24); }
 .fb-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); margin-bottom: var(--space-10); }
 .fb-head .display { font-size: var(--text-h1); }
 .fb-lede { margin: 0; max-width: 40rem; color: var(--color-text-soft); font-size: var(--text-lead); line-height: 1.5; text-wrap: pretty; }

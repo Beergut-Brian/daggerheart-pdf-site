@@ -14,7 +14,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <>
       <SiteNav />
-      <main id="main" className="fb-main fb-main--wide ad-main">
+      <main id="main" className="fb-main ad-main">
         <AdminNav />
         {children}
       </main>

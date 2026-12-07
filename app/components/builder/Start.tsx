@@ -6,9 +6,9 @@ import { marlowe, newCharacter } from "../../lib/builder/character";
 import { deleteCharacter, duplicateCharacter, importText, listCharacters, readAll, saveCharacter } from "../../lib/builder/storage";
 import { getClass, getSubclass } from "../../lib/builder/data";
 import type { Character } from "../../lib/builder/types";
-import { Cite, GroupLabel, Intro, Reason, Row } from "./ui";
+import { GroupLabel, Intro, Reason, Row } from "./ui";
 import { Sv } from "./BuilderRoot";
-import { core } from "../../lib/builder/cite";
+import { citeOf, core } from "../../lib/builder/cite";
 import { firstIncompleteStep, validate } from "../../lib/builder/validate";
 import { offerable, readMeta, standing, type Link as SyncLink } from "../../lib/builder/sync";
 import { retry, saveToAccount, useSync } from "../../lib/builder/syncRuntime";
@@ -44,7 +44,7 @@ export default function Start() {
 
   return (
     <>
-      <Intro eyebrow="Hope & Fear" title="Character Builder">Build a level 1 Daggerheart character from the Core Rulebook and Hope &amp; Fear. Every option links to its page in the book. {me ? "Your characters are saved to your account, and a copy stays in this browser." : "Your characters stay in this browser."} <Cite src={core(13)} /></Intro>
+      <Intro eyebrow="Hope & Fear" title="Character Builder">Build a level 1 Daggerheart character from the Core Rulebook and Hope &amp; Fear. Every option links to its page in the book. {me ? "Your characters are saved to your account, and a copy stays in this browser." : "Your characters stay in this browser."} <a className="textlink" href={citeOf(core(13)).href} target="_blank" rel="noopener">Read Character Creation in the Core Rulebook (p.13)<span className="sr-only">, opens in a new tab</span></a>.</Intro>
       <div className="sh-actions hsg-actions">
         <button className="bbtn hsg-btn hsg-btn--hope" type="button" onClick={() => create(newCharacter())}>New character <Sv id="i-arrow" /></button>
         <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => create(marlowe())}>Load the book’s example: Marlowe</button>
@@ -70,7 +70,7 @@ export default function Start() {
               {me && sync.failed.has(c.id) ? <p className="hsg-note sync-row" data-testid="failed">Not saved to your account yet. It is still in this browser. <button className="linkish" type="button" onClick={() => void retry(c.id)}>Try again<span className="sr-only"> for {c.name || "unnamed character"}</span></button></p> : null}
               <div className="saved-actions hsg-opt__foot">
                 <Link className="bbtn hsg-btn hsg-btn--ghost" href={`/builder/sheet?c=${c.id}`}>Open<span className="sr-only"> {c.name || "unnamed character"}</span></Link>
-                <Link className="bbtn hsg-btn hsg-btn--quiet" href={`/builder/edit?c=${c.id}&step=${firstIncompleteStep(validate(c)) ?? "class"}`}>Edit<span className="sr-only"> {c.name || "unnamed character"}</span></Link>
+                <Link className="bbtn hsg-btn hsg-btn--ghost" href={`/builder/edit?c=${c.id}&step=${firstIncompleteStep(validate(c)) ?? "class"}`}>Edit<span className="sr-only"> {c.name || "unnamed character"}</span></Link>
                 <button className="bbtn hsg-btn hsg-btn--ghost" type="button" onClick={() => { duplicateCharacter(c.id); refresh(); }}>Duplicate<span className="sr-only"> {c.name || "unnamed character"}</span></button>
                 {confirm === c.id ? (
                   <><button className="bbtn hsg-btn hsg-btn--hope" type="button" onClick={() => { deleteCharacter(c.id); setConfirm(null); refresh(); }}>Delete for good</button>

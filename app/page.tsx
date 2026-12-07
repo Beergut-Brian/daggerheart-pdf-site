@@ -10,7 +10,7 @@ export default function Home() {
   preload(STILL, { as: "image", fetchPriority: "high", type: "image/webp" });
   return (
     <>
-      <SiteNav current="home" />
+      <SiteNav />
       <main id="main">
         <section className="hero" aria-labelledby="hero-title" data-splat="still">
           <div className="hero-media">

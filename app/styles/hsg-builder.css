@@ -54,8 +54,8 @@
   --hsg-space-4:16px;
   --hsg-space-5:24px;
   --hsg-space-6:40px;
-  --hsg-gutter:16px;            /* page side padding; 28px from 720px */
-  --hsg-maxw:1240px;
+  --hsg-gutter:var(--page-gutter);  /* the site-wide page gutter and width (tokens.css) */
+  --hsg-maxw:var(--page-wrap);
 }
 
 /* --------------------------------------------------------------------------
@@ -544,7 +544,6 @@
   .hsg-medal{width:108px;height:108px}
 }
 @media (min-width:720px){
-  .hsg-root{--hsg-gutter:28px}
   .hsg-builder{margin-top:32px}
   .hsg-steps{margin-bottom:34px}
   .hsg-steps__label{display:block}

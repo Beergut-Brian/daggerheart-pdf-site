@@ -28,12 +28,13 @@ const fresh = async (page: Page) => { const ctx = await page.context().browser()
 const done = mk("done1"), unfinished = mk("half1", { name: "Half Built", traits: { agility: null, strength: null, finesse: null, instinct: null, presence: null, knowledge: null }, experiences: [{ name: "" }, { name: "" }] });
 
 test.describe("open, edit and the address bar", () => {
-  test("saved list: Open goes to the sheet, a quieter Edit goes to the steps; names carry the character @quick", async ({ page }) => {
+  test("saved list: Open goes to the sheet, Edit (a boxed button like Open) goes to the steps; names carry the character @quick", async ({ page }) => {
     await seed(page, done, unfinished);
     await page.goto("/builder");
     await snap(page, "saved-list");
     const open = page.getByRole("link", { name: "Open Marlowe Fairwind" }), edit = page.getByRole("link", { name: "Edit Marlowe Fairwind" });
     await expect(open).toHaveAttribute("href", "/builder/sheet?c=done1");
+    expect(await edit.evaluate((e) => getComputedStyle(e).borderTopColor)).toBe(await open.evaluate((e) => getComputedStyle(e).borderTopColor)); // the same box treatment as its neighbours
     await expect(edit).toHaveAttribute("href", "/builder/edit?c=done1&step=class"); // complete: step 1
     await expect(page.getByRole("link", { name: "Edit Half Built" })).toHaveAttribute("href", "/builder/edit?c=half1&step=traits"); // first step with an error
     await open.click();

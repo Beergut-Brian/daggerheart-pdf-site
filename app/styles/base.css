@@ -16,10 +16,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus-visible { outline: 2px solid var(--color-ember); outline-offset: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* ---------- Page width: one container for the menu and every page ----------
+   Content edges are the same everywhere: left = the pill's left edge, right = the account circle's right edge.
+   Text that needs a readable measure keeps it inside this container, left-aligned (max-width on the text, not on the page). */
+.site-nav, .fb-main, .res-main, .hsg-wrap, .vstate-page {
+  max-width: var(--page-wrap); margin-inline: auto; padding-inline: var(--page-gutter);
+}
+
 /* ---------- Nav: light floating pill ---------- */
 .site-nav {
   position: absolute; z-index: 20; top: var(--nav-top);
-  left: var(--gutter); right: var(--gutter);   /* full-width pill, same inset both sides (Kaden, Nov 17) */
+  left: 0; right: 0;                            /* the pill and the account circle span the shared page width */
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
   pointer-events: none;
 }
@@ -49,7 +56,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .nav-caret[aria-expanded="true"] svg { transform: rotate(180deg); }
 .nav-caret:hover { color: var(--color-nav-ink); }
 .nav-dropdown {
-  position: absolute; z-index: 30; top: 100%; left: 0; min-width: 11rem; max-width: calc(100vw - 2 * var(--gutter-tight));
+  position: absolute; z-index: 30; top: 100%; left: 0; min-width: 11rem; max-width: calc(100vw - 2 * var(--page-gutter));
   margin: 0; padding: var(--space-2); list-style: none;
   background: var(--color-nav-bg); color: var(--color-nav-ink); border-radius: 1.25rem; box-shadow: var(--shadow-nav);
 }
@@ -68,8 +75,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .nav-account-menu { top: calc(100% + var(--space-2)); left: auto; right: 0; }
 .nav-who { margin: 0; padding: var(--space-2) var(--space-3); font-size: var(--text-small); font-weight: var(--weight-semibold); overflow-wrap: anywhere; max-width: 14rem; }
 @media (max-width: 899px) {
-  .site-nav { left: var(--gutter-tight); right: var(--gutter-tight); }
-  .nav-links .nav-home { display: none; }
   .nav-pill { width: 100%; min-width: 0; justify-content: space-between; padding: 0 var(--space-4); }
   .nav-links a { font-size: var(--text-small); }
 }

@@ -127,3 +127,18 @@ test("the nav keeps its full link names for screen readers", async ({ page }) =>
   await expect(nav.getByRole("link", { name: "Daggerheart Resources" })).toHaveCount(1);
   await expect(nav.getByRole("link", { name: "Character Builder" })).toHaveCount(1);
 });
+
+test("no Home link in the menu, desktop or phone; the logo is the way home @quick @phone", async ({ page }) => {
+  await page.goto("/builder");
+  await expect(nav(page).getByRole("link", { name: "Home", exact: true })).toHaveCount(0);
+  await expect(nav(page).getByRole("link", { name: "High Sodium Gaming" })).toHaveAttribute("href", "/");
+});
+
+test("the menu and the page content share the same left edge on every page width @quick", async ({ page }) => {
+  for (const path of ["/changelog", "/ideas/roadmap", "/builder", "/resources"]) {
+    await page.goto(path);
+    const pill = (await page.locator(".nav-pill").boundingBox())!;
+    const main = await page.locator("main#main").evaluate((m) => { const r = m.getBoundingClientRect(), cs = getComputedStyle(m); return r.left + parseFloat(cs.paddingLeft); });
+    expect(Math.abs(main - pill.x), path).toBeLessThanOrEqual(1);
+  }
+});

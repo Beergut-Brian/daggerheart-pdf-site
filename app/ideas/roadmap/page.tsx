@@ -9,7 +9,7 @@ export default function RoadmapPage() {
   return (
     <>
       <SiteNav current="roadmap" />
-      <main id="main" className="fb-main fb-main--wide">
+      <main id="main" className="fb-main">
         <header className="fb-head">
           <span className="tag">Roadmap</span>
           <h1 className="display"><span className="dim">What&rsquo;s coming,</span>{" "}<span className="bright">and what&rsquo;s here</span></h1>
