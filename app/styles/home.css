@@ -20,6 +20,7 @@
   }
   .hero-copy .tag { margin-bottom: var(--space-8); }
   .hero-copy .lead { margin-top: var(--space-6); }
+  .hero-copy .lead i { white-space: nowrap; }
   .hero-copy .cta { margin-top: var(--space-10); }
 
   @media (max-width: 699px) {
