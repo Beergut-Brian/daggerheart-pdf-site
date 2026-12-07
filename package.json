@@ -13,6 +13,11 @@
     "predev": "node scripts/copy-pdfjs-assets.mjs && node scripts/build-changelog.mjs",
     "prebuild": "node scripts/copy-pdfjs-assets.mjs && node scripts/build-changelog.mjs",
     "test:e2e": "playwright test",
+    "test:e2e:quick": "playwright test --project=desktop-1440 --grep @quick",
+    "test:e2e:phone": "playwright test --project=phone-390 --grep @phone",
+    "check": "npm run lint && npm test && npm run test:e2e:quick && npm run test:e2e:phone",
+    "check:full": "npm run lint && npm test && npm run test:e2e && npm run test:e2e:mock",
+    "screens": "mkdir -p .screens && playwright test -c playwright.screens.config.ts",
     "test:e2e:mock": "NEXT_DIST_DIR=.next-mock NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54399 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_mock NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA NEXT_PUBLIC_BUILDER_ACCOUNTS=1 npm run build && playwright test -c playwright.mock.config.ts",
     "build:changelog": "node scripts/build-changelog.mjs"
   },

@@ -2,6 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import * as R from "../../app/lib/builder/rules";
+import { desktopOnly } from "./desktop-only";
+
+desktopOnly(); // logic only: not repeated on the phone
 
 /**
  * Free-text limits (Dec 5): the inputs take the new limits, a character with every field at its limit wraps cleanly on the sheet

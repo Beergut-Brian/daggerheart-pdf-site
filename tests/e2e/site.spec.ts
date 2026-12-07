@@ -18,7 +18,6 @@ test("resources: title, two books, covers, no stray copy", async ({ page }) => {
   await expect(page.getByText("397 pages · 5 chapters")).toBeVisible();
   await expect(page.getByText("204 pages · Expansion")).toBeVisible();
   await expect(page.getByText(/Pick a book|Alt covers|unofficial|trademark|copyright/i)).toHaveCount(0);
-  await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
   await expect(page.locator(".book .cover img")).toHaveCount(2);
   expect(await noOverflow(page)).toBe(true);
   await page.getByRole("link", { name: /Open Daggerheart Core Rulebook/ }).click();
@@ -33,7 +32,7 @@ async function openSearch(page: Page, phone: boolean) {
   return input;
 }
 
-test("viewer core: first page paints, search Hope jumps and highlights", async ({ page }, info) => {
+test("viewer core: first page paints, search Hope jumps and highlights @quick", async ({ page }, info) => {
   const bad = watch(page);
   const phone = info.project.name.startsWith("phone");
   await page.goto("/resources/core-rulebook");
@@ -55,34 +54,6 @@ test("viewer core: first page paints, search Hope jumps and highlights", async (
   await page.waitForFunction(() => document.querySelectorAll(".mk").length > 0, null, { timeout: 15_000 });
   expect(await noOverflow(page)).toBe(true);
   expect(bad).toEqual([]);
-});
-
-test("viewer core: keyboard and page box (desktop), chapters", async ({ page }, info) => {
-  test.skip(info.project.name.startsWith("phone"), "desktop controls");
-  await page.goto("/resources/core-rulebook");
-  await page.waitForFunction(() => document.body.dataset.pageReady === "1", null, { timeout: 60_000 });
-  await page.keyboard.press("ArrowRight");
-  await page.waitForFunction(() => document.body.dataset.pageReady === "2");
-  const box = page.getByLabel("Go to page");
-  await box.fill("30"); await box.press("Enter");
-  await page.waitForFunction(() => document.body.dataset.pageReady === "30");
-  await box.fill("999"); await box.press("Enter");
-  await expect(page.locator(".perr")).toContainText("No page 999. This book has 397.");
-  await page.getByRole("tab", { name: "Chapters" }).click();
-  await page.getByRole("button", { name: /Chapter One: Preparing For Adventure/ }).click();
-  await page.waitForFunction(() => document.body.dataset.pageReady === "12");
-});
-
-test("viewer phone: sheet with Pages / Chapters / Search", async ({ page }, info) => {
-  test.skip(!info.project.name.startsWith("phone"), "phone only");
-  await page.goto("/resources/core-rulebook");
-  await page.waitForFunction(() => document.body.dataset.pageReady === "1", null, { timeout: 60_000 });
-  await page.getByRole("button", { name: "Pages", exact: true }).click();
-  await expect(page.getByRole("tab", { name: "Chapters" })).toBeVisible();
-  await page.getByRole("tab", { name: "Chapters" }).click();
-  await page.getByRole("button", { name: /Chapter Two: Playing an Adventure/ }).click();
-  await page.waitForFunction(() => document.body.dataset.pageReady === "88");
-  await expect(page.getByRole("tab", { name: "Chapters" })).toHaveCount(0);
 });
 
 test("viewer hope & fear: opens, searches OCR text, unknown slug 404s", async ({ page }) => {

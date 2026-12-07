@@ -98,7 +98,7 @@ async function steps6to9(page: Page, name: string, cards: [string, string], exps
 }
 
 test.describe("builder: steps 6-9, review, sheet, saves, sharing", () => {
-  test("core character: start to sheet, reload, export, import, share link in a fresh context", async ({ page, browser, context, baseURL }) => {
+  test("core character: start to sheet, reload, export, import, share link in a fresh context @quick", async ({ page, browser, context, baseURL }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await guardian15(page);
     await steps6to9(page, "Brannoch Vale", ["Bare Bones", "Whirlwind"], ["Bridge Warden", "Never Late"]);

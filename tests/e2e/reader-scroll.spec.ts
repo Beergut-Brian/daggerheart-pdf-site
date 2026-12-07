@@ -1,4 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { desktopOnly } from "./desktop-only";
+
+desktopOnly(/^phone:/); // logic only: not repeated on the phone
 
 /** Continuous scroll: pages stack in the stage, only pages near the view hold a canvas, every entry point scrolls to its page. */
 
@@ -119,6 +122,8 @@ test("the page box, a thumbnail and a chapter each scroll to their page (desktop
   const box = page.getByLabel("Go to page");
   await box.fill("30"); await box.press("Enter");
   await expectLanded(page, false, 30);
+  await box.fill("999"); await box.press("Enter");
+  await expect(page.locator(".perr")).toContainText("No page 999. This book has 397.");
   await page.getByRole("button", { name: "Page 75", exact: true }).click();
   await expectLanded(page, false, 75);
   await page.getByRole("tab", { name: "Chapters" }).click();
@@ -167,6 +172,7 @@ test("phone: dock pager, the Pages sheet and a chapter scroll to their page", as
   await page.getByRole("tab", { name: "Chapters" }).click();
   await page.getByRole("button", { name: /Chapter Two: Playing an Adventure/ }).click();
   await expectLanded(page, true, 88);
+  await expect(page.getByRole("tab", { name: "Chapters" })).toHaveCount(0); // the sheet closed
 });
 
 test("zoom keeps the page in view", async ({ page }, info) => {

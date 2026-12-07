@@ -2,6 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import subclasses from "../../app/data/daggerheart/subclasses.json";
+import { desktopOnly } from "./desktop-only";
+
+desktopOnly(); // logic only: not repeated on the phone
 
 /** The six traits in "Sheet so far". EXP_SHOTS=<folder> writes before and after screens. */
 const SHOTS = process.env.EXP_SHOTS;

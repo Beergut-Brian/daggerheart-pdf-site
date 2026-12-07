@@ -3,6 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 import subclasses from "../../app/data/daggerheart/subclasses.json";
 import adjectives from "../../app/data/daggerheart/community-adjectives.json";
+import { desktopOnly } from "./desktop-only";
+
+desktopOnly(); // logic only: not repeated on the phone
 
 const SHOTS = process.env.BUILDER_SHOTS;
 const shot = async (page: Page, name: string) => {

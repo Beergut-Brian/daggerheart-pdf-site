@@ -1,6 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
+import { desktopOnly } from "./desktop-only";
+
+desktopOnly(); // logic only: not repeated on the phone
 
 /**
  * Cite sweep (release QA). For every data row in both books, the chip on its option card (steps 1, 2, 5, 8) and on the sheet
@@ -30,7 +33,6 @@ const check = (where: string, row: string, chip: string | null, want: Src) => {
 const chipOf = (page: Page, sel: string) => page.locator(sel).first().evaluate((el) => el.getAttribute("data-cite"), null, { timeout: 2000 }).catch(() => null);
 
 test.describe.configure({ mode: "serial" });
-test.beforeEach(({}, info) => { test.skip(info.project.name !== "desktop-1440", "the chips are the same on the phone"); });
 
 let base = "";
 async function seed(page: Page) {

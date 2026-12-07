@@ -1,7 +1,10 @@
 import { defineConfig } from "@playwright/test";
 
 const port = 3100;
-export default defineConfig({
+/**
+ * Two tiers (see TESTING.md): `npm run check` runs desktop-1440 with --grep @quick and phone-390 with --grep @phone;
+ * `npm run check:full` runs every test in both projects. Logic-only specs skip the phone project themselves (tests/e2e/desktop-only.ts).
+ */export default defineConfig({
   testDir: "tests/e2e",
   timeout: 90_000,
   fullyParallel: false,

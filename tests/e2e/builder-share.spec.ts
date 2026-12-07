@@ -1,6 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
+import { desktopOnly } from "./desktop-only";
+
+desktopOnly(); // logic only: not repeated on the phone
 
 /** Open goes to the sheet; the sheet's address bar is a shareable link; edit URLs and bare ?c= links in another browser get a clear page. SHARE_SHOTS=<folder> writes screens. */
 const SHOTS = process.env.SHARE_SHOTS;
@@ -25,7 +28,7 @@ const fresh = async (page: Page) => { const ctx = await page.context().browser()
 const done = mk("done1"), unfinished = mk("half1", { name: "Half Built", traits: { agility: null, strength: null, finesse: null, instinct: null, presence: null, knowledge: null }, experiences: [{ name: "" }, { name: "" }] });
 
 test.describe("open, edit and the address bar", () => {
-  test("saved list: Open goes to the sheet, a quieter Edit goes to the steps; names carry the character", async ({ page }) => {
+  test("saved list: Open goes to the sheet, a quieter Edit goes to the steps; names carry the character @quick", async ({ page }) => {
     await seed(page, done, unfinished);
     await page.goto("/builder");
     await snap(page, "saved-list");

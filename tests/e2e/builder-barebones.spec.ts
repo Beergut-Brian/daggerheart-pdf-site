@@ -1,4 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { desktopOnly } from "./desktop-only";
+
+desktopOnly(); // logic only: not repeated on the phone
 
 /** Bare Bones armor option (Valor card, Core p.341). */
 const g = (id: string, over: Record<string, unknown> = {}) => ({

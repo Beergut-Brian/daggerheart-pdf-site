@@ -53,7 +53,7 @@ test.describe("builder", () => {
     await expect(page.getByTestId("saved").getByRole("heading", { name: "Marlowe Fairwind (copy)" })).toBeVisible();
   });
 
-  test("core character, steps 1 to 5: Guardian, Stalwart, Giant, Highborne", async ({ page }) => {
+  test("core character, steps 1 to 5: Guardian, Stalwart, Giant, Highborne @quick @phone", async ({ page }) => {
     const p = test.info().project.name;
     await startNew(page);
     await expect(next(page)).toBeDisabled();
@@ -186,10 +186,5 @@ test.describe("builder", () => {
     }
     const [pop] = await Promise.all([context.waitForEvent("page"), page.getByRole("link", { name: /Core rulebook page 36/ }).first().click()]);
     await expect(pop).toHaveURL(/\/resources\/core-rulebook\?p=37/);
-  });
-
-  test("/builder sends noindex", async ({ request }) => {
-    const res = await request.get("/builder");
-    expect(res.headers()["x-robots-tag"]).toContain("noindex");
   });
 });

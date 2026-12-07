@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const hero = (page: import("@playwright/test").Page) => page.locator(".hero");
 
 test.describe("landing /", () => {
-  test("renders the headline, the tag from book data and a CTA to /resources", async ({ page }) => {
+  test("renders the headline, the tag from book data and a CTA to /resources @quick @phone", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Every rule your party needs.Just keep it out of the fire.");
     await expect(page.getByRole("button", { name: "Preview the new version" })).toBeVisible();

@@ -1,4 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { desktopOnly } from "./desktop-only";
+
+desktopOnly(); // logic only: not repeated on the phone
 
 // The table's command bar: thrown dice must land with the rolled value facing up.
 // SwiftShader is slow, so post-processing is off and the game clock is stepped by hand.

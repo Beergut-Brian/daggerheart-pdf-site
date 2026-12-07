@@ -2,6 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import questions from "../../app/data/daggerheart/questions.json";
+import { desktopOnly } from "./desktop-only";
+
+desktopOnly(); // logic only: not repeated on the phone
 
 /** Connections as entries: character, question, their answer. CONN_SHOTS=<folder> writes screens. */
 const SHOTS = process.env.CONN_SHOTS;

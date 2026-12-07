@@ -1,4 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { desktopOnly } from "./desktop-only";
+
+desktopOnly(); // logic only: not repeated on the phone
 
 // The HTML-in-Canvas surfaces (books, attack card, GM screen, roll log): every texture must be the
 // element's own snapshot, at the canvas's pixel ratio, filled to its bottom-right corner, in both

@@ -1,6 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
+import { desktopOnly } from "./desktop-only";
+
+desktopOnly(); // logic only: not repeated on the phone
 
 /** Experiences with a name and an optional description. EXP_SHOTS=<folder> writes screens of the step and the sheet. */
 const SHOTS = process.env.EXP_SHOTS;

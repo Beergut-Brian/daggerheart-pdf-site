@@ -38,30 +38,7 @@ test("the changelog lists the releases newest first, each linkable", async ({ pa
   }
 });
 
-// Changed on purpose (FB4): FB1/FB3 asserted these pages were NOT in the nav. They now live under the Workshop tab; /admin still does not.
-test("Changelog, Roadmap and Ideas Board are in the Workshop tab; /admin is not in the nav", async ({ page }) => {
-  for (const path of ["/", "/resources", "/builder", "/changelog", "/ideas", "/ideas/roadmap"]) {
-    await page.goto(path);
-    const nav = page.getByRole("navigation", { name: "Main" });
-    await expect(nav.getByRole("link", { name: "Workshop" }), path).toHaveAttribute("href", "/ideas");
-    const menu = page.locator("#nav-workshop-menu");
-    await expect(menu.getByRole("link", { name: "Changelog", includeHidden: true }), path).toHaveAttribute("href", "/changelog");
-    await expect(menu.getByRole("link", { name: "Roadmap", includeHidden: true }), path).toHaveAttribute("href", "/ideas/roadmap");
-    await expect(menu.getByRole("link", { name: "Ideas Board", includeHidden: true }), path).toHaveAttribute("href", "/ideas");
-    await expect(nav.getByRole("link", { name: /admin/i, includeHidden: true }), path).toHaveCount(0);
-  }
-  const r1 = await page.goto("/changelog"); expect(r1?.status()).toBe(200);
-  const r2 = await page.goto("/ideas"); expect(r2?.status()).toBe(200);
-});
-
-test("the nav keeps its full link names for screen readers", async ({ page }) => {
-  await page.goto("/");
-  const nav = page.getByRole("navigation", { name: "Main" });
-  await expect(nav.getByRole("link", { name: "Daggerheart Resources" })).toHaveCount(1);
-  await expect(nav.getByRole("link", { name: "Character Builder" })).toHaveCount(1);
-});
-
-test("with accounts off, the board says so and nothing breaks", async ({ page }) => {
+test("with accounts off, the board says so and nothing breaks (ideas board, roadmap, sign-in page) @quick", async ({ page }) => {
   await page.goto("/ideas");
   await expect(page.getByText("not switched on here yet")).toBeVisible();
   await page.goto("/ideas/roadmap");
@@ -76,9 +53,8 @@ test("the builder shows no sign-in entry until accounts are switched on for it",
   await expect(page.locator(".acct-entry")).toHaveCount(0);
 });
 
-test("/admin is not in the nav and says 'not available' with accounts off", async ({ page }) => {
+test("/admin says 'not available' with accounts off @quick", async ({ page }) => {
   const r = await page.goto("/admin");
   expect(r?.status()).toBe(403);
   await expect(page.getByRole("heading", { name: "Not available" })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: /admin/i })).toHaveCount(0);
 });

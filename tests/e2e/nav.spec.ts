@@ -32,7 +32,7 @@ test("the two books are not links in the bar; the account circle is hidden with 
   await expect(page.locator(".nav-account")).toHaveCount(0);
 });
 
-test("the caret opens the books, Escape and an outside click close it, both books are reached", async ({ page }, info) => {
+test("the caret opens the books, Escape and an outside click close it, both books are reached @quick @phone", async ({ page }, info) => {
   await page.goto("/");
   const caret = nav(page).getByRole("button", { name: /Daggerheart Resources books/ });
   const menu = page.locator("#nav-books-menu");
@@ -103,4 +103,27 @@ test("home, closed", async ({ page }, info) => {
   await page.goto("/");
   await page.waitForTimeout(300);
   await shot(page, "home-closed", info.project.name);
+});
+
+// Changed on purpose (FB4): FB1/FB3 asserted these pages were NOT in the nav. They now live under the Workshop tab; /admin still does not.
+test("Changelog, Roadmap and Ideas Board are in the Workshop tab; /admin is not in the nav", async ({ page }) => {
+  for (const path of ["/", "/resources", "/builder", "/changelog", "/ideas", "/ideas/roadmap"]) {
+    await page.goto(path);
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await expect(nav.getByRole("link", { name: "Workshop" }), path).toHaveAttribute("href", "/ideas");
+    const menu = page.locator("#nav-workshop-menu");
+    await expect(menu.getByRole("link", { name: "Changelog", includeHidden: true }), path).toHaveAttribute("href", "/changelog");
+    await expect(menu.getByRole("link", { name: "Roadmap", includeHidden: true }), path).toHaveAttribute("href", "/ideas/roadmap");
+    await expect(menu.getByRole("link", { name: "Ideas Board", includeHidden: true }), path).toHaveAttribute("href", "/ideas");
+    await expect(nav.getByRole("link", { name: /admin/i, includeHidden: true }), path).toHaveCount(0);
+  }
+  const r1 = await page.goto("/changelog"); expect(r1?.status()).toBe(200);
+  const r2 = await page.goto("/ideas"); expect(r2?.status()).toBe(200);
+});
+
+test("the nav keeps its full link names for screen readers", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect(nav.getByRole("link", { name: "Daggerheart Resources" })).toHaveCount(1);
+  await expect(nav.getByRole("link", { name: "Character Builder" })).toHaveCount(1);
 });

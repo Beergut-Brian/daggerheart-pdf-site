@@ -44,90 +44,6 @@ async function shot(page: Page, name: string, proj: string, full = true) {
   await page.screenshot({ path: `${SHOTS}/${name}-${proj}-first.png`, clip: { x: 0, y: 0, width: page.viewportSize()!.width, height: Math.min(page.viewportSize()!.height, 700) } });
 }
 
-const nav = (page: Page) => page.getByRole("navigation", { name: "Main" });
-const caret = (page: Page) => nav(page).getByRole("button", { name: "Workshop pages" });
-const menu = (page: Page) => page.locator("#nav-workshop-menu");
-
-test("the Workshop tab opens and reaches Changelog, Roadmap and Ideas Board; the current page is marked", async ({ page }, info) => {
-  await page.goto("/");
-  await page.waitForTimeout(300);
-  await expect(menu(page)).toBeHidden();
-  await caret(page).click();
-  await expect(caret(page)).toHaveAttribute("aria-expanded", "true");
-  await expect(menu(page).getByRole("link")).toHaveText(["Changelog", "Roadmap", "Ideas Board"]);
-  const b = (await menu(page).boundingBox())!;
-  expect(b.x).toBeGreaterThanOrEqual(0);
-  expect(b.x + b.width).toBeLessThanOrEqual(page.viewportSize()!.width);
-  await page.mouse.move(5, 600); // a touch tap or a click leaves the pointer away; the menu stays open
-  await shot(page, "home-workshop-open", info.project.name);
-  await axe(page, "home with the Workshop tab open");
-
-  await page.keyboard.press("Escape");
-  await expect(menu(page)).toBeHidden();
-  await caret(page).click();
-  await page.mouse.click(5, 600);
-  await expect(menu(page)).toBeHidden();
-
-  for (const [name, url, current] of [["Changelog", /\/changelog$/, "changelog"], ["Roadmap", /\/ideas\/roadmap$/, "roadmap"], ["Ideas Board", /\/ideas$/, "ideas"]] as const) {
-    await page.goto("/");
-    await caret(page).click();
-    await menu(page).getByRole("link", { name }).click();
-    await expect(page).toHaveURL(url);
-    await expect(nav(page).getByRole("link", { name: "Workshop" }), `${name}: tab marked`).toHaveAttribute("aria-current", "page");
-    await expect(menu(page).getByRole("link", { name, includeHidden: true }), `${name}: item marked`).toHaveAttribute("aria-current", "page");
-    await expect(menu(page).locator("[aria-current]", { hasText: /./ }), `${name}: only one item marked`).toHaveCount(1);
-    expect(current).toBeTruthy();
-  }
-  // the label itself goes to the Ideas Board
-  await page.goto("/");
-  await nav(page).getByRole("link", { name: "Workshop" }).click();
-  await expect(page).toHaveURL(/\/ideas$/);
-  await expect(nav(page).getByRole("link", { name: /admin/i, includeHidden: true })).toHaveCount(0);
-});
-
-test("keyboard focus on the label opens the tab", async ({ page }) => {
-  await page.goto("/ideas/roadmap");
-  await nav(page).getByRole("link", { name: "Workshop" }).focus();
-  await expect(menu(page)).toBeVisible();
-  await axe(page, "roadmap with the tab open");
-});
-
-test("hover opens the tab (desktop)", async ({ page }) => {
-  test.skip(page.viewportSize()!.width < 900, "hover is desktop only");
-  await page.goto("/");
-  await nav(page).getByRole("link", { name: "Workshop" }).hover();
-  await expect(menu(page)).toBeVisible();
-  await page.mouse.move(700, 700, { steps: 3 });
-  await expect(menu(page)).toBeHidden();
-});
-
-test("the pill, the tab menu and the account circle fit at 360, 390 and 1440, with full names for screen readers", async ({ page }) => {
-  for (const w of [360, 390, 1440]) {
-    await page.setViewportSize({ width: w, height: 800 });
-    await page.goto("/");
-    await page.waitForTimeout(200);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth), `no sideways scroll at ${w}`).toBeLessThanOrEqual(w);
-    await caret(page).click();
-    const [pill, circle, m] = await Promise.all([page.locator(".nav-pill").boundingBox(), page.locator(".nav-circle").boundingBox(), menu(page).boundingBox()]);
-    expect(circle!.x + circle!.width).toBeLessThanOrEqual(w);
-    expect(pill!.x + pill!.width).toBeLessThanOrEqual(circle!.x);
-    expect(m!.x).toBeGreaterThanOrEqual(0);
-    expect(m!.x + m!.width).toBeLessThanOrEqual(w);
-    const edge = await page.evaluate(() => {
-      const p = document.querySelector(".nav-pill")!.getBoundingClientRect();
-      const a = [...document.querySelectorAll(".nav-links > li > a, .nav-menu > a, .nav-caret")].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0);
-      return { right: p.right - Math.max(...a.map((r) => r.right)), left: Math.min(...a.map((r) => r.left)) - document.querySelector(".wordmark")!.getBoundingClientRect().right };
-    });
-    expect(edge.right, `links inside the pill at ${w}`).toBeGreaterThan(2);
-    expect(edge.left, `links clear of the logo at ${w}`).toBeGreaterThan(2);
-    const links = await nav(page).locator(".nav-links > li > a, .nav-menu > a").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0));
-    for (let i = 1; i < links.length; i++) expect(links[i].left, `links do not overlap at ${w}`).toBeGreaterThanOrEqual(links[i - 1].right);
-    await expect(nav(page).getByRole("link", { name: "Daggerheart Resources" })).toHaveCount(1);
-    await expect(nav(page).getByRole("link", { name: "Character Builder" })).toHaveCount(1);
-    await expect(nav(page).getByRole("link", { name: "Workshop" })).toHaveCount(1);
-  }
-});
-
 test("Ideas Board screens, the vote from the card, and the Request a feature button", async ({ page }, info) => {
   await page.goto("/ideas");
   await expect(page.getByRole("button", { name: "Request a feature" })).toHaveAttribute("aria-expanded", "false");
@@ -152,13 +68,6 @@ test("Ideas Board screens, the vote from the card, and the Request a feature but
   await expect(page.getByLabel("Title")).toBeVisible();
   await page.waitForTimeout(200);
   await axe(page, "ideas with the form open");
-});
-
-test("Roadmap screens", async ({ page }, info) => {
-  await page.goto("/ideas/roadmap");
-  await expect(page.getByRole("region", { name: /Next/ })).toBeVisible();
-  await page.waitForTimeout(300);
-  await shot(page, "roadmap", info.project.name);
 });
 
 test("GM: Next is a column between Planned and In progress, and a card can be moved there", async ({ page }) => {
