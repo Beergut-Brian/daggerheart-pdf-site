@@ -229,10 +229,11 @@ try {
   const sections = [{ kind: "Fixed", items: ["Fix one"] }, { kind: "New", items: ["First", "Second", "Third"] }];
   const save = (c, extra = {}) => c.rpc("gm_save_changelog", { p_slug: E, p_new: true, p_date: "2099-01-01", p_title: "RLS test entry", p_version: "T 1", p_summary: "Summary.", p_status: "draft", p_sections: sections, ...extra });
   const seeded = await anon.rpc("list_changelog", {});
-  check("anon reads the published changelog through the function", !seeded.error && (seeded.data ?? []).length >= 7 && (seeded.data ?? []).every((r) => r.status === "published"));
-  check("the seven seeded entries are there, newest first", (seeded.data ?? []).some((r) => r.slug === "2026-12-06-a-new-look-for-the-builder") && (seeded.data ?? []).some((r) => r.slug === "2026-11-15-the-books-go-live") && (seeded.data ?? [])[0].entry_date >= (seeded.data ?? []).at(-1).entry_date);
-  const first = seeded.data?.find((r) => r.slug === "2026-12-06-a-new-look-for-the-builder");
-  check("entries carry their items grouped New, Improved, Fixed", Array.isArray(first?.sections) && first.sections[0]?.kind === "New" && first.sections[0].items[0]?.text.length > 0);
+  // live content changes (Kaden edits it in /admin): check the rules, not a fixed count
+  check("anon reads the published changelog through the function", !seeded.error && (seeded.data ?? []).length >= 1 && (seeded.data ?? []).every((r) => r.status === "published"));
+  check("published entries come newest first", (seeded.data ?? []).every((r, i, a) => i === 0 || a[i - 1].entry_date >= r.entry_date));
+  const first = seeded.data?.find((r) => Array.isArray(r.sections) && r.sections.length > 0);
+  check("entries carry their items grouped New, Improved, Fixed", Array.isArray(first?.sections) && ["New", "Improved", "Fixed"].includes(first.sections[0]?.kind) && first.sections[0].items[0]?.text.length > 0);
   for (const t of ["changelog_entries", "changelog_items"]) {
     check(`anon cannot select ${t}`, denied(await anon.from(t).select("*")));
     check(`anon cannot insert into ${t}`, denied(await anon.from(t).insert({})));
