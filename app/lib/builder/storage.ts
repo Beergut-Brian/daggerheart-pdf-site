@@ -3,6 +3,7 @@ import { getQuestions, getTransformation, getAncestry, getArmor, getCard, getCla
 import { BARE_BONES, MAX_CONNECTIONS } from "./rules";
 import { newCharacter, newId } from "./character";
 import type { Character } from "./types";
+import { readMeta, updateMeta } from "./sync";
 
 export const KEY = "dhb:characters:v1";
 export const LAST = "dhb:last";
@@ -83,20 +84,29 @@ export function writeAll(characters: Record<string, Character>, store: Store | n
 /** Characters the browser refused to store, kept for this page session so the builder still works (the UI shows the banner). */
 const unsaved = new Map<string, Character>();
 
+/** Told after every save and delete in this browser (set by the sync runner when someone is signed in). `isNew`: the character was not in this browser before. */
+export const hooks: { saved: ((c: Character, isNew: boolean) => void) | null; deleted: ((id: string) => void) | null } = { saved: null, deleted: null };
+
 export function saveCharacter(c: Character, store: Store | null = browserStore()): boolean {
   const { characters, corrupt } = readAll(store);
   if (corrupt) { unsaved.set(c.id, c); return false; } // never overwrite a blob we could not read
+  const isNew = !characters[c.id];
   characters[c.id] = { ...c, updated: new Date().toISOString(), dataVersion: c.dataVersion };
   const ok = writeAll(characters, store);
   if (ok) unsaved.delete(c.id); else unsaved.set(c.id, c);
   if (ok) try { store?.setItem(LAST, c.id); } catch { /* ignore */ }
+  if (ok) hooks.saved?.(characters[c.id], isNew);
   return ok;
 }
 export const loadCharacter = (id: string, store: Store | null = browserStore()) => readAll(store).characters[id] ?? unsaved.get(id) ?? null;
 export const isStored = (id: string, store: Store | null = browserStore()) => !!readAll(store).characters[id];
 export const listCharacters = (store: Store | null = browserStore()) => Object.values(readAll(store).characters).sort((a, b) => b.updated.localeCompare(a.updated));
 export function deleteCharacter(id: string, store: Store | null = browserStore()): boolean {
-  unsaved.delete(id); const { characters } = readAll(store); delete characters[id]; return writeAll(characters, store);
+  unsaved.delete(id); const { characters } = readAll(store); delete characters[id];
+  const ok = writeAll(characters, store);
+  // a character an account holds is deleted there too: now when signed in, otherwise when that account next signs in on this browser
+  if (ok) { const link = readMeta(store).links[id]; if (link) updateMeta((m) => { m.deletes[id] = link.user; delete m.links[id]; }, store); hooks.deleted?.(id); }
+  return ok;
 }
 export function duplicateCharacter(id: string, store: Store | null = browserStore()): Character | null {
   const c = loadCharacter(id, store); if (!c) return null;

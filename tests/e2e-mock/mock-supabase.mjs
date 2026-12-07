@@ -7,6 +7,8 @@
 //   /rest/v1/*: the feedback board (profiles, ideas, idea_votes, idea_comments and the list_ideas / get_idea / ... / gm_* functions)
 //     in memory, with the same rules as supabase/migrations/0003_feedback.sql (names only, hidden rows, caps, GM checks).
 //   Changelog: list_changelog, gm_save_changelog, gm_publish_changelog, gm_delete_changelog, gm_admin_counts (0005_admin.sql), seeded from app/data/changelog.json.
+//   public.characters (0001_builder_accounts.sql): rows of your own only; an id that belongs to someone else is refused (403, 42501) like row-level security does.
+//     POST /__seed_characters {rows:[...]} adds rows; POST /__fail_characters {n} makes the next n writes fail with a 500.
 //   Sign in as player@example.com (a player), gm@example.com (the GM) or bea@example.com (a second player, display name Bea).
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
@@ -51,6 +53,7 @@ function seed() {
       idea(7, BEA.id, "Dice roller on the sheet", "Tap a trait to roll Hope and Fear dice.", "next", 2),
       idea(8, GM.id, "Export the sheet as an image", "A PNG to post in the group chat.", "new", 11),
     ],
+    characters: [],
     changelog: SEED_NOTES.map((e) => ({ slug: e.slug, entry_date: e.date, title: e.title, version: e.version ?? null, summary: e.summary, status: "published", published_at: stamp(e), updated_at: stamp(e), sections: e.sections.map((x) => ({ kind: x.kind, items: x.items.map((i) => i.text) })) })),
     votes: [{ idea_id: ID(1), user_id: BEA.id, at: iso(1) }, { idea_id: ID(2), user_id: BEA.id, at: iso(2) }, { idea_id: ID(2), user_id: GM.id, at: iso(2) }, { idea_id: ID(3), user_id: BEA.id, at: iso(3) }],
     comments: [{ id: ID(101), idea_id: ID(1), user_id: BEA.id, body: "Even a plain black-and-white option would do.", hidden: false, created_at: iso(0.5) }, { id: ID(102), idea_id: ID(1), user_id: GM.id, body: "Spam comment from a bot", hidden: true, created_at: iso(0.4) }],
@@ -65,6 +68,7 @@ function seed() {
 }
 seed();
 let seq = 1000;
+let failWrites = 0;
 const STATUSES = ["new", "planned", "next", "in_progress", "shipped", "not_planned"];
 const nameOf = (uid) => db.profiles[uid]?.display_name?.trim() || "Player";
 const isGm = (u) => !!u && db.profiles[u.id]?.role === "gm";
@@ -156,6 +160,26 @@ function table(req, url, body, me) {
     if (m === "GET") return p && id === me.id ? [200, [{ id, ...p }]] : [200, []];
     if (m === "PATCH") { if (id !== me.id || !p) return [200, []]; if ("role" in body) return [403, { code: "42501", message: "permission denied for table profiles" }]; p.display_name = body.display_name; return [200, [{ id }]]; }
   }
+  if (t === "characters") {
+    if (m === "GET") return [200, db.characters.filter((r) => r.user_id === me.id)];
+    if (m === "POST" || m === "PATCH") {
+      if (failWrites > 0) { failWrites--; return [500, { code: "XX000", message: "mock: write failed" }]; }
+      if (m === "PATCH") {
+        const r = db.characters.find((x) => x.id === eq(url, "id") && x.user_id === me.id);
+        if (r) Object.assign(r, body, { updated_at: new Date().toISOString() });
+        return [204, undefined];
+      }
+      for (const b of Array.isArray(body) ? body : [body]) {
+        if (b.user_id !== me.id) return [403, { code: "42501", message: "new row violates row-level security policy for table \"characters\"" }];
+        const old = db.characters.find((x) => x.id === b.id);
+        if (old && old.user_id !== me.id) return [403, { code: "42501", message: "new row violates row-level security policy (USING expression) for table \"characters\"" }];
+        if (!old && db.characters.filter((x) => x.user_id === me.id).length >= 100) return PGERR("character limit reached");
+        const row = { ...b, created_at: old?.created_at ?? new Date().toISOString(), updated_at: new Date().toISOString() };
+        if (old) Object.assign(old, row); else db.characters.push(row);
+      }
+      return [201, undefined];
+    }
+  }
   if (t === "ideas") {
     if (m === "POST") {
       if (!db.profiles[me.id].display_name?.trim()) return PGERR("set a display name first");
@@ -214,7 +238,9 @@ createServer((req, res) => {
     try { body = raw ? JSON.parse(raw) : {}; } catch { /* not JSON */ }
     const send = (code, o) => { res.writeHead(code, { "content-type": "application/json" }); res.end(o === undefined ? "" : JSON.stringify(o)); };
     if (url.pathname === "/__log") return send(200, log);
-    if (url.pathname === "/__reset") { log.length = 0; seed(); return send(200, {}); }
+    if (url.pathname === "/__reset") { log.length = 0; failWrites = 0; seed(); return send(200, {}); }
+    if (url.pathname === "/__seed_characters") { db.characters.push(...(body.rows ?? [])); return send(200, {}); }
+    if (url.pathname === "/__fail_characters") { failWrites = Number(body.n ?? 0); return send(200, {}); }
     if (url.pathname === "/__db") return send(200, db);
     log.push({ method: req.method, path: url.pathname, body: { ...body, code_challenge: undefined } });
     if (url.pathname.startsWith("/rest/v1/")) {

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { derive, ancestryFeatures } from "../../lib/builder/derive";
 import { DATA_VERSION, getTransformation, getArmor, getClass, getCommunity, getSubclass, getWeapon } from "../../lib/builder/data";
 import { newId } from "../../lib/builder/character";
+import { useSync } from "../../lib/builder/syncRuntime";
 import { exportText, isStored, loadCharacter, saveCharacter } from "../../lib/builder/storage";
 import { SHARE_KEY, packCharacter, packedFromHash, reportText, shareUrl, unpackCharacter } from "../../lib/builder/share";
 import { choicesLeft, firstIncompleteStep, validate } from "../../lib/builder/validate";
@@ -31,6 +32,7 @@ export default function SheetPage() {
   const [blocked, setBlocked] = useState(false);
   const [note, setNote] = useState("");
   const h1 = useRef<HTMLHeadingElement>(null);
+  const syncVersion = useSync().version; // signed in: a character from the account may arrive after this page opens
 
   useEffect(() => {
     let live = true;
@@ -48,7 +50,7 @@ export default function SheetPage() {
     void run();
     window.addEventListener("hashchange", run);
     return () => { live = false; window.removeEventListener("hashchange", run); };
-  }, [id]);
+  }, [id, syncVersion]);
   useEffect(() => { if (load.state !== "loading") h1.current?.focus({ preventScroll: true }); }, [load.state]);
 
   const c = load.state === "ok" ? load.c : null;
