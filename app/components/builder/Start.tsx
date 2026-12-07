@@ -54,7 +54,7 @@ export default function Start() {
       {msg ? <div role="alert"><Reason><b>{msg}</b></Reason></div> : null}
       {corrupt ? <div role="alert"><Reason><b>The saved characters in this browser could not be read, so they are not shown. They have not been deleted.</b></Reason></div> : null}
       {unsaved.length ? (
-        <div className="hsg-formcard hsg-cut" data-testid="save-banner" role="region" aria-label="Characters not in your account">
+        <div className="hsg-formcard hsg-cut sync-banner" data-testid="save-banner" role="region" aria-label="Characters not in your account">
           <p className="hsg-txt"><b>{unsaved.length === 1 ? "1 character on this browser isn’t" : `${unsaved.length} characters on this browser aren’t`} saved to your account.</b></p>
           <div className="sh-actions hsg-actions"><button className="bbtn hsg-btn hsg-btn--hope" type="button" disabled={sync.busy} onClick={() => void saveToAccount()}>{sync.busy ? "Saving…" : "Save to my account"}</button></div>
         </div>
@@ -66,8 +66,8 @@ export default function Start() {
         <ul className="opts hsg-opts hsg-opts--grid" data-testid="saved">
           {shown.map((c) => (
             <Row key={c.id} h="h2" name={c.name || "Unnamed character"} meta={summary(c)}>
-              {me && sync.ready && standing(c.id, me, links) === "browser-only" ? <p className="hsg-note" data-testid="browser-only">This browser only</p> : null}
-              {me && sync.failed.has(c.id) ? <p className="hsg-note" data-testid="failed">Not saved to your account yet. It is still in this browser. <button className="linkish" type="button" onClick={() => void retry(c.id)}>Try again<span className="sr-only"> for {c.name || "unnamed character"}</span></button></p> : null}
+              {me && sync.ready && standing(c.id, me, links) === "browser-only" ? <p className="hsg-note sync-row" data-testid="browser-only">This browser only</p> : null}
+              {me && sync.failed.has(c.id) ? <p className="hsg-note sync-row" data-testid="failed">Not saved to your account yet. It is still in this browser. <button className="linkish" type="button" onClick={() => void retry(c.id)}>Try again<span className="sr-only"> for {c.name || "unnamed character"}</span></button></p> : null}
               <div className="saved-actions hsg-opt__foot">
                 <Link className="bbtn hsg-btn hsg-btn--ghost" href={`/builder/sheet?c=${c.id}`}>Open<span className="sr-only"> {c.name || "unnamed character"}</span></Link>
                 <Link className="bbtn hsg-btn hsg-btn--quiet" href={`/builder/edit?c=${c.id}&step=${firstIncompleteStep(validate(c)) ?? "class"}`}>Edit<span className="sr-only"> {c.name || "unnamed character"}</span></Link>

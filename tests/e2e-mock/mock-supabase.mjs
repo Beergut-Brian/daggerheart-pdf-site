@@ -240,6 +240,7 @@ createServer((req, res) => {
     if (url.pathname === "/__log") return send(200, log);
     if (url.pathname === "/__reset") { log.length = 0; failWrites = 0; seed(); return send(200, {}); }
     if (url.pathname === "/__seed_characters") { db.characters.push(...(body.rows ?? [])); return send(200, {}); }
+    if (url.pathname === "/__edit_character") { const r = db.characters.find((x) => x.id === body.id); r.name = body.name; r.data = { ...r.data, name: body.name, updated: body.updated }; r.client_updated = body.updated; return send(200, {}); }
     if (url.pathname === "/__fail_characters") { failWrites = Number(body.n ?? 0); return send(200, {}); }
     if (url.pathname === "/__db") return send(200, db);
     log.push({ method: req.method, path: url.pathname, body: { ...body, code_challenge: undefined } });
