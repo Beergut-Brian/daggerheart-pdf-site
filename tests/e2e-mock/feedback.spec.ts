@@ -20,6 +20,7 @@ async function signIn(page: Page, email: string, next: string) {
   await page.getByLabel("Email").fill(email);
   await expect(page.getByRole("button", { name: "Send code" })).toBeEnabled();
   await page.getByRole("button", { name: "Send code" }).click();
+  await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible(); // the code step is up (filling earlier typed the code into the email box)
   await page.getByLabel("6-digit code").fill("123456");
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page).toHaveURL(new RegExp(next.split("?")[0].replace(/\//g, "\\/") + "$"));
@@ -133,6 +134,7 @@ test("a player signs in from the board, picks a name with the first post, votes,
   await page.getByLabel("Email").fill("player@example.com");
   await expect(page.getByRole("button", { name: "Send code" })).toBeEnabled();
   await page.getByRole("button", { name: "Send code" }).click();
+  await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible(); // the code step is up (filling earlier typed the code into the email box)
   await page.getByLabel("6-digit code").fill("123456");
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page).toHaveURL(/\/ideas$/);

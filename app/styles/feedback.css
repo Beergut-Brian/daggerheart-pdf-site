@@ -209,3 +209,5 @@
 .fb-parked-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
 .fb-shipped-link { margin-top: var(--space-6); }
 .ad-card, .ad-card select { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.fb-readonly { display: block; color: var(--color-text-soft); overflow-wrap: anywhere; }
+.fb-set-block { margin: var(--space-6) 0 0; }

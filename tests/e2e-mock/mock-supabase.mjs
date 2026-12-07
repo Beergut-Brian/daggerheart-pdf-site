@@ -199,6 +199,7 @@ function table(req, url, body, me) {
 }
 
 createServer((req, res) => {
+  res.setHeader("connection", "close"); // no keep-alive: a client reusing a socket the server just timed out can stall until the test times out
   const origin = req.headers.origin || "*";
   res.setHeader("access-control-allow-origin", origin);
   res.setHeader("access-control-allow-credentials", "true");

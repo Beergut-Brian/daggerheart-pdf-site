@@ -202,3 +202,4 @@ a.cta:hover::before, a.cta:focus-visible::before, button.cta:hover::before, butt
   .nav-account, .nav-circle { width: 2.75rem; height: 2.75rem; }
   .nav-account { align-self: center; }
 }
+.nav-email { font-size: var(--text-micro); font-weight: var(--weight-regular, 400); color: var(--color-nav-link); }

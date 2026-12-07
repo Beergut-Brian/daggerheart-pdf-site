@@ -15,6 +15,7 @@ export const MOCK_ENV = {
 export default defineConfig({
   testDir: "tests/e2e-mock",
   timeout: 60_000,
+  globalSetup: "./tests/e2e-mock/global-setup.ts",
   fullyParallel: false,
   workers: 1,
   reporter: [["list"]],

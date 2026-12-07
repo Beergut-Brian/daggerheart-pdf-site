@@ -10,6 +10,8 @@ export type Account =
   | { state: "in"; userId: string; name: string | null; gm: boolean };
 
 const noSubscribe = () => () => {};
+/** Every useAccount() on the page (the nav circle, the board, settings) reloads when one of them changes the profile. */
+const CHANGED = "hsg-account-changed";
 
 /** Who is looking at the board: signed out, a player (with their display name) or the GM. */
 export function useAccount(): { db: Db | null | undefined; account: Account; reload: () => void } {
@@ -17,7 +19,12 @@ export function useAccount(): { db: Db | null | undefined; account: Account; rel
   const client = useSyncExternalStore(noSubscribe, browserClient, () => undefined);
   const [account, setAccount] = useState<Account>({ state: "loading" });
   const [tick, setTick] = useState(0);
-  const reload = useCallback(() => setTick((n) => n + 1), []);
+  const reload = useCallback(() => { window.dispatchEvent(new Event(CHANGED)); }, []);
+  useEffect(() => {
+    const bump = () => setTick((n) => n + 1);
+    window.addEventListener(CHANGED, bump);
+    return () => window.removeEventListener(CHANGED, bump);
+  }, []);
 
   useEffect(() => {
     if (!client) return;

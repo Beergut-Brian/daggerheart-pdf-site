@@ -23,6 +23,7 @@ async function signIn(page: Page, email: string, next: string) {
   await page.getByLabel("Email").fill(email);
   await expect(page.getByRole("button", { name: "Send code" })).toBeEnabled();
   await page.getByRole("button", { name: "Send code" }).click();
+  await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible(); // the code step is up (filling earlier typed the code into the email box)
   await page.getByLabel("6-digit code").fill("123456");
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page).toHaveURL(new RegExp(next.replace(/\//g, "\\/") + "$"));
@@ -76,6 +77,10 @@ test("the database refuses the GM functions to a player", async ({ page }) => {
 });
 
 test("/changelog shows the seven entries, read from the database", async ({ page }) => {
+  // /changelog is prerendered at build time (no database then) and refreshed every 5 minutes; the GM's revalidate makes it read the mock now,
+  // so this test does not depend on how long ago the build was.
+  await signIn(page, "gm@example.com", "/admin");
+  expect((await page.request.post("/api/admin/revalidate")).status()).toBe(200);
   await page.goto("/changelog");
   const entries = page.locator(".cl-entry");
   await expect(entries).toHaveCount(7);

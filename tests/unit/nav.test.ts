@@ -20,15 +20,18 @@ describe("SiteNav", () => {
     expect(html).toContain('aria-current="page"');
   });
 
-  it("draws no account circle with accounts off, and a sign-in icon with the current path when on", () => {
+  it("draws no account circle with accounts off, and a closed menu button when on", () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "");
     expect(renderToStaticMarkup(createElement(SiteNav))).not.toContain("nav-account");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:1");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "sb_publishable_x");
     const on = renderToStaticMarkup(createElement(SiteNav));
-    expect(on).toContain('aria-label="Sign in"');
-    expect(on).toContain('href="/signin?next=%2Fresources"');
+    // Changed on purpose (FB5): the circle is a button that opens a menu (Sign in is inside it, drawn when it opens).
+    expect(on).toContain('aria-label="Account menu"');
+    expect(on).toContain('aria-expanded="false"');
+    expect(on).toContain('aria-controls="nav-account-menu"');
+    expect(on).not.toContain("/signin");
   });
 
   // Changed on purpose (FB4): the Workshop tab now carries /changelog, /ideas/roadmap and /ideas. /admin stays out.
