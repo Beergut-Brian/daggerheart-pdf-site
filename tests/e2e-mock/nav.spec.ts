@@ -193,6 +193,9 @@ test("hover opens the tab (desktop)", async ({ page }) => {
   await expect(wsMenu(page)).toBeHidden();
 });
 
+/** The visible box of a nav link or caret: on the phone their boxes carry invisible tap padding, matched by a negative margin (layout unchanged). */
+const SEEN = `(e) => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e), l = -Math.min(parseFloat(cs.marginLeft), 0), t = -Math.min(parseFloat(cs.marginRight), 0); return { left: r.left + l, right: r.right - t, width: r.width - l - t }; }`;
+
 test("the pill, the tab menu and the account circle fit at 360, 390 and 1440, with full names for screen readers", async ({ page }) => {
   for (const w of [360, 390, 1440]) {
     await page.setViewportSize({ width: w, height: 800 });
@@ -209,14 +212,15 @@ test("the pill, the tab menu and the account circle fit at 360, 390 and 1440, wi
     expect(pill!.x + pill!.width).toBeLessThanOrEqual(circle!.x);
     expect(m!.x).toBeGreaterThanOrEqual(0);
     expect(m!.x + m!.width).toBeLessThanOrEqual(w);
-    const edge = await page.evaluate(() => {
+    const edge = await page.evaluate((arg) => {
       const p = document.querySelector(".nav-pill")!.getBoundingClientRect();
-      const a = [...document.querySelectorAll(".nav-links > li > a, .nav-menu > a, .nav-caret")].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0);
+      const seen = eval(arg) as (e: Element) => { left: number; right: number; width: number };
+      const a = [...document.querySelectorAll(".nav-links > li > a, .nav-menu > a, .nav-caret")].map(seen).filter((r) => r.width > 0);
       return { right: p.right - Math.max(...a.map((r) => r.right)), left: Math.min(...a.map((r) => r.left)) - document.querySelector(".wordmark")!.getBoundingClientRect().right };
-    });
+    }, SEEN);
     expect(edge.right, `links inside the pill at ${w}`).toBeGreaterThan(2);
     expect(edge.left, `links clear of the logo at ${w}`).toBeGreaterThan(2);
-    const links = await nav(page).locator(".nav-links > li > a, .nav-menu > a").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0));
+    const links = await nav(page).locator(".nav-links > li > a, .nav-menu > a").evaluateAll((els, arg) => els.map(eval(arg) as (e: Element) => { left: number; right: number; width: number }).filter((r) => r.width > 0), SEEN);
     for (let i = 1; i < links.length; i++) expect(links[i].left, `links do not overlap at ${w}`).toBeGreaterThanOrEqual(links[i - 1].right);
     await expect(nav(page).getByRole("link", { name: "Daggerheart Resources" })).toHaveCount(1);
     await expect(nav(page).getByRole("link", { name: "Character Builder" })).toHaveCount(1);

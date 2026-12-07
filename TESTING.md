@@ -16,7 +16,3 @@ Which command, when:
 - Specs that test logic, not layout (dice, table pieces and surfaces, reader scroll, cites, spec lines, limits, bare bones, experiences, L1C, connections, share, no-index) run at desktop only: they call `desktopOnly()` from `tests/e2e/desktop-only.ts`. Layout specs (nav, landing, builder steps and sheet, ideas, admin, account, changelog) run at both sizes (1440 and 390) in `check:full`.
 - Menus: one unit file (`tests/unit/nav.test.ts`) and one browser spec per suite: `tests/e2e/nav.spec.ts` (accounts off) and `tests/e2e-mock/nav.spec.ts` (accounts on, against the mock Supabase). Add menu checks there, not in other specs.
 - The mock suite never touches the real Supabase project. Database rule checks (`scripts/rls.mjs`, the SQL unit tests) are not part of any trimming.
-
-## Known open (tests that are skipped on purpose)
-
-Two tests are marked `test.fixme` in `tests/e2e/builder-spec-lines.spec.ts` because they found real problems in the site nav that need an app change (not a test change): the nav pill links and carets are under 44px tall on the phone, and two nav svgs still move under reduced motion. Remove the `fixme` lines when the app is fixed.

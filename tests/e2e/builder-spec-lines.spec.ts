@@ -11,7 +11,7 @@ async function marlowe(page: import("@playwright/test").Page) {
   return page.url().replace(/step=class.*/, "step=");
 }
 
-/** The site nav is swept on its own (see the fixme below), so a nav finding does not hide one in a builder step. */
+/** The site nav is swept on its own, so a nav finding does not hide one in a builder step. */
 async function touchTargets(page: import("@playwright/test").Page, navOnly: boolean) {
   const base = await marlowe(page);
   const small: string[] = [];
@@ -43,11 +43,8 @@ test("touch targets are at least 44px on the phone, on every step", async ({ pag
   await touchTargets(page, false);
 });
 
-// KNOWN OPEN (found by the FB5 test run, present since the FB3/FB4 nav): the pill links and carets are 14-24px tall at 390 wide.
-// An app change is needed (tap areas, as FB1 did before); then delete the fixme line.
 test("touch targets: the site nav on the phone", async ({ page }, info) => {
   test.skip(info.project.name !== "phone-390", "phone only");
-  test.fixme(true, "nav pill links are under 44px on the phone (FB3/FB4 regression); needs an app change");
   await touchTargets(page, true);
 });
 
@@ -63,9 +60,7 @@ test("reduced motion: no transitions or animations run on the builder", async ({
   expect(await motionLeft(page, "main *")).toEqual([]);
 });
 
-// KNOWN OPEN (found by the FB5 test run): two svg elements in the site nav still transition or animate under reduced motion.
 test("reduced motion: nothing moves in the site nav", async ({ page }) => {
-  test.fixme(true, "two nav svgs still animate under reduced motion (FB3/FB4 regression); needs an app change");
   expect(await motionLeft(page, ".site-nav *")).toEqual([]);
 });
 
