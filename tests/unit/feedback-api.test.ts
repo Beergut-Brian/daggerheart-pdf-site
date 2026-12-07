@@ -44,8 +44,8 @@ describe("validation", () => {
     expect(checkName("n".repeat(61))).not.toBeNull();
     expect(checkName("ada@example.com")).toMatch(/not an email/);
   });
-  it("every status has a label; the five are New, Planned, In progress, Shipped, Not planned", () => {
-    expect(STATUSES.map((s) => STATUS_LABEL[s])).toEqual(["New", "Planned", "In progress", "Shipped", "Not planned"]);
+  it("every status has a label; the six are New, Planned, Next, In progress, Shipped, Not planned", () => {
+    expect(STATUSES.map((s) => STATUS_LABEL[s])).toEqual(["New", "Planned", "Next", "In progress", "Shipped", "Not planned"]);
   });
 });
 

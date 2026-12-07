@@ -1,5 +1,5 @@
 // RLS and grants check for the accounts base and the feedback board. RobBot runs this against the REAL project AFTER applying
-// 0001_builder_accounts.sql, 0002_storage.sql, 0003_feedback.sql, 0004_feedback_policy_fix.sql and 0005_admin.sql. It is never run from CI or from a build run.
+// 0001_builder_accounts.sql, 0002_storage.sql, 0003_feedback.sql, 0004_feedback_policy_fix.sql, 0005_admin.sql and 0006_next_status.sql. It is never run from CI or from a build run.
 //
 //   SUPABASE_URL=https://<ref>.supabase.co \
 //   SUPABASE_PUBLISHABLE_KEY=sb_publishable_... \
@@ -196,9 +196,15 @@ try {
   }
   check("still New after the refused tries", (await anon.rpc("get_idea", { p_id: ideaA })).data?.[0]?.status === "new");
   check("GM sets Planned with a note", !(await G.client.rpc("gm_set_status", { p_idea: ideaA, p_status: "planned", p_note: "Next up" })).error);
+  check("a player cannot set Next", !!(await A.client.rpc("gm_set_status", { p_idea: ideaA, p_status: "next" })).error);
+  check("anon cannot set Next", !!(await anon.rpc("gm_set_status", { p_idea: ideaA, p_status: "next" })).error);
+  check("GM sets Next with a note", !(await G.client.rpc("gm_set_status", { p_idea: ideaA, p_status: "next", p_note: "Up next" })).error);
+  check("Next shows for anon", (await anon.rpc("get_idea", { p_id: ideaA })).data?.[0]?.status === "next");
+  check("the Next filter lists it", ((await anon.rpc("list_ideas", { p_search: null, p_statuses: ["next"], p_sort: "votes", p_limit: 50, p_offset: 0, p_include_hidden: false })).data ?? []).some((r) => r.id === ideaA));
+  check("a player cannot write status next straight to the table", ((await A.client.from("ideas").update({ status: "next" }).eq("id", ideaA).select()).data ?? []).length === 0);
   check("an unknown status is refused", !!(await G.client.rpc("gm_set_status", { p_idea: ideaA, p_status: "done" })).error);
   const ev1 = (await anon.rpc("list_idea_events", { p_idea: ideaA })).data ?? [];
-  check("history has New then Planned with the note", ev1.map((e) => e.status).join() === "new,planned" && ev1[1].note === "Next up");
+  check("history has New then Planned with the note", ev1.map((e) => e.status).join() === "new,planned,next" && ev1[1].note === "Next up");
   check("A can no longer edit text once Planned", ((await A.client.from("ideas").update({ body: "late edit" }).eq("id", ideaA).select()).data ?? []).length === 0);
   check("GM links a changelog entry", !(await G.client.rpc("gm_link_changelog", { p_idea: ideaA, p_slug: "2026-12-06-a-new-look-for-the-builder" })).error);
   check("a bad changelog slug is refused", !!(await G.client.rpc("gm_link_changelog", { p_idea: ideaA, p_slug: "../x" })).error);

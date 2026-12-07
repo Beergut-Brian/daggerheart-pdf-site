@@ -48,6 +48,8 @@ function seed() {
       idea(4, BEA.id, "Search inside the builder", "A search box for domain cards and weapons.", "shipped", 4, { changelog_slug: "2026-12-06-a-new-look-for-the-builder" }),
       idea(5, BEA.id, "Add a dragon monster to the table", "Something big.", "not_planned", 6),
       idea(6, BEA.id, "Buy my cheap watches", "Click here for deals", "new", 2, { hidden: true }),
+      idea(7, BEA.id, "Dice roller on the sheet", "Tap a trait to roll Hope and Fear dice.", "next", 2),
+      idea(8, GM.id, "Export the sheet as an image", "A PNG to post in the group chat.", "new", 11),
     ],
     changelog: SEED_NOTES.map((e) => ({ slug: e.slug, entry_date: e.date, title: e.title, version: e.version ?? null, summary: e.summary, status: "published", published_at: stamp(e), updated_at: stamp(e), sections: e.sections.map((x) => ({ kind: x.kind, items: x.items.map((i) => i.text) })) })),
     votes: [{ idea_id: ID(1), user_id: BEA.id, at: iso(1) }, { idea_id: ID(2), user_id: BEA.id, at: iso(2) }, { idea_id: ID(2), user_id: GM.id, at: iso(2) }, { idea_id: ID(3), user_id: BEA.id, at: iso(3) }],
@@ -56,13 +58,14 @@ function seed() {
       { idea_id: ID(1), status: "new", note: null, created_at: iso(1) }, { idea_id: ID(2), status: "new", note: null, created_at: iso(4) }, { idea_id: ID(2), status: "planned", note: "Fits after the next builder release.", created_at: iso(3) },
       { idea_id: ID(3), status: "new", note: null, created_at: iso(6) }, { idea_id: ID(3), status: "in_progress", note: null, created_at: iso(5) },
       { idea_id: ID(4), status: "new", note: null, created_at: iso(5) }, { idea_id: ID(4), status: "shipped", note: "It is in the builder now.", created_at: iso(4) },
+      { idea_id: ID(7), status: "new", note: null, created_at: iso(4) }, { idea_id: ID(7), status: "next", note: null, created_at: iso(3) }, { idea_id: ID(8), status: "new", note: null, created_at: iso(12) },
       { idea_id: ID(5), status: "new", note: null, created_at: iso(7) }, { idea_id: ID(5), status: "not_planned", note: "Out of scope for the site.", created_at: iso(6) },
     ],
   };
 }
 seed();
 let seq = 1000;
-const STATUSES = ["new", "planned", "in_progress", "shipped", "not_planned"];
+const STATUSES = ["new", "planned", "next", "in_progress", "shipped", "not_planned"];
 const nameOf = (uid) => db.profiles[uid]?.display_name?.trim() || "Player";
 const isGm = (u) => !!u && db.profiles[u.id]?.role === "gm";
 const votesOf = (id) => db.votes.filter((v) => v.idea_id === id);

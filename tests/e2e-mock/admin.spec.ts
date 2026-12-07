@@ -89,7 +89,7 @@ test("/changelog shows the seven entries, read from the database", async ({ page
 test("GM: the home shows counts and both tools", async ({ page }, info) => {
   await signIn(page, "gm@example.com", "/admin");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("site");
-  await expect(page.getByTestId("count-new")).toHaveText("1"); // first visit: every New idea that is not hidden
+  await expect(page.getByTestId("count-new")).toHaveText("2"); // (FB4 seed has two New ideas) first visit: every New idea that is not hidden
   await expect(page.getByTestId("count-drafts")).toHaveText("0");
   await expect(page.getByRole("link", { name: "Open the changelog" })).toHaveAttribute("href", "/admin/changelog");
   await expect(page.getByRole("link", { name: "Open the board" })).toHaveAttribute("href", "/admin/ideas");
@@ -223,10 +223,11 @@ test("GM: edit an existing entry and an idea page shows the entry it shipped in"
 
 test("GM: the ideas board has a column per status, with counts and hidden ideas", async ({ page }, info) => {
   await signIn(page, "gm@example.com", "/admin/ideas");
-  for (const [s, n] of [["new", 2], ["planned", 1], ["in_progress", 1], ["shipped", 1], ["not_planned", 1]] as const) {
+  for (const [s, n] of [["new", 3], ["planned", 1], ["next", 1], ["in_progress", 1], ["shipped", 1], ["not_planned", 1]] as const) {
     await expect(page.locator(`.ad-col[data-status="${s}"] .ad-card`)).toHaveCount(n);
   }
-  await expect(page.getByRole("heading", { name: /^New/ })).toContainText("2");
+  await expect(page.getByRole("heading", { name: /^New/ })).toContainText("3");
+  expect((await page.locator(".ad-col h2").allTextContents()).map((x) => x.replace(/\d+$/, "").trim())).toEqual(["New", "Planned", "Next", "In progress", "Shipped", "Not planned"]);
   const hidden = page.locator(`.ad-card[data-idea="${IDEA(6)}"]`);
   await expect(hidden).toContainText("Hidden");
   await axe(page, "admin ideas");

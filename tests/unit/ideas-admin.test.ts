@@ -22,6 +22,7 @@ const lines = () => { const o: string[] = []; return { o, out: (s: string) => o.
 describe("ideas-admin", () => {
   it("parses statuses in words or ids", () => {
     expect(parseStatus("In progress")).toBe("in_progress");
+    expect(parseStatus("Next")).toBe("next");
     expect(parseStatus("not-planned")).toBe("not_planned");
     expect(parseStatus("done")).toBeNull();
   });

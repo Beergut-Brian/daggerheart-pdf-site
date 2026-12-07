@@ -3,7 +3,7 @@
 //   SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SECRET_KEY=sb_secret_... node scripts/ideas-admin.mjs <command>
 //
 //   list [status]                    ideas (default: New, oldest first), with votes and comments
-//   status <id> <status> [note...]   set New | Planned | In progress | Shipped | Not planned (or new, planned, in_progress, shipped, not_planned); the note shows in the history
+//   status <id> <status> [note...]   set New | Planned | Next | In progress | Shipped | Not planned (or new, planned, next, in_progress, shipped, not_planned); the note shows in the history
 //   hide <id> | unhide <id>          hide or show an idea
 //   hide-comment <id> | show-comment <id>
 //   link <id> <changelog-slug>       link a changelog entry (e.g. 2026-12-06-a-new-look-for-the-builder); "-" clears it
@@ -22,8 +22,8 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { DATE_RE, SECTION_KINDS, makeSlug } from "../app/lib/changelog/parse.mjs";
 
-export const STATUS = { new: "new", planned: "planned", "in progress": "in_progress", in_progress: "in_progress", "in-progress": "in_progress", shipped: "shipped", "not planned": "not_planned", not_planned: "not_planned", "not-planned": "not_planned" };
-const LABEL = { new: "New", planned: "Planned", in_progress: "In progress", shipped: "Shipped", not_planned: "Not planned" };
+export const STATUS = { new: "new", planned: "planned", next: "next", "in progress": "in_progress", in_progress: "in_progress", "in-progress": "in_progress", shipped: "shipped", "not planned": "not_planned", not_planned: "not_planned", "not-planned": "not_planned" };
+const LABEL = { new: "New", planned: "Planned", next: "Next", in_progress: "In progress", shipped: "Shipped", not_planned: "Not planned" };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SLUG = /^\d{4}-\d{2}-\d{2}(-[a-z0-9]+)*$/;
 
@@ -80,7 +80,7 @@ export async function run(argv, db, out = console.log) {
   if (cmd === "status") {
     const idErr = needId(); if (idErr) return bad(idErr);
     const status = parseStatus(rest[1] === "in" && rest[2] === "progress" ? "in progress" : rest[1] === "not" && rest[2] === "planned" ? "not planned" : rest[1]);
-    if (!status) return bad("status must be New, Planned, In progress, Shipped or Not planned");
+    if (!status) return bad("status must be New, Planned, Next, In progress, Shipped or Not planned");
     const skip = rest[1] === "in" || rest[1] === "not" ? 3 : 2;
     const note = rest.slice(skip).join(" ").trim().slice(0, 300) || null;
     const now = new Date().toISOString();

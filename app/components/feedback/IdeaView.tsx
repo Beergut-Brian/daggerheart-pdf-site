@@ -79,7 +79,7 @@ export default function IdeaView({ id, changelog }: { id: string; changelog: Cha
 
       {isGm && db ? <GmTools db={db} idea={idea} changelog={changelog} onDone={refresh} /> : null}
 
-      <section className="fb-card" aria-labelledby="fb-com-h">
+      <section id="comments" className="fb-card" aria-labelledby="fb-com-h">
         <h2 id="fb-com-h">Comments <span className="fb-colcount">{idea.comment_count}</span></h2>
         {comments.length === 0 ? <p className="fb-muted">No comments yet.</p> : (
           <ul className="fb-comments">

@@ -4,12 +4,11 @@ import { useEffect, useState } from "react";
 import { listIdeas } from "../../lib/feedback/api";
 import { useAccount } from "../../lib/feedback/account";
 import { STATUS_LABEL, type IdeaRow, type Status } from "../../lib/feedback/types";
-import { formatDay } from "./shared";
 
-const COLUMNS: { status: Status; title: string; sort: "votes" | "updated"; note: string }[] = [
-  { status: "planned", title: "Planned", sort: "votes", note: "Next in line" },
-  { status: "in_progress", title: "In progress", sort: "votes", note: "Being built now" },
-  { status: "shipped", title: "Shipped", sort: "updated", note: "Recently released" },
+const COLUMNS: { status: Status; title: string; note: string }[] = [
+  { status: "planned", title: "Planned", note: "On the list" },
+  { status: "next", title: "Next", note: "Up after what is being built" },
+  { status: "in_progress", title: "In progress", note: "Being built now" },
 ];
 
 export default function Roadmap() {
@@ -20,7 +19,7 @@ export default function Roadmap() {
   useEffect(() => {
     if (!db) return;
     let live = true;
-    Promise.all(COLUMNS.map((c) => listIdeas(db, { statuses: [c.status], sort: c.sort, limit: c.status === "shipped" ? 12 : 50 }))).then((rs) => {
+    Promise.all(COLUMNS.map((c) => listIdeas(db, { statuses: [c.status], sort: "votes", limit: 50 }))).then((rs) => {
       if (!live) return;
       const bad = rs.find((r) => !r.ok);
       if (bad && !bad.ok) { setError(bad.message); setCols({}); return; }
@@ -47,9 +46,7 @@ export default function Roadmap() {
                       <h3><Link href={`/ideas/${r.id}`}>{r.title}</Link></h3>
                       <p className="fb-meta">
                         <span>{r.vote_count} {r.vote_count === 1 ? "vote" : "votes"}</span>
-                        <span>{r.comment_count} {r.comment_count === 1 ? "comment" : "comments"}</span>
-                        {c.status === "shipped" ? <span>{formatDay(r.status_changed_at)}</span> : null}
-                        {c.status === "shipped" && r.changelog_slug ? <Link className="fb-link" href={`/changelog#${r.changelog_slug}`}>Release notes</Link> : null}
+                        <Link className="fb-comlink" href={`/ideas/${r.id}#comments`}>{r.comment_count} {r.comment_count === 1 ? "comment" : "comments"}</Link>
                       </p>
                     </div>
                   </li>
@@ -59,6 +56,7 @@ export default function Roadmap() {
           </section>
         ))}
       </div>
+      <p className="fb-hint fb-shipped-link">Recently shipped? <Link className="fb-link" href="/changelog">See the changelog</Link>.</p>
     </>
   );
 }

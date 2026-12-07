@@ -1,6 +1,6 @@
-export const STATUSES = ["new", "planned", "in_progress", "shipped", "not_planned"] as const;
+export const STATUSES = ["new", "planned", "next", "in_progress", "shipped", "not_planned"] as const;
 export type Status = (typeof STATUSES)[number];
-export const STATUS_LABEL: Record<Status, string> = { new: "New", planned: "Planned", in_progress: "In progress", shipped: "Shipped", not_planned: "Not planned" };
+export const STATUS_LABEL: Record<Status, string> = { new: "New", planned: "Planned", next: "Next", in_progress: "In progress", shipped: "Shipped", not_planned: "Not planned" };
 export const isStatus = (s: unknown): s is Status => typeof s === "string" && (STATUSES as readonly string[]).includes(s);
 
 export const LIMITS = { title: 120, body: 4000, comment: 2000, name: 60, note: 300 } as const;

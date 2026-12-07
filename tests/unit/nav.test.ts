@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
-import SiteNav from "../../app/components/SiteNav";
+import SiteNav, { NAV_FEEDBACK_LABEL } from "../../app/components/SiteNav";
 import { books } from "../../app/books";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/resources" }));
@@ -31,10 +31,23 @@ describe("SiteNav", () => {
     expect(on).toContain('href="/signin?next=%2Fresources"');
   });
 
-  it("keeps /changelog, /ideas and /admin out of the menu", () => {
+  // Changed on purpose (FB4): the Workshop tab now carries /changelog, /ideas/roadmap and /ideas. /admin stays out.
+  it("has a Workshop tab with Changelog, Roadmap and Ideas Board, and keeps /admin out", () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:1");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "sb_publishable_x");
     const html = renderToStaticMarkup(createElement(SiteNav));
-    for (const p of ["/changelog", "/ideas", "/admin"]) expect(html).not.toContain(`href="${p}`);
+    expect(NAV_FEEDBACK_LABEL).toBe("Workshop");
+    expect(html).toContain(`<a href="/ideas">${NAV_FEEDBACK_LABEL}</a>`);
+    expect(html).toContain('aria-controls="nav-workshop-menu"');
+    const menu = html.slice(html.indexOf('<ul id="nav-workshop-menu"'));
+    for (const [href, label] of [["/changelog", "Changelog"], ["/ideas/roadmap", "Roadmap"], ["/ideas", "Ideas Board"]]) expect(menu).toContain(`href="${href}">${label}</a>`);
+    expect(html).not.toContain('href="/admin');
+  });
+
+  it("marks the current Workshop page and the tab", () => {
+    const html = renderToStaticMarkup(createElement(SiteNav, { current: "roadmap" }));
+    expect(html).toContain('<a aria-current="page" href="/ideas/roadmap">Roadmap</a>');
+    expect(html).toContain('<a aria-current="page" href="/ideas">Workshop</a>');
+    expect(html).not.toContain('<a aria-current="page" href="/changelog"');
   });
 });

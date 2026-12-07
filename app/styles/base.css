@@ -54,6 +54,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   background: var(--color-nav-bg); color: var(--color-nav-ink); border-radius: 1.25rem; box-shadow: var(--shadow-nav);
 }
 .nav-dropdown[hidden] { display: none; }
+.nav-menu--end .nav-dropdown { left: auto; right: 0; }
 .nav-menu::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--space-3); }  /* hover bridge */
 .nav-menu .nav-dropdown { top: calc(100% + var(--space-3)); }
 .nav-dropdown a, .nav-dropdown button { display: block; width: 100%; text-align: left; padding: var(--space-2) var(--space-3); border-radius: 0.75rem; color: var(--color-nav-link); font-size: var(--text-small); white-space: nowrap; }
@@ -179,6 +180,7 @@ a.cta:hover::before, a.cta:focus-visible::before, button.cta:hover::before, butt
 
 /* Phone nav (DHB10 a): the logo mark only, both links in full */
 @media (max-width: 699px) {
+  .nl-x { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .wordmark .wm-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .nav-links { gap: var(--space-3); }
   .nav-pill { gap: var(--space-3); padding: 0 var(--space-3); }
